@@ -10,8 +10,8 @@
   />
   <title>Kianabarnak — برنامه‌نویس و سازنده کامل وب‌سایت</title>
 
-  <!-- Preload compressed hero portrait (62KB) for instant LCP on weak devices -->
-  <link rel="preload" as="image" href="portrait.jpg" fetchpriority="high" />
+  <!-- Preload transparent portrait cutout for instant LCP -->
+  <link rel="preload" as="image" href="portrait-cutout.png" fetchpriority="high" />
 
   <!-- Premium Typography: Satoshi & General Sans (Fontshare) + Vazirmatn & JetBrains Mono (Google Fonts) -->
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
@@ -54,12 +54,12 @@
     <div class="side-glow side-glow--right"></div>
     <div class="wide-portrait-3d" id="widePortrait3D">
       <img
-        src="portrait.jpg"
+        src="portrait-cutout.png"
         alt="Kianabarnak — Website Developer Portrait"
         class="wide-portrait-img"
         id="heroPortraitImg"
-        width="1440"
-        height="810"
+        width="1360"
+        height="766"
         decoding="async"
         fetchpriority="high"
       />
@@ -211,14 +211,14 @@
         <span class="hero__meta-role" data-i18n="about.photoCaption">کیان ابرناک // برنامه‌نویس و سایت‌نویس</span>
       </div>
 
-      <!-- Mobile Wide Portrait Frame (shown cleanly above text on smartphones only) -->
+      <!-- Mobile Wide Portrait Frame (true transparent cutout over unified 3D background!) -->
       <div class="hero__mobile-wide-portrait" aria-hidden="true">
         <img
-          src="portrait.jpg"
+          src="portrait-cutout.png"
           alt="Kianabarnak"
           class="hero__mobile-wide-img"
-          width="1440"
-          height="810"
+          width="1360"
+          height="766"
           decoding="async"
           fetchpriority="high"
         />

@@ -14,8 +14,8 @@ window.KIAN_CONFIG = {
   brand: {
     wordmark: "Kianabarnak",
     fullName: "Kianabarnak",
-    portraitHero: "portrait.jpg",
-    portraitAbout: "portrait.jpg",
+    portraitHero: "portrait-cutout.png",
+    portraitAbout: "portrait-cutout.png",
   },
 
   contactInfo: {
