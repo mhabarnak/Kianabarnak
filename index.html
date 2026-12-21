@@ -273,33 +273,38 @@
         </div>
       </div>
 
-      <!-- Bottom Interactive Portfolio Showcase Slider (right beneath portrait) -->
-      <div class="hero__pillars-wrap">
-        <div class="container">
-          <div class="hero-slider" id="heroSlider" aria-label="Portfolio Showcase Slider">
-            <div class="hero-slider__head">
-              <div class="hero-slider__title-group">
-                <span class="hero-slider__dot" aria-hidden="true"></span>
-                <span class="hero-slider__label" data-i18n="hero.sliderLabel">نمونه‌کارهای منتخب</span>
-              </div>
-              <div class="hero-slider__controls">
-                <div class="hero-slider__dots" id="heroSliderDots" role="tablist" aria-label="Slide indicators"></div>
-                <button type="button" class="hero-slider__btn" id="heroSliderPrev" aria-label="Previous project">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </button>
-                <button type="button" class="hero-slider__btn" id="heroSliderNext" aria-label="Next project">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </button>
-              </div>
+      <!-- Subtle scroll cue at bottom of full-portrait Hero -->
+      <div class="hero__scroll-cue container hero-reveal" aria-hidden="true">
+        <span class="hero__scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- Dedicated Featured Portfolio Slider Strip (below full portrait Hero so jacket is 100% visible) -->
+    <section class="featured-slider-band" aria-label="Featured Projects Slider">
+      <div class="container">
+        <div class="hero-slider" id="heroSlider" aria-label="Portfolio Showcase Slider">
+          <div class="hero-slider__head">
+            <div class="hero-slider__title-group">
+              <span class="hero-slider__dot" aria-hidden="true"></span>
+              <span class="hero-slider__label" data-i18n="hero.sliderLabel">نمونه‌کارهای منتخب</span>
             </div>
-            <div class="hero-slider__viewport">
-              <div class="hero-slider__track" id="heroSliderTrack">
-                <!-- Populated dynamically from config.js projects -->
-              </div>
+            <div class="hero-slider__controls">
+              <div class="hero-slider__dots" id="heroSliderDots" role="tablist" aria-label="Slide indicators"></div>
+              <button type="button" class="hero-slider__btn" id="heroSliderPrev" aria-label="Previous project">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" class="hero-slider__btn" id="heroSliderNext" aria-label="Next project">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="hero-slider__viewport">
+            <div class="hero-slider__track" id="heroSliderTrack">
+              <!-- Populated dynamically from config.js projects -->
             </div>
           </div>
         </div>

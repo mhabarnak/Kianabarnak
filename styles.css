@@ -4642,6 +4642,121 @@ body.perf-lite .contact {
   }
 }
 
+/* ============================================================================
+   V17 FULL UNOBSTRUCTED PORTRAIT + TRUE NATURAL FACE COLORS + HALO AROUND HEAD
+   - Zero red filter on face; soft red rim glow strictly AROUND head & shoulders
+   - Featured Work Slider moved cleanly below Hero so full jacket is 100% visible
+   ============================================================================ */
+
+/* Hollow Crimson Halo STRICTLY around head & shoulders (center over face is transparent!) */
+.wide-portrait-glow {
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 46% 54% at 50% 44%,
+    transparent 24%,
+    rgba(229, 9, 37, 0.34) 44%,
+    rgba(130, 6, 20, 0.16) 62%,
+    transparent 80%
+  );
+}
+
+.wide-portrait-3d {
+  z-index: 1;
+  padding-bottom: 0;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Exact original colors — ZERO color/red filter on face; full head + shoulders + jacket visible */
+.wide-portrait-img {
+  width: min(1360px, 94vw);
+  height: min(88vh, 820px);
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: none;
+  -webkit-mask-image:
+    radial-gradient(ellipse 80% 92% at 50% 56%, #000 72%, rgba(0, 0, 0, 0.82) 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 80% 92% at 50% 56%, #000 72%, rgba(0, 0, 0, 0.82) 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 92%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Remove any dark overlay over face/jacket center — feather ONLY outer edges */
+.wide-portrait-fade {
+  background:
+    linear-gradient(to top, rgba(8, 8, 8, 0.72) 0%, transparent 14%),
+    radial-gradient(ellipse 92% 88% at 50% 48%, transparent 56%, rgba(8, 8, 8, 0.72) 100%);
+}
+
+.hero__scroll-cue {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 18px;
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, rgba(229, 9, 37, 0.85), transparent);
+}
+
+/* Dedicated Featured Slider Band cleanly below the full Hero portrait */
+.featured-slider-band {
+  position: relative;
+  z-index: 3;
+  padding-block: clamp(28px, 4vw, 52px);
+  background: linear-gradient(to bottom, rgba(8, 8, 10, 0.35) 0%, rgba(8, 8, 10, 0.82) 45%, rgba(8, 8, 10, 0.88) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 960px) {
+  .hero__mobile-wide-portrait {
+    position: relative;
+    aspect-ratio: 16 / 9.5;
+    max-height: 330px;
+    background: transparent;
+  }
+
+  /* Subtle red halo behind head/shoulders only on mobile */
+  .hero__mobile-wide-portrait::before {
+    content: "";
+    position: absolute;
+    inset: -6%;
+    z-index: 0;
+    background: radial-gradient(
+      ellipse 44% 52% at 50% 44%,
+      transparent 22%,
+      rgba(229, 9, 37, 0.32) 48%,
+      transparent 76%
+    );
+    pointer-events: none;
+  }
+
+  .hero__mobile-wide-img {
+    position: relative;
+    z-index: 1;
+    filter: none;
+  }
+
+  .hero__mobile-wide-fade {
+    z-index: 2;
+    background: linear-gradient(to top, rgba(8, 8, 10, 0.82) 0%, transparent 18%);
+  }
+
+  .hero__scroll-cue {
+    display: none;
+  }
+
+  .featured-slider-band {
+    padding-top: 14px;
+    padding-bottom: 32px;
+    background: rgba(8, 8, 10, 0.9);
+  }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
