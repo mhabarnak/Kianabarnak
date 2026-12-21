@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080808" />
+  <meta
+    name="description"
+    content="KIAN — Creative Developer. Turning ideas into refined digital experiences through design, technology, and creativity."
+  />
+  <title>KIAN — Creative Developer</title>
+
+  <!-- Premium Typography: Satoshi & General Sans (Fontshare) + Vazirmatn & JetBrains Mono (Google Fonts) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=general-sans@400,500,600,700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Subtle Cinematic Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Minimal Desktop Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Cinematic KIAN Preloader -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading KIAN Portfolio">
+    <div class="preloader__inner">
+      <div class="preloader__brand" aria-hidden="true">
+        <span class="preloader__letter">K</span>
+        <span class="preloader__letter">I</span>
+        <span class="preloader__letter">A</span>
+        <span class="preloader__letter">N</span>
+        <span class="preloader__letter preloader__dot">.</span>
+      </div>
+      <div class="preloader__track">
+        <div class="preloader__bar" id="preloaderBar"></div>
+      </div>
+      <div class="preloader__meta">
+        <span id="preloaderStatus">LOADING EXPERIENCE</span>
+        <span class="preloader__percent" id="preloaderPercent">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Translucent Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+      <a href="#home" class="brand-mark" aria-label="KIAN Home">
+        <span class="brand-mark__text">KIAN</span><span class="accent-dot">.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-i18n="nav.home">Home</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
+        <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
+        <a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a>
+        <a href="#journey" class="nav-link" data-i18n="nav.journey">Journey</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="lang-toggle"
+          id="langToggle"
+          aria-label="Switch Language"
+          title="Switch English / Persian"
+        >
+          <span class="lang-toggle__opt" data-lang="en">EN</span>
+          <span class="lang-toggle__sep">/</span>
+          <span class="lang-toggle__opt" data-lang="fa">فا</span>
+        </button>
+
+        <a href="#contact" class="btn-nav magnetic" data-magnetic>
+          <span class="btn-nav__dot" aria-hidden="true"></span>
+          <span data-i18n="nav.cta">Let's Talk</span>
+        </a>
+
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburgerBtn"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Luxury Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" id="mobileBackdrop"></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__links">
+        <a href="#home" class="mobile-link"><span class="mono-idx">00</span><span data-i18n="nav.home">Home</span></a>
+        <a href="#about" class="mobile-link"><span class="mono-idx">01</span><span data-i18n="nav.about">About</span></a>
+        <a href="#projects" class="mobile-link"><span class="mono-idx">02</span><span data-i18n="nav.projects">Projects</span></a>
+        <a href="#skills" class="mobile-link"><span class="mono-idx">03</span><span data-i18n="nav.skills">Skills</span></a>
+        <a href="#journey" class="mobile-link"><span class="mono-idx">04</span><span data-i18n="nav.journey">Journey</span></a>
+        <a href="#contact" class="mobile-link"><span class="mono-idx">05</span><span data-i18n="nav.contact">Contact</span></a>
+      </div>
+      <div class="mobile-drawer__footer">
+        <a href="#contact" class="btn-primary mobile-drawer__cta">
+          <span data-i18n="nav.cta">Let's Talk</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <div class="mobile-drawer__socials" id="mobileSocials"></div>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <!-- ============================================================
+         SECTION 1: FULL-SCREEN CINEMATIC HERO
+    ============================================================ -->
+    <section class="hero" id="home" aria-label="Hero">
+      <!-- Atmospheric Slowly Moving Burgundy & Crimson Backlight -->
+      <div class="hero__atmosphere" aria-hidden="true">
+        <div class="hero__glow hero__glow--primary" id="heroGlowPrimary"></div>
+        <div class="hero__glow hero__glow--secondary" id="heroGlowSecondary"></div>
+        <div class="hero__vignette"></div>
+      </div>
+
+      <!-- Centerpiece Seamless Studio Portrait -->
+      <div class="hero__portrait-stage" id="heroPortraitStage">
+        <div class="hero__portrait-parallax" id="heroPortraitParallax">
+          <img
+            src="portrait.png"
+            alt="Kian — Creative Developer Portrait"
+            class="hero__portrait-img"
+            id="heroPortraitImg"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <div class="hero__portrait-blend" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Editorial Left & Right Hero Composition -->
+      <div class="hero__grid container">
+        <div class="hero__left">
+          <p class="hero__intro hero-reveal" data-i18n="hero.introSmall">Hi, I'm Kian.</p>
+          <h1 class="hero__headline">
+            <span class="line-mask">
+              <span class="line-inner hero-reveal-line" data-i18n="hero.headlineTop">Creative</span>
+            </span>
+            <span class="line-mask">
+              <span class="line-inner hero-reveal-line">
+                <span data-i18n="hero.headlineBottom">Developer</span><span class="accent-dot">.</span>
+              </span>
+            </span>
+          </h1>
+          <p class="hero__tagline hero-reveal" data-i18n="hero.tagline">
+            Designing the future. Building the unexpected.
+          </p>
+          <div class="hero__cta-wrap hero-reveal">
+            <a href="#projects" class="btn-primary magnetic" data-magnetic>
+              <span data-i18n="hero.ctaPrimary">Explore My Work</span>
+              <span class="btn-primary__arrow" aria-hidden="true">
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__spacer" aria-hidden="true"></div>
+
+        <div class="hero__right">
+          <div class="hero__right-inner">
+            <span class="hero__rule hero-reveal" aria-hidden="true"></span>
+            <p class="hero__statement hero-reveal" data-i18n="hero.rightIntro">
+              I turn ideas into digital experiences through design, technology and creativity.
+            </p>
+            <a href="#about" class="link-editorial hero-reveal magnetic" data-magnetic>
+              <span data-i18n="hero.rightLink">More about me</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Translucent Four-Pillar Horizontal Panel -->
+      <div class="hero__pillars-wrap">
+        <div class="container">
+          <div class="pillars-bar" id="heroPillars" role="list">
+            <!-- Populated dynamically from config.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: ABOUT ME & MINDSET
+    ============================================================ -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-index">
+            <span class="mono-accent" data-i18n="about.index">01</span>
+            <span class="section-index__line" aria-hidden="true"></span>
+            <span data-i18n="about.label">ABOUT ME</span>
+          </span>
+        </div>
+
+        <div class="about__layout">
+          <div class="about__content">
+            <h2 class="about__headline reveal-up" data-i18n="about.headline">
+              Programming is more than writing code — it is a craft for solving problems and turning ideas into real digital products.
+            </h2>
+            <div class="about__story reveal-up" id="aboutParagraphs">
+              <!-- Populated from config.js -->
+            </div>
+          </div>
+
+          <div class="about__visual reveal-image">
+            <div class="editorial-frame">
+              <div class="editorial-frame__mask">
+                <img
+                  src="portrait.png"
+                  alt="Kian Editorial Portrait"
+                  class="editorial-frame__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="editorial-frame__tint" aria-hidden="true"></div>
+              </div>
+              <div class="editorial-frame__meta">
+                <span class="status-pulse" aria-hidden="true"></span>
+                <span data-i18n="about.photoCaption">KIAN // CREATIVE DEVELOPER</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personality & Principles Index -->
+        <div class="principles">
+          <div class="principles__head reveal-up">
+            <span class="mono-label" data-i18n="about.traitsLabel">MINDSET & PRINCIPLES</span>
+            <p class="principles__intro" data-i18n="about.traitsIntro">
+              Always curious about technology and computing — driven to learn, experiment, and build with intention.
+            </p>
+          </div>
+          <div class="principles__grid" id="traitsGrid">
+            <!-- Populated from config.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: SELECTED PROJECTS
+    ============================================================ -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index">
+              <span class="mono-accent" data-i18n="projects.index">02</span>
+              <span class="section-index__line" aria-hidden="true"></span>
+              <span data-i18n="projects.label">SELECTED PROJECTS</span>
+            </span>
+            <h2 class="section-title" data-i18n="projects.headline">Selected Work & Showcase Slots</h2>
+          </div>
+          <p class="section-sub" data-i18n="projects.sub">
+            Editable showcase templates organized across my five core focus areas.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal-up" id="projectFilters" role="tablist" aria-label="Project Categories">
+          <!-- Populated from config.js -->
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: SKILLS & EXPERTISE
+    ============================================================ -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index">
+              <span class="mono-accent" data-i18n="skills.index">03</span>
+              <span class="section-index__line" aria-hidden="true"></span>
+              <span data-i18n="skills.label">SKILLS & EXPERTISE</span>
+            </span>
+            <h2 class="section-title" data-i18n="skills.headline">What I Do</h2>
+          </div>
+          <p class="section-sub" data-i18n="skills.sub">
+            Focused disciplines where engineering rigor meets digital design craft.
+          </p>
+        </div>
+
+        <div class="expertise-list" id="expertiseList">
+          <!-- Populated from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: EXPERIENCE & VISION TIMELINE
+    ============================================================ -->
+    <section class="section journey" id="journey">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index">
+              <span class="mono-accent" data-i18n="journey.index">04</span>
+              <span class="section-index__line" aria-hidden="true"></span>
+              <span data-i18n="journey.label">EXPERIENCE & VISION</span>
+            </span>
+            <h2 class="section-title" data-i18n="journey.headline">Trajectory & Goals</h2>
+          </div>
+          <p class="section-sub" data-i18n="journey.sub">
+            A transparent view of my direction — no inflated claims.
+          </p>
+        </div>
+
+        <div class="manifesto-block reveal-up">
+          <div class="manifesto-block__accent" aria-hidden="true"></div>
+          <p class="manifesto-block__text" data-i18n="journey.goalManifesto"></p>
+        </div>
+
+        <div class="timeline" id="timelineContainer">
+          <div class="timeline__track" aria-hidden="true">
+            <div class="timeline__progress" id="timelineProgress"></div>
+          </div>
+          <div class="timeline__items" id="timelineItems">
+            <!-- Populated from config.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 6: CONTACT
+    ============================================================ -->
+    <section class="section contact" id="contact">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-index">
+            <span class="mono-accent" data-i18n="contact.index">05</span>
+            <span class="section-index__line" aria-hidden="true"></span>
+            <span data-i18n="contact.label">CONTACT</span>
+          </span>
+        </div>
+
+        <div class="contact__hero reveal-up">
+          <h2 class="contact__headline">
+            <span data-i18n="contact.headlineTop">Let's build</span><br />
+            <span data-i18n="contact.headlineBottom">something great</span><span class="accent-dot">.</span>
+          </h2>
+          <p class="contact__sub" data-i18n="contact.sub">
+            For collaborations, professional inquiries, project proposals, or exchanging ideas — reach out directly.
+          </p>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__channels reveal-up">
+            <div class="channel-block">
+              <span class="mono-label" data-i18n="contact.emailLabel">DIRECT EMAIL</span>
+              <div class="email-row">
+                <a href="mailto:hello@kian.dev" class="email-link" id="directEmailLink">hello@kian.dev</a>
+                <button type="button" class="copy-btn magnetic" id="copyEmailBtn" data-magnetic>
+                  <span id="copyBtnLabel" data-i18n="contact.copyBtn">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="channel-block">
+              <span class="mono-label" data-i18n="contact.socialLabel">SOCIAL CHANNELS</span>
+              <div class="social-list" id="contactSocials">
+                <!-- Populated from config.js -->
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal-up" id="contactForm" novalidate>
+            <div class="form-field">
+              <label for="inputName" class="form-label" data-i18n="contact.form.nameLabel">Your Name</label>
+              <input
+                type="text"
+                id="inputName"
+                name="name"
+                class="form-input"
+                required
+                autocomplete="name"
+                placeholder="Enter your name"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="inputEmail" class="form-label" data-i18n="contact.form.emailLabel">Email Address</label>
+              <input
+                type="email"
+                id="inputEmail"
+                name="email"
+                class="form-input"
+                required
+                autocomplete="email"
+                placeholder="you@domain.com"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="inputMessage" class="form-label" data-i18n="contact.form.messageLabel">Project or Idea</label>
+              <textarea
+                id="inputMessage"
+                name="message"
+                rows="4"
+                class="form-input form-textarea"
+                required
+                placeholder="Tell me about what you want to build..."
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary magnetic" data-magnetic>
+                <span data-i18n="contact.form.submitBtn">Send Message</span>
+                <span class="btn-primary__arrow" aria-hidden="true">
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="form-feedback" id="formFeedback" hidden>
+              <h3 class="form-feedback__title" data-i18n="contact.form.successTitle">Message Prepared</h3>
+              <p class="form-feedback__text" data-i18n="contact.form.successText"></p>
+              <a href="#" class="link-editorial" id="mailtoFallbackLink" data-i18n="contact.form.openMailClient">
+                Open in Email App
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       SECTION 7: MINIMAL LUXURY FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="brand-mark">
+          <span class="brand-mark__text">KIAN</span><span class="accent-dot">.</span>
+        </a>
+        <p class="footer__tagline" data-i18n="footer.tagline">Creative Developer — Crafted with precision.</p>
+      </div>
+
+      <div class="footer__socials" id="footerSocials">
+        <!-- Populated from config.js -->
+      </div>
+
+      <button type="button" class="back-to-top magnetic" id="backToTopBtn" data-magnetic aria-label="Back to top">
+        <span data-i18n="footer.backToTop">Back to top</span>
+        <span class="back-to-top__circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <div class="container footer__bottom">
+      <span>© <span id="footerYear">2026</span> KIAN. <span data-i18n="footer.rights">All rights reserved.</span></span>
+      <span class="footer__location" id="footerLocation">Available Worldwide</span>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" id="modalCloseBtn" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <div class="modal__visual" id="modalVisual"></div>
+      <div class="modal__body">
+        <div class="modal__meta">
+          <span class="modal__badge" id="modalCategory"></span>
+          <span class="modal__status" id="modalStatus"></span>
+        </div>
+        <h3 class="modal__title" id="modalTitle"></h3>
+        <p class="modal__subtitle" id="modalSubtitle"></p>
+        <p class="modal__desc" id="modalDesc"></p>
+        <div class="modal__tags" id="modalTags"></div>
+        <p class="modal__note" id="modalNote"></p>
+        <div class="modal__actions">
+          <a href="#contact" class="btn-primary" id="modalLiveBtn">Live Preview</a>
+          <a href="#contact" class="btn-ghost" id="modalCodeBtn">Source Code</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger (with graceful native fallback in app.js if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
