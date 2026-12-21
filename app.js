@@ -1254,6 +1254,67 @@
   }
 
   // --------------------------------------------------------------------------
+  // Interactive 3D Layered Portrait Stage (reacts as cursor approaches or hovers!)
+  // --------------------------------------------------------------------------
+  function initPortrait3DStage() {
+    const stage = document.getElementById("heroPortraitStage3D");
+    const hero = document.getElementById("home");
+    if (!stage || !hero || isTouchDevice || prefersReducedMotion) return;
+
+    let targetRx = 0;
+    let targetRy = 0;
+    let curRx = 0;
+    let curRy = 0;
+    let active = false;
+
+    hero.addEventListener(
+      "pointermove",
+      (e) => {
+        const rect = stage.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / (rect.width * 0.85);
+        const dy = (e.clientY - cy) / (rect.height * 0.85);
+        const dist = Math.hypot(dx, dy);
+
+        // Engage strong 3D immersion as cursor gets close to or enters the portrait
+        const proximity = Math.max(0, 1 - Math.max(0, dist - 0.6) / 1.4);
+        const clampedX = Math.max(-1, Math.min(1, dx));
+        const clampedY = Math.max(-1, Math.min(1, dy));
+        targetRy = clampedX * 16 * proximity;
+        targetRx = -clampedY * 13 * proximity;
+        active = proximity > 0.02;
+
+        const mx = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const my = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        stage.style.setProperty("--mx", `${mx.toFixed(1)}%`);
+        stage.style.setProperty("--my", `${my.toFixed(1)}%`);
+      },
+      { passive: true }
+    );
+
+    hero.addEventListener("pointerleave", () => {
+      targetRx = 0;
+      targetRy = 0;
+      active = false;
+    });
+
+    function tick() {
+      requestAnimationFrame(tick);
+      if (document.hidden) return;
+      curRx += (targetRx - curRx) * 0.1;
+      curRy += (targetRy - curRy) * 0.1;
+      if (Math.abs(curRx) > 0.02 || Math.abs(curRy) > 0.02 || active) {
+        const lift = active ? 1.03 : 1;
+        stage.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg) scale(${lift})`;
+      } else {
+        stage.style.transform = "";
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // --------------------------------------------------------------------------
   // Boot
   // --------------------------------------------------------------------------
   const fullNameEl = document.getElementById("preloaderFullName");
@@ -1263,6 +1324,7 @@
   onScroll();
   initDesktopMotion();
   initHero3D();
-  document.querySelectorAll(".hero-portrait-card, .editorial-frame__mask, .manifesto-block").forEach((el) => bindTilt(el, 6));
+  initPortrait3DStage();
+  document.querySelectorAll(".editorial-frame__mask, .manifesto-block").forEach((el) => bindTilt(el, 6));
   runCinematicEntrance();
 })();

@@ -3951,6 +3951,264 @@ html[lang="fa"] .hero__headline {
   }
 }
 
+/* ============================================================================
+   MULTI-LAYER INTERACTIVE 3D PORTRAIT STAGE
+   (Soft 4-edge feathered fade, orbiting 3D rings, cursor-reactive depth layers)
+   ============================================================================ */
+.hero__portrait-card-wrap {
+  perspective: 1200px;
+}
+
+.portrait-3d-stage {
+  position: relative;
+  width: min(470px, 100%);
+  aspect-ratio: 1 / 1.06;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-expo);
+  cursor: pointer;
+}
+
+.p3d-layer {
+  position: absolute;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* Layer 0: Deep Crimson Studio Aura (tracks mouse smoothly) */
+.p3d-aura {
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 45%),
+    rgba(229, 9, 37, 0.44) 0%,
+    rgba(130, 8, 24, 0.24) 42%,
+    transparent 72%
+  );
+  filter: blur(36px);
+  transform: translateZ(-36px);
+  transition: opacity 0.4s ease;
+}
+
+/* Layer 1: Dual 3D Tilted Orbital Rings around portrait (never covering face) */
+.p3d-orbit {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.p3d-orbit--outer {
+  inset: -4%;
+  border-color: rgba(229, 9, 37, 0.34);
+  border-style: dashed;
+  transform: translateZ(-12px) rotateX(68deg) rotateY(-14deg);
+  animation: orbitSpinA 22s linear infinite;
+}
+
+.p3d-orbit--inner {
+  inset: 2%;
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: translateZ(14px) rotateX(74deg) rotateY(18deg);
+  animation: orbitSpinB 16s linear infinite reverse;
+}
+
+.p3d-orbit__dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e50925;
+  box-shadow: 0 0 14px #e50925, 0 0 26px rgba(229, 9, 37, 0.7);
+}
+
+.p3d-orbit__dot--a {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.p3d-orbit__dot--b {
+  bottom: -4px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: #f5f4f2;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+}
+
+.p3d-orbit__dot--c {
+  top: 50%;
+  right: -4px;
+  width: 7px;
+  height: 7px;
+  background: #ff4d61;
+}
+
+@keyframes orbitSpinA {
+  from { transform: translateZ(-12px) rotateX(68deg) rotateY(-14deg) rotateZ(0deg); }
+  to   { transform: translateZ(-12px) rotateX(68deg) rotateY(-14deg) rotateZ(360deg); }
+}
+
+@keyframes orbitSpinB {
+  from { transform: translateZ(14px) rotateX(74deg) rotateY(18deg) rotateZ(0deg); }
+  to   { transform: translateZ(14px) rotateX(74deg) rotateY(18deg) rotateZ(360deg); }
+}
+
+/* Layer 2: Softly Edge-Faded Portrait (seamless radial dissolve on all 4 sides) */
+.p3d-photo-wrap {
+  inset: 4%;
+  border-radius: 50% / 48%;
+  overflow: hidden;
+  transform: translateZ(28px);
+  -webkit-mask-image:
+    radial-gradient(ellipse 68% 72% at 50% 46%, #000 54%, rgba(0, 0, 0, 0.75) 72%, transparent 98%);
+  mask-image:
+    radial-gradient(ellipse 68% 72% at 50% 46%, #000 54%, rgba(0, 0, 0, 0.75) 72%, transparent 98%);
+}
+
+.p3d-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  filter: brightness(1.06) contrast(1.06) saturate(1.08);
+  transition: transform 0.65s var(--ease-expo);
+}
+
+.portrait-3d-stage:hover .p3d-photo {
+  transform: scale(1.055);
+}
+
+.p3d-photo-sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 35%),
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(229, 9, 37, 0.08) 32%,
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.portrait-3d-stage:hover .p3d-photo-sheen {
+  opacity: 1;
+}
+
+/* Layer 3: Floating 3D Foreground Glass Chips (strong Z-depth pop on hover) */
+.p3d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 14, 18, 0.86);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 20px rgba(229, 9, 37, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transform: translateZ(58px);
+  transition: transform 0.4s var(--ease-expo), border-color 0.3s ease;
+}
+
+.p3d-chip--top {
+  top: 7%;
+  inset-inline-start: 2%;
+  animation: chipFloatA 5.5s ease-in-out infinite alternate;
+}
+
+.p3d-chip--side {
+  top: 38%;
+  inset-inline-end: -2%;
+  animation: chipFloatB 6.2s ease-in-out infinite alternate;
+}
+
+.p3d-chip--bottom {
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%) translateZ(66px);
+  pointer-events: auto;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  padding: 9px 18px;
+  border-color: rgba(229, 9, 37, 0.42);
+}
+
+.p3d-chip--bottom:hover {
+  border-color: #e50925;
+  background: rgba(229, 9, 37, 0.2);
+}
+
+.p3d-chip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e50925;
+  box-shadow: 0 0 10px #e50925;
+}
+
+.p3d-chip__icon {
+  color: #e50925;
+  font-size: 0.82rem;
+}
+
+.p3d-chip__brand {
+  font-family: "Satoshi", "General Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.p3d-chip__sep {
+  opacity: 0.45;
+}
+
+@keyframes chipFloatA {
+  from { transform: translateZ(58px) translateY(0px); }
+  to   { transform: translateZ(68px) translateY(-8px); }
+}
+
+@keyframes chipFloatB {
+  from { transform: translateZ(54px) translateY(0px); }
+  to   { transform: translateZ(64px) translateY(9px); }
+}
+
+@media (max-width: 960px) {
+  .portrait-3d-stage {
+    width: min(355px, 92vw);
+    aspect-ratio: 1 / 1;
+    animation: mobileStageBreathe 7s ease-in-out infinite alternate;
+  }
+
+  .p3d-chip--top {
+    top: 4%;
+    inset-inline-start: 10px;
+    font-size: 0.66rem;
+    padding: 6px 11px;
+  }
+
+  .p3d-chip--side {
+    top: 32%;
+    inset-inline-end: 10px;
+    font-size: 0.66rem;
+    padding: 6px 11px;
+  }
+
+  .p3d-chip--bottom {
+    bottom: 0;
+    font-size: 0.74rem;
+    padding: 7px 14px;
+  }
+}
+
+@keyframes mobileStageBreathe {
+  0%   { transform: perspective(900px) rotateY(-4deg) rotateX(2deg); }
+  100% { transform: perspective(900px) rotateY(4deg) rotateX(-2deg); }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

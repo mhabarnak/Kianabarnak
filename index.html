@@ -225,30 +225,51 @@
           </div>
         </div>
 
-        <!-- Sculpted 3D Editorial Portrait Card (never stretched or awkwardly cropped) -->
+        <!-- Multi-Layer Interactive 3D Portrait Stage (feathered edges, orbital rings & depth layers) -->
         <div class="hero__portrait-card-wrap hero-reveal">
-          <div class="hero-portrait-card" id="heroPortraitCard">
-            <div class="hero-portrait-card__aura" aria-hidden="true"></div>
-            <div class="hero-portrait-card__media">
+          <div class="portrait-3d-stage" id="heroPortraitStage3D">
+            <!-- Layer 0: Interactive Deep Crimson Backlight -->
+            <div class="p3d-layer p3d-aura" id="p3dAura" aria-hidden="true"></div>
+
+            <!-- Layer 1: Rotating 3D Orbital Rings & Floating Corner Nodes -->
+            <div class="p3d-layer p3d-orbit p3d-orbit--outer" aria-hidden="true">
+              <span class="p3d-orbit__dot p3d-orbit__dot--a"></span>
+              <span class="p3d-orbit__dot p3d-orbit__dot--b"></span>
+            </div>
+            <div class="p3d-layer p3d-orbit p3d-orbit--inner" aria-hidden="true">
+              <span class="p3d-orbit__dot p3d-orbit__dot--c"></span>
+            </div>
+
+            <!-- Layer 2: Softly Edge-Faded Portrait (blends smoothly all around) -->
+            <div class="p3d-layer p3d-photo-wrap">
               <img
                 src="portrait.jpg"
                 alt="Kianabarnak — Website Developer Portrait"
-                class="hero-portrait-card__img"
+                class="p3d-photo"
                 id="heroPortraitImg"
                 width="1440"
                 height="810"
                 decoding="async"
                 fetchpriority="high"
               />
-              <div class="hero-portrait-card__vignette" aria-hidden="true"></div>
+              <div class="p3d-photo-sheen" aria-hidden="true"></div>
             </div>
-            <div class="hero-portrait-card__bar">
-              <div class="hero-portrait-card__id">
-                <span class="status-pulse" aria-hidden="true"></span>
-                <span class="hero-portrait-card__name">Kianabarnak</span>
-              </div>
-              <a href="#about" class="hero-portrait-card__link" data-i18n="hero.rightLink">بیشتر درباره من</a>
+
+            <!-- Layer 3: Floating 3D Foreground Glass Chips (distinct Z-depth parallax) -->
+            <div class="p3d-layer p3d-chip p3d-chip--top" aria-hidden="true">
+              <span class="p3d-chip__dot"></span>
+              <span>100% Full-Stack</span>
             </div>
+            <div class="p3d-layer p3d-chip p3d-chip--side" aria-hidden="true">
+              <span class="p3d-chip__icon">◈</span>
+              <span>3D &amp; Motion</span>
+            </div>
+            <a href="#about" class="p3d-layer p3d-chip p3d-chip--bottom">
+              <span class="status-pulse" aria-hidden="true"></span>
+              <span class="p3d-chip__brand">Kianabarnak</span>
+              <span class="p3d-chip__sep">·</span>
+              <span data-i18n="hero.rightLink">بیشتر درباره من</span>
+            </a>
           </div>
         </div>
       </div>
