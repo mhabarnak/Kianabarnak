@@ -734,6 +734,34 @@
     contactForm.reset();
   });
 
+  // Interactive Footer Heart Burst Signature
+  const footerHeartBtn = document.getElementById("footerHeartBtn");
+  const footerHeartCount = document.getElementById("footerHeartCount");
+  let heartClicks = Number(localStorage.getItem("kianabarnak_hearts") || 0);
+  if (footerHeartCount && heartClicks > 0) {
+    footerHeartCount.hidden = false;
+    footerHeartCount.textContent = `+${heartClicks}`;
+  }
+  footerHeartBtn?.addEventListener("click", () => {
+    heartClicks += 1;
+    localStorage.setItem("kianabarnak_hearts", String(heartClicks));
+    if (footerHeartCount) {
+      footerHeartCount.hidden = false;
+      footerHeartCount.textContent = `+${heartClicks}`;
+    }
+    const wrap = footerHeartBtn.querySelector(".footer-heart-wrap");
+    if (wrap && !prefersReducedMotion) {
+      for (let i = 0; i < 5; i++) {
+        const spark = document.createElement("span");
+        spark.className = "heart-spark";
+        spark.textContent = "♥";
+        spark.style.setProperty("--sx", `${((Math.random() - 0.5) * 44).toFixed(0)}px`);
+        wrap.appendChild(spark);
+        setTimeout(() => spark.remove(), 900);
+      }
+    }
+  });
+
   // Back to top
   document.getElementById("backToTopBtn")?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });

@@ -5122,6 +5122,79 @@ html[lang="fa"] .hero__headline {
   }
 }
 
+/* ============================================================================
+   INTERACTIVE BEATING CRIMSON HEART FOOTER SIGNATURE
+   ============================================================================ */
+.footer-heart-sig {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.footer-heart-sig:hover {
+  border-color: rgba(229, 9, 37, 0.45);
+  background: rgba(229, 9, 37, 0.1);
+  color: var(--text-primary);
+}
+
+.footer-heart-sig:active {
+  transform: scale(0.95);
+}
+
+.footer-heart-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-heart-icon {
+  width: 15px;
+  height: 15px;
+  color: #e50925;
+  filter: drop-shadow(0 0 8px rgba(229, 9, 37, 0.7));
+  animation: heartPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  14%      { transform: scale(1.24); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.18); }
+  60%      { transform: scale(1); }
+}
+
+.footer-heart-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #ff4d61;
+  padding-inline-start: 2px;
+}
+
+.heart-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #e50925;
+  font-size: 12px;
+  pointer-events: none;
+  animation: sparkRise 0.85s var(--ease-expo) forwards;
+}
+
+@keyframes sparkRise {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% - 46px)) scale(1.15); }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

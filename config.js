@@ -289,6 +289,8 @@ window.KIAN_CONFIG = {
         tagline: "Kianabarnak — Full Website Design & Programming.",
         backToTop: "Back to top",
         rights: "All rights reserved.",
+        madeBefore: "Crafted with",
+        madeAfter: "by Kianabarnak",
       },
     },
 
@@ -550,6 +552,8 @@ window.KIAN_CONFIG = {
         tagline: "کیان ابرناک — برنامه‌نویس و سازنده کامل وب‌سایت",
         backToTop: "بازگشت به بالا",
         rights: "تمامی حقوق محفوظ است.",
+        madeBefore: "ساخته شده با",
+        madeAfter: "توسط کیان ابرناک",
       },
     },
   },
