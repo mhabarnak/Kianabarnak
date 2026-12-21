@@ -423,7 +423,37 @@
           <!-- Populated from config.js -->
         </div>
 
-        <div class="projects-grid" id="projectsGrid">
+        <!-- 3D Obsidian & Crimson Treasure Chest Launch Stage -->
+        <div class="chest-stage" id="projectsChestStage">
+          <div class="chest-beam" aria-hidden="true"></div>
+          <div class="chest-sparks" id="chestSparks" aria-hidden="true"></div>
+          <button
+            type="button"
+            class="chest-box"
+            id="projectsChestBtn"
+            aria-label="باز کردن صندوقچه پروژه‌ها"
+            title="کلیک برای بازپخش انیمیشن صندوقچه"
+          >
+            <span class="chest-lid" aria-hidden="true">
+              <span class="chest-lid__rib chest-lid__rib--l"></span>
+              <span class="chest-lid__rib chest-lid__rib--r"></span>
+              <span class="chest-lid__trim"></span>
+            </span>
+            <span class="chest-interior" aria-hidden="true"></span>
+            <span class="chest-base" aria-hidden="true">
+              <span class="chest-base__rib chest-base__rib--l"></span>
+              <span class="chest-base__rib chest-base__rib--r"></span>
+              <span class="chest-lock">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="12 5 20 19 4 19" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </span>
+            <span class="chest-shadow" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="projects-grid is-awaiting-chest" id="projectsGrid">
           <!-- Populated from config.js -->
         </div>
       </div>

@@ -503,6 +503,168 @@
 
       bindTilt(card, 7);
     });
+
+    // If chest has already opened, keep cards visible immediately on filter/lang switch
+    if (projectsChestOpened) {
+      grid.classList.remove("is-awaiting-chest");
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 3D Obsidian & Crimson Treasure Chest Launch Sequence for Projects
+  // --------------------------------------------------------------------------
+  let projectsChestOpened = false;
+  let projectsChestAnimating = false;
+
+  function spawnChestSparks() {
+    const container = document.getElementById("chestSparks");
+    if (!container || prefersReducedMotion) return;
+    container.innerHTML = "";
+    const count = isTouchDevice ? 8 : 14;
+    for (let i = 0; i < count; i++) {
+      const spark = document.createElement("span");
+      spark.className = "chest-spark";
+      const angle = ((i / (count - 1)) - 0.5) * 140 + (Math.random() - 0.5) * 20;
+      const dist = 70 + Math.random() * 95;
+      const rad = (angle * Math.PI) / 180;
+      const tx = Math.sin(rad) * dist;
+      const ty = -Math.cos(rad) * dist - 20;
+      spark.style.setProperty("--tx", `${tx.toFixed(0)}px`);
+      spark.style.setProperty("--ty", `${ty.toFixed(0)}px`);
+      spark.style.setProperty("--sz", `${(4 + Math.random() * 5).toFixed(0)}px`);
+      spark.style.setProperty("--dur", `${(0.75 + Math.random() * 0.55).toFixed(2)}s`);
+      spark.style.animationDelay = `${(Math.random() * 0.16).toFixed(2)}s`;
+      container.appendChild(spark);
+      setTimeout(() => spark.remove(), 1450);
+    }
+  }
+
+  function launchProjectsFromChest(isReplay = false) {
+    const stage = document.getElementById("projectsChestStage");
+    const chestBtn = document.getElementById("projectsChestBtn");
+    const grid = document.getElementById("projectsGrid");
+    if (!stage || !chestBtn || !grid) return;
+    if (projectsChestAnimating) return;
+
+    const cards = Array.from(grid.querySelectorAll(".project-card"));
+    if (prefersReducedMotion || typeof Element.prototype.animate !== "function") {
+      projectsChestOpened = true;
+      stage.classList.add("is-open");
+      grid.classList.remove("is-awaiting-chest");
+      return;
+    }
+
+    projectsChestAnimating = true;
+    projectsChestOpened = true;
+
+    if (isReplay) {
+      stage.classList.remove("is-open");
+    }
+
+    // 1. Hide cards inside the chest before launch
+    grid.classList.add("is-awaiting-chest");
+    chestBtn.classList.remove("is-charging");
+    void chestBtn.offsetWidth;
+    chestBtn.classList.add("is-charging");
+
+    // 2. Swing the 3D lid open & fire crimson volumetric light + sparks
+    setTimeout(() => {
+      chestBtn.classList.remove("is-charging");
+      stage.classList.add("is-open");
+      spawnChestSparks();
+    }, 280);
+
+    // 3. Launch each project card out of the open chest mouth in order!
+    setTimeout(() => {
+      const chestRect = chestBtn.getBoundingClientRect();
+      const chestOriginX = chestRect.left + chestRect.width * 0.5;
+      const chestOriginY = chestRect.top + chestRect.height * 0.34;
+
+      grid.classList.remove("is-awaiting-chest");
+
+      let maxEndMs = 0;
+      cards.forEach((card, idx) => {
+        const cardRect = card.getBoundingClientRect();
+        const cardCenterX = cardRect.left + cardRect.width * 0.5;
+        const cardCenterY = cardRect.top + cardRect.height * 0.5;
+
+        const dx = chestOriginX - cardCenterX;
+        const dy = chestOriginY - cardCenterY;
+        const spreadTilt = (idx - (cards.length - 1) / 2) * 11;
+        const delay = idx * 175;
+        const duration = 880;
+        maxEndMs = Math.max(maxEndMs, delay + duration);
+
+        card.style.opacity = "0";
+        const anim = card.animate(
+          [
+            {
+              transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.12) rotate(${(-spreadTilt).toFixed(1)}deg)`,
+              opacity: 0,
+              offset: 0,
+            },
+            {
+              transform: `translate3d(${(dx * 0.52).toFixed(1)}px, ${(dy - 125).toFixed(1)}px, 0) scale(0.68) rotate(${(spreadTilt * 0.65).toFixed(1)}deg)`,
+              opacity: 1,
+              offset: 0.34,
+            },
+            {
+              transform: `translate3d(0px, -12px, 0) scale(1.035) rotate(0deg)`,
+              opacity: 1,
+              offset: 0.78,
+            },
+            {
+              transform: `translate3d(0px, 0px, 0) scale(1) rotate(0deg)`,
+              opacity: 1,
+              offset: 1,
+            },
+          ],
+          {
+            duration,
+            delay,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "both",
+          }
+        );
+
+        anim.onfinish = () => {
+          card.style.opacity = "";
+          card.style.transform = "";
+          anim.cancel();
+        };
+      });
+
+      setTimeout(() => {
+        projectsChestAnimating = false;
+      }, maxEndMs + 80);
+    }, 470);
+  }
+
+  function initProjectsChestObserver() {
+    const projectsSec = document.getElementById("projects");
+    const chestBtn = document.getElementById("projectsChestBtn");
+    if (!projectsSec || !chestBtn) return;
+
+    chestBtn.addEventListener("click", () => {
+      launchProjectsFromChest(true);
+    });
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !projectsChestOpened) {
+              obs.disconnect();
+              launchProjectsFromChest(false);
+            }
+          });
+        },
+        { threshold: 0.16, rootMargin: "0px 0px -60px 0px" }
+      );
+      obs.observe(projectsSec);
+    } else {
+      launchProjectsFromChest(false);
+    }
   }
 
   const SKILL_ICONS = {
@@ -837,33 +999,111 @@
     contactForm.reset();
   });
 
-  // Interactive Footer Heart Burst Signature
+  // Interactive Global Shared Footer Heart Counter
   const footerHeartBtn = document.getElementById("footerHeartBtn");
   const footerHeartCount = document.getElementById("footerHeartCount");
-  let heartClicks = Number(localStorage.getItem("kianabarnak_hearts") || 0);
-  if (footerHeartCount && heartClicks > 0) {
+  const LIKE_STORAGE_COUNT = "kianabarnak_global_hearts";
+  const LIKE_STORAGE_FLAG = "kianabarnak_has_liked";
+  const LIKE_ENDPOINTS = [
+    {
+      get: "https://abacus.jasoncameron.dev/get/kianabarnak-portfolio/likes",
+      hit: "https://abacus.jasoncameron.dev/hit/kianabarnak-portfolio/likes",
+    },
+    {
+      get: "https://countapi.mileshilliard.com/api/v1/get/kianabarnak_portfolio_likes",
+      hit: "https://countapi.mileshilliard.com/api/v1/hit/kianabarnak_portfolio_likes",
+    },
+  ];
+
+  let activeLikeProvider = 0;
+  let globalHeartCount = Number(localStorage.getItem(LIKE_STORAGE_COUNT) || 0);
+  let hasLikedSite = localStorage.getItem(LIKE_STORAGE_FLAG) === "1";
+  let likeRequestInFlight = false;
+
+  function renderHeartCount(val) {
+    if (!footerHeartCount) return;
+    const safeVal = Math.max(0, Number(val) || 0);
+    globalHeartCount = safeVal;
+    localStorage.setItem(LIKE_STORAGE_COUNT, String(safeVal));
     footerHeartCount.hidden = false;
-    footerHeartCount.textContent = `+${heartClicks}`;
+    footerHeartCount.textContent = safeVal.toLocaleString("en-US");
   }
-  footerHeartBtn?.addEventListener("click", () => {
-    heartClicks += 1;
-    localStorage.setItem("kianabarnak_hearts", String(heartClicks));
-    if (footerHeartCount) {
-      footerHeartCount.hidden = false;
-      footerHeartCount.textContent = `+${heartClicks}`;
-    }
-    const wrap = footerHeartBtn.querySelector(".footer-heart-wrap");
-    if (wrap && !prefersReducedMotion) {
-      for (let i = 0; i < 5; i++) {
-        const spark = document.createElement("span");
-        spark.className = "heart-spark";
-        spark.textContent = "♥";
-        spark.style.setProperty("--sx", `${((Math.random() - 0.5) * 44).toFixed(0)}px`);
-        wrap.appendChild(spark);
-        setTimeout(() => spark.remove(), 900);
+
+  async function requestGlobalLikes(action) {
+    for (let offset = 0; offset < LIKE_ENDPOINTS.length; offset++) {
+      const idx = (activeLikeProvider + offset) % LIKE_ENDPOINTS.length;
+      const url = LIKE_ENDPOINTS[idx][action];
+      try {
+        const res = await fetch(url, { method: "GET", mode: "cors", cache: "no-store" });
+        if (res.status === 404 && action === "get") {
+          activeLikeProvider = idx;
+          return 0;
+        }
+        if (!res.ok) continue;
+        const data = await res.json();
+        const parsed = Number(data?.value);
+        if (!Number.isNaN(parsed) && parsed >= 0) {
+          activeLikeProvider = idx;
+          return parsed;
+        }
+      } catch {
+        // Try next provider
       }
     }
-  });
+    return null;
+  }
+
+  function burstFooterHearts() {
+    const wrap = footerHeartBtn?.querySelector(".footer-heart-wrap");
+    if (!wrap || prefersReducedMotion) return;
+    for (let i = 0; i < 5; i++) {
+      const spark = document.createElement("span");
+      spark.className = "heart-spark";
+      spark.textContent = "♥";
+      spark.style.setProperty("--sx", `${((Math.random() - 0.5) * 44).toFixed(0)}px`);
+      wrap.appendChild(spark);
+      setTimeout(() => spark.remove(), 900);
+    }
+  }
+
+  if (footerHeartBtn) {
+    if (hasLikedSite) {
+      footerHeartBtn.classList.add("is-liked");
+      footerHeartBtn.setAttribute("aria-pressed", "true");
+    }
+    if (globalHeartCount > 0) {
+      renderHeartCount(globalHeartCount);
+    }
+
+    // Load live shared total across all visitors on page open
+    requestGlobalLikes("get").then((liveVal) => {
+      if (liveVal !== null) {
+        renderHeartCount(liveVal);
+      } else if (footerHeartCount && footerHeartCount.hidden) {
+        renderHeartCount(globalHeartCount);
+      }
+    });
+
+    footerHeartBtn.addEventListener("click", async () => {
+      burstFooterHearts();
+
+      if (hasLikedSite || likeRequestInFlight) return;
+      likeRequestInFlight = true;
+      hasLikedSite = true;
+      localStorage.setItem(LIKE_STORAGE_FLAG, "1");
+      footerHeartBtn.classList.add("is-liked");
+      footerHeartBtn.setAttribute("aria-pressed", "true");
+
+      // Optimistic immediate UI update
+      renderHeartCount(globalHeartCount + 1);
+
+      const updatedVal = await requestGlobalLikes("hit");
+      if (updatedVal !== null) {
+        renderHeartCount(updatedVal);
+      }
+      likeRequestInFlight = false;
+    });
+  }
 
   // Back to top
   document.getElementById("backToTopBtn")?.addEventListener("click", () => {
@@ -1724,6 +1964,7 @@
   initHero3D();
   initPortrait3DStage();
   initCrimsonEyes();
+  initProjectsChestObserver();
   document.querySelectorAll(".code-stage-card, .manifesto-block").forEach((el) => bindTilt(el, 7));
   runCinematicEntrance();
 })();
