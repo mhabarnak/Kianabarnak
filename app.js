@@ -658,10 +658,9 @@
         curPx += (targetPx - curPx) * 0.06;
         curPy += (targetPy - curPy) * 0.06;
         if (window.scrollY < window.innerHeight) {
-          // 3D depth: portrait turns toward the cursor, side columns float on their own planes
-          portraitParallax.style.transform = `perspective(1400px) translate3d(${(curPx * -18).toFixed(2)}px, ${(curPy * -10).toFixed(2)}px, 0) rotateY(${(curPx * 11).toFixed(2)}deg) rotateX(${(curPy * -8).toFixed(2)}deg)`;
-          if (heroLeft) heroLeft.style.transform = `perspective(1200px) translate3d(${(curPx * 18).toFixed(2)}px, ${(curPy * 12).toFixed(2)}px, 0) rotateY(${(curPx * 7).toFixed(2)}deg) rotateX(${(curPy * -5).toFixed(2)}deg)`;
-          if (heroRight) heroRight.style.transform = `perspective(1200px) translate3d(${(curPx * 26).toFixed(2)}px, ${(curPy * 14).toFixed(2)}px, 0) rotateY(${(curPx * 7).toFixed(2)}deg) rotateX(${(curPy * -5).toFixed(2)}deg)`;
+          // Keep portrait rock-steady & fixed; side columns float softly in 3D space
+          if (heroLeft) heroLeft.style.transform = `perspective(1200px) translate3d(${(curPx * 14).toFixed(2)}px, ${(curPy * 9).toFixed(2)}px, 0) rotateY(${(curPx * 5).toFixed(2)}deg) rotateX(${(curPy * -4).toFixed(2)}deg)`;
+          if (heroRight) heroRight.style.transform = `perspective(1200px) translate3d(${(curPx * 18).toFixed(2)}px, ${(curPy * 11).toFixed(2)}px, 0) rotateY(${(curPx * 5).toFixed(2)}deg) rotateX(${(curPy * -4).toFixed(2)}deg)`;
         }
       } else if (portraitParallax) {
         portraitParallax.style.transform = "";
@@ -983,7 +982,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Hero Interactive 3D Luminous Constellation + Magnetic Threads + Click Ripple
+  // Hero 3D Architectural Perspective Grid & Depth Planes (strictly in background, never over face)
   // --------------------------------------------------------------------------
   function initHero3D() {
     const canvas = document.getElementById("heroCanvas");
@@ -994,48 +993,13 @@
 
     let w = 0;
     let h = 0;
-    let points = [];
-    let ripples = [];
-    let mx = -9999;
-    let my = -9999;
-    let smx = -9999;
-    let smy = -9999;
-    let pointerActive = false;
-    let tRotX = 0;
-    let tRotY = 0;
-    let rotX = 0;
-    let rotY = 0;
-    let spin = 0;
+    let mx = 0.5;
+    let my = 0.5;
+    let smx = 0.5;
+    let smy = 0.5;
+    let offsetZ = 0;
+    let pulse = 0;
     let visible = true;
-
-    function build() {
-      const mobile = window.innerWidth < 760;
-      const count = mobile ? 95 : 170;
-      const golden = Math.PI * (3 - Math.sqrt(5));
-      points = [];
-      for (let i = 0; i < count; i++) {
-        // Blend orbital torus-shell + floating outer depth stars for a rich 3D space
-        const t = i / count;
-        const angle = golden * i;
-        const ringBand = i % 3 === 0 ? 1.18 : 0.72 + (i % 5) * 0.14;
-        const y = (1 - t * 2) * 0.85;
-        const r = Math.sqrt(Math.max(0.05, 1 - y * y)) * ringBand;
-        const toneRoll = Math.random();
-        const tone = toneRoll < 0.32 ? "gold" : toneRoll < 0.55 ? "sky" : "ivory";
-        points.push({
-          x: Math.cos(angle) * r,
-          y,
-          z: Math.sin(angle) * r,
-          tone,
-          s: 1.2 + Math.random() * 1.6,
-          ox: 0,
-          oy: 0,
-          sx: 0,
-          sy: 0,
-          alpha: 0.4,
-        });
-      }
-    }
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1050,33 +1014,17 @@
 
     hero.addEventListener("pointermove", (e) => {
       const rect = hero.getBoundingClientRect();
-      mx = e.clientX - rect.left;
-      my = e.clientY - rect.top;
-      if (!pointerActive) {
-        smx = mx;
-        smy = my;
-        pointerActive = true;
-      }
-      tRotY = (mx / w - 0.5) * 1.15;
-      tRotX = (my / h - 0.5) * 0.75;
+      mx = (e.clientX - rect.left) / Math.max(1, w);
+      my = (e.clientY - rect.top) / Math.max(1, h);
     });
 
     hero.addEventListener("pointerleave", () => {
-      pointerActive = false;
-      tRotX = 0;
-      tRotY = 0;
+      mx = 0.5;
+      my = 0.5;
     });
 
-    // Interactive click shockwave pulse across the 3D field
-    hero.addEventListener("pointerdown", (e) => {
-      const rect = hero.getBoundingClientRect();
-      ripples.push({
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-        r: 12,
-        maxR: Math.min(w, h) * 0.65,
-        alpha: 0.7,
-      });
+    hero.addEventListener("pointerdown", () => {
+      pulse = 1;
     });
 
     if ("IntersectionObserver" in window) {
@@ -1085,180 +1033,92 @@
       }).observe(hero);
     }
 
+    function project(x, y, z, cx, cy, fov) {
+      const s = fov / (fov + z);
+      return { x: cx + x * s, y: cy + y * s, s };
+    }
+
     function frame() {
       if (visible && w > 0) {
-        spin += 0.0022;
-        rotX += (tRotX - rotX) * 0.05;
-        rotY += (tRotY - rotY) * 0.05;
-        if (pointerActive) {
-          smx += (mx - smx) * 0.16;
-          smy += (my - smy) * 0.16;
-        }
+        smx += (mx - smx) * 0.06;
+        smy += (my - smy) * 0.06;
+        offsetZ = (offsetZ + 0.008) % 1;
+        pulse *= 0.94;
 
         ctx.clearRect(0, 0, w, h);
 
-        // Soft magnetic cursor aura glow
-        if (pointerActive) {
-          const halo = ctx.createRadialGradient(smx, smy, 4, smx, smy, 190);
-          halo.addColorStop(0, "rgba(242, 194, 114, 0.16)");
-          halo.addColorStop(0.5, "rgba(96, 165, 250, 0.06)");
-          halo.addColorStop(1, "rgba(0, 0, 0, 0)");
-          ctx.fillStyle = halo;
-          ctx.beginPath();
-          ctx.arc(smx, smy, 190, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        const shiftX = (smx - 0.5) * 90;
+        const shiftY = (smy - 0.5) * 45;
+        const cx = w / 2 - shiftX;
+        const horizonY = h * 0.54 - shiftY * 0.6;
+        const fov = Math.min(w, h) * 0.72;
+        const floorY = h * 0.34;
+        const cols = 14;
+        const rows = 14;
+        const spanX = w * 1.45;
+        const depthStep = 140;
 
-        // Update & draw click shockwave ripples
-        for (let r = ripples.length - 1; r >= 0; r--) {
-          const rp = ripples[r];
-          rp.r += 9.5;
-          rp.alpha *= 0.945;
-          if (rp.alpha < 0.02 || rp.r > rp.maxR) {
-            ripples.splice(r, 1);
-            continue;
-          }
-          ctx.strokeStyle = `rgba(242, 194, 114, ${rp.alpha.toFixed(3)})`;
-          ctx.lineWidth = 1.4;
+        // 1. 3D Perspective Floor Grid (recedes smoothly into dark crimson horizon)
+        ctx.lineWidth = 1;
+        for (let r = 0; r < rows; r++) {
+          const z = (r + (1 - offsetZ)) * depthStep;
+          const depthFade = Math.max(0, 1 - r / rows);
+          const alpha = (0.04 + depthFade * 0.14 + pulse * 0.12 * depthFade);
+          const left = project(-spanX, floorY, z, cx, horizonY, fov);
+          const right = project(spanX, floorY, z, cx, horizonY, fov);
+          ctx.strokeStyle = `rgba(229, 9, 37, ${alpha.toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.moveTo(left.x, left.y);
+          ctx.lineTo(right.x, right.y);
           ctx.stroke();
         }
 
-        const mobile = w <= 960;
-        const stage = document.getElementById("heroPortraitStage");
-        const cx = w / 2;
-        const cy = mobile && stage ? stage.offsetTop + stage.offsetHeight * 0.48 : h * 0.46;
-        const R = mobile ? Math.min(w * 0.62, 270) : Math.min(w * 0.42, h * 0.54);
-        const fov = 2.8;
-        const ay = spin + rotY;
-        const ax = rotX + 0.14;
-        const cosY = Math.cos(ay);
-        const sinY = Math.sin(ay);
-        const cosX = Math.cos(ax);
-        const sinX = Math.sin(ax);
-        const cursorLinkDist = mobile ? 110 : 185;
-        const pairLinkDist = mobile ? 75 : 115;
-
-        // 1. Project 3D nodes & apply magnetic attraction + click ripple push
-        for (let i = 0; i < points.length; i++) {
-          const p = points[i];
-          const x1 = p.x * cosY - p.z * sinY;
-          const z1 = p.x * sinY + p.z * cosY;
-          const y1 = p.y * cosX - z1 * sinX;
-          const z2 = p.y * sinX + z1 * cosX;
-          const scale = fov / (fov + z2);
-          let sx = cx + x1 * R * scale;
-          let sy = cy + y1 * R * scale;
-
-          let tx = 0;
-          let ty = 0;
-          if (pointerActive) {
-            const dx = smx - sx;
-            const dy = smy - sy;
-            const d2 = dx * dx + dy * dy;
-            if (d2 < cursorLinkDist * cursorLinkDist && d2 > 4) {
-              const d = Math.sqrt(d2);
-              // Gentle orbital pull toward cursor ring
-              const pull = (1 - d / cursorLinkDist) * 18;
-              tx += (dx / d) * pull;
-              ty += (dy / d) * pull;
-            }
-          }
-
-          for (let r = 0; r < ripples.length; r++) {
-            const rp = ripples[r];
-            const dx = sx - rp.x;
-            const dy = sy - rp.y;
-            const d = Math.sqrt(dx * dx + dy * dy) || 1;
-            const band = Math.abs(d - rp.r);
-            if (band < 48) {
-              const push = (1 - band / 48) * 34 * rp.alpha;
-              tx += (dx / d) * push;
-              ty += (dy / d) * push;
-            }
-          }
-
-          p.ox += (tx - p.ox) * 0.14;
-          p.oy += (ty - p.oy) * 0.14;
-          p.sx = sx + p.ox;
-          p.sy = sy + p.oy;
-          const near = Math.max(0, Math.min(1, (1.2 - z2) / 2.2));
-          p.alpha = 0.16 + near * 0.68;
-          p.r = p.s * (0.65 + near * 1.15);
-        }
-
-        // 2. Draw delicate luminous constellation threads between nearby nodes & cursor
-        ctx.lineWidth = 0.8;
-        for (let i = 0; i < points.length; i++) {
-          const a = points[i];
-
-          // Link to user's cursor with warm golden silk threads
-          if (pointerActive) {
-            const dx = a.sx - smx;
-            const dy = a.sy - smy;
-            const d2 = dx * dx + dy * dy;
-            if (d2 < cursorLinkDist * cursorLinkDist) {
-              const dist = Math.sqrt(d2);
-              const lineAlpha = (1 - dist / cursorLinkDist) * 0.42;
-              ctx.strokeStyle = `rgba(242, 194, 114, ${lineAlpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.moveTo(a.sx, a.sy);
-              ctx.lineTo(smx, smy);
-              ctx.stroke();
-            }
-          }
-
-          // Link close neighboring 3D nodes into geometric mesh
-          for (let j = i + 1; j < points.length; j++) {
-            const b = points[j];
-            const dx = a.sx - b.sx;
-            const dy = a.sy - b.sy;
-            const d2 = dx * dx + dy * dy;
-            if (d2 < pairLinkDist * pairLinkDist) {
-              const dist = Math.sqrt(d2);
-              const lineAlpha = (1 - dist / pairLinkDist) * 0.14;
-              ctx.strokeStyle =
-                a.tone === "gold" || b.tone === "gold"
-                  ? `rgba(242, 194, 114, ${lineAlpha.toFixed(3)})`
-                  : `rgba(186, 214, 255, ${lineAlpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.moveTo(a.sx, a.sy);
-              ctx.lineTo(b.sx, b.sy);
-              ctx.stroke();
-            }
-          }
-        }
-
-        // 3. Draw glowing 3D star nodes
-        for (let i = 0; i < points.length; i++) {
-          const p = points[i];
-          ctx.fillStyle =
-            p.tone === "gold"
-              ? `rgba(242, 194, 114, ${p.alpha.toFixed(3)})`
-              : p.tone === "sky"
-              ? `rgba(147, 197, 253, ${(p.alpha * 0.88).toFixed(3)})`
-              : `rgba(248, 250, 252, ${(p.alpha * 0.82).toFixed(3)})`;
+        for (let c = -cols; c <= cols; c++) {
+          const x = (c / cols) * spanX;
+          const edgeFade = 1 - Math.abs(c) / (cols + 2);
+          const near = project(x, floorY, depthStep * 0.4, cx, horizonY, fov);
+          const far = project(x, floorY, depthStep * rows, cx, horizonY, fov);
+          ctx.strokeStyle = `rgba(229, 9, 37, ${(0.04 + edgeFade * 0.13 + pulse * 0.08).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(near.x, near.y);
+          ctx.lineTo(far.x, far.y);
+          ctx.stroke();
+        }
+
+        // 2. Subtle Architectural 3D Depth Frames (outer perimeter only, framing Kian cleanly)
+        const frames = [1.4, 2.6, 4.0];
+        for (let f = 0; f < frames.length; f++) {
+          const z = frames[f] * 260;
+          const halfW = w * 0.56;
+          const halfH = h * 0.42;
+          const tl = project(-halfW, -halfH, z, cx, horizonY - h * 0.06, fov);
+          const tr = project(halfW, -halfH, z, cx, horizonY - h * 0.06, fov);
+          const br = project(halfW, halfH, z, cx, horizonY - h * 0.06, fov);
+          const bl = project(-halfW, halfH, z, cx, horizonY - h * 0.06, fov);
+          const fAlpha = 0.055 - f * 0.012 + pulse * 0.05;
+          ctx.strokeStyle = f === 0
+            ? `rgba(229, 9, 37, ${(fAlpha + 0.05).toFixed(3)})`
+            : `rgba(255, 255, 255, ${fAlpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(tl.x, tl.y);
+          ctx.lineTo(tr.x, tr.y);
+          ctx.lineTo(br.x, br.y);
+          ctx.lineTo(bl.x, bl.y);
+          ctx.closePath();
+          ctx.stroke();
         }
       }
       requestAnimationFrame(frame);
     }
 
-    build();
     resize();
     let resizeTimer;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        build();
-        resize();
-      }, 150);
+      resizeTimer = setTimeout(resize, 150);
     });
     requestAnimationFrame(frame);
-    setTimeout(() => canvas.classList.add("is-ready"), 1300);
+    setTimeout(() => canvas.classList.add("is-ready"), 1200);
   }
 
   // --------------------------------------------------------------------------
