@@ -5906,6 +5906,66 @@ html[lang="fa"] .hero__headline {
   }
 }
 
+/* ============================================================================
+   V26 CONTENT PROTECTION (ANTI-COPY, ANTI-DRAG, PRINT BLOCK & BLUR SHIELD)
+   ============================================================================ */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+body.shield-blur main,
+body.shield-blur .wide-portrait-stage,
+body.shield-blur .footer {
+  filter: blur(22px) brightness(0.35);
+  transition: filter 0.12s ease;
+}
+
+.shield-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  z-index: 99999;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 9, 37, 0.55);
+  background: rgba(12, 10, 12, 0.94);
+  color: #f5f4f2;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 24px rgba(229, 9, 37, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.shield-toast.is-shown {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media print {
+  html,
+  body {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
