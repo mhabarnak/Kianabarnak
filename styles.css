@@ -3556,6 +3556,401 @@ body.perf-lite .contact {
   background: #0a0a0c;
 }
 
+/* ============================================================================
+   V12 LUXURY UI OVERHAUL:
+   - Proper Floating Pill Navbar & Structured Slide-Over Mobile Menu
+   - Sculpted 3D Editorial Portrait Card (no stretched/awkward full-page ghost)
+   - Ultra-Lightweight Full-Site 3D Wireframe Wave Background (desktop & mobile)
+   ============================================================================ */
+
+/* Global Lightweight 3D Canvas behind the entire website */
+.bg-3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.bg-3d-canvas.is-ready {
+  opacity: 1;
+}
+
+main,
+.footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Transparent-friendly sections so the 3D background breathes gently behind the whole site */
+.hero {
+  background: transparent;
+  min-height: 100svh;
+  padding-top: calc(var(--nav-h) + 18px);
+}
+
+.section {
+  background: rgba(8, 8, 10, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about,
+.skills,
+.contact {
+  background: rgba(10, 10, 13, 0.76);
+}
+
+body.perf-lite .section {
+  background: rgba(8, 8, 10, 0.84);
+}
+
+body.perf-lite .about,
+body.perf-lite .skills,
+body.perf-lite .contact {
+  background: rgba(10, 10, 13, 0.88);
+}
+
+/* Proper Luxury Floating Pill Navbar */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.12rem;
+  letter-spacing: 0.03em;
+}
+
+.brand-mark__badge {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(229, 9, 37, 0.85);
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(16, 16, 20, 0.78);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.nav-pill .nav-link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-pill .nav-link::after {
+  display: none;
+}
+
+.nav-pill .nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-pill .nav-link.active {
+  color: #ffffff;
+  background: rgba(229, 9, 37, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(229, 9, 37, 0.42);
+}
+
+/* 3-Line Crisp Hamburger Button */
+.hamburger {
+  gap: 5px;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(18, 18, 22, 0.85);
+}
+
+.hamburger__line {
+  width: 18px;
+  height: 1.6px;
+}
+
+.hamburger.is-open .hamburger__line:nth-child(1) {
+  transform: translateY(6.6px) rotate(45deg);
+}
+
+.hamburger.is-open .hamburger__line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.hamburger.is-open .hamburger__line:nth-child(3) {
+  transform: translateY(-6.6px) rotate(-45deg);
+}
+
+/* Proper Structured Slide-Over Mobile Navigation Drawer (above fixed navbar) */
+.mobile-drawer {
+  z-index: 320;
+}
+
+.mobile-drawer__panel {
+  inset-block: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  width: min(360px, 88vw);
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, #111116 0%, #09090c 100%);
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.78);
+  transform: translateX(100%);
+  opacity: 1;
+  transition: transform 0.45s var(--ease-expo);
+}
+
+html[dir="rtl"] .mobile-drawer__panel {
+  transform: translateX(-100%);
+}
+
+.mobile-drawer.is-open .mobile-drawer__panel {
+  transform: translateX(0);
+}
+
+.mobile-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.mobile-drawer__close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  display: grid;
+  place-items: center;
+  color: var(--text-primary);
+}
+
+.mobile-drawer__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mobile-drawer__links {
+  gap: 8px;
+}
+
+.mobile-link {
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.mobile-link:hover {
+  color: #ffffff;
+  background: rgba(229, 9, 37, 0.14);
+  border-color: rgba(229, 9, 37, 0.42);
+  padding-inline-start: 18px;
+}
+
+.mobile-link__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.mobile-link__icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.mobile-link__label {
+  flex: 1;
+}
+
+/* Clean 2-Column Editorial Hero Grid */
+.hero__grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding-block: clamp(20px, 3.5vh, 42px);
+}
+
+.hero__left {
+  max-width: 600px;
+  gap: 16px;
+}
+
+.hero__headline {
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+}
+
+html[lang="fa"] .hero__headline {
+  font-size: clamp(2.45rem, 4.4vw, 4.25rem);
+  line-height: 1.16;
+}
+
+.hero__tagline {
+  font-size: 1.02rem;
+  color: var(--text-primary);
+  opacity: 0.88;
+  max-width: 48ch;
+}
+
+.hero__statement {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  max-width: 52ch;
+}
+
+/* Sculpted 3D Editorial Portrait Card */
+.hero__portrait-card-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-portrait-card {
+  position: relative;
+  width: min(440px, 100%);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: linear-gradient(180deg, rgba(22, 14, 16, 0.92) 0%, rgba(11, 11, 14, 0.96) 100%);
+  padding: 12px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.72),
+    0 0 60px rgba(229, 9, 37, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform-style: preserve-3d;
+}
+
+.hero-portrait-card__aura {
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  border-radius: 32px;
+  background: radial-gradient(circle at 50% 35%, rgba(229, 9, 37, 0.34), transparent 68%);
+  filter: blur(34px);
+  pointer-events: none;
+}
+
+.hero-portrait-card__media {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #08080a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-portrait-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  filter: contrast(1.04) saturate(1.06);
+  transition: transform 0.8s var(--ease-expo);
+}
+
+.hero-portrait-card:hover .hero-portrait-card__img {
+  transform: scale(1.035);
+}
+
+.hero-portrait-card__vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 8, 10, 0.72) 0%, transparent 38%);
+  pointer-events: none;
+}
+
+.hero-portrait-card__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 6px 4px;
+}
+
+.hero-portrait-card__id {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hero-portrait-card__name {
+  font-family: "Satoshi", "General Sans", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.hero-portrait-card__link {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.hero-portrait-card__link:hover {
+  border-color: var(--accent);
+  color: #ffffff;
+  background: rgba(229, 9, 37, 0.15);
+}
+
+@media (max-width: 960px) {
+  .nav-pill,
+  .btn-nav {
+    display: none;
+  }
+
+  .hero {
+    padding-top: calc(var(--nav-h) + 14px);
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 8px;
+  }
+
+  .hero__portrait-card-wrap {
+    order: -1;
+  }
+
+  .hero-portrait-card {
+    width: min(380px, 100%);
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  .hero-portrait-card__media {
+    aspect-ratio: 4 / 3.6;
+    border-radius: 14px;
+  }
+
+  .hero__headline {
+    font-size: clamp(2.2rem, 9.5vw, 3.2rem);
+  }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

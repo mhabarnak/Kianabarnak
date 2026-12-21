@@ -578,8 +578,9 @@
   }
 
   hamburgerBtn?.addEventListener("click", toggleMobileMenu);
+  document.getElementById("mobileCloseBtn")?.addEventListener("click", closeMobileMenu);
   document.getElementById("mobileBackdrop")?.addEventListener("click", closeMobileMenu);
-  document.querySelectorAll(".mobile-link, .mobile-drawer__cta").forEach((link) => {
+  document.querySelectorAll(".mobile-link, .mobile-drawer__cta, .mobile-drawer__brand").forEach((link) => {
     link.addEventListener("click", closeMobileMenu);
   });
 
@@ -609,18 +610,6 @@
     // Show floating mobile dock once user scrolls past initial hero fold
     if (mobileDock) {
       mobileDock.classList.toggle("is-visible", scrollY > 260);
-    }
-
-    // Gently dim the fixed desktop backdrop portrait as user scrolls past the hero
-    const portraitStage = document.getElementById("heroPortraitStage");
-    if (portraitStage) {
-      if (window.innerWidth > 960) {
-        const progress = Math.min(1, scrollY / (window.innerHeight * 0.85));
-        const opacity = 1 - progress * 0.82; // 1.0 in hero -> 0.18 ambient backdrop while scrolling
-        portraitStage.style.opacity = opacity.toFixed(3);
-      } else {
-        portraitStage.style.opacity = "";
-      }
     }
 
     // Active section highlight (navbar + mobile dock)
@@ -781,20 +770,6 @@
       ringY += (mouseY - ringY) * 0.16;
       if (dot) dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
       if (ring) ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-
-      if (portraitParallax && window.innerWidth > 960) {
-        curPx += (targetPx - curPx) * 0.06;
-        curPy += (targetPy - curPy) * 0.06;
-        if (window.scrollY < window.innerHeight) {
-          // Keep portrait rock-steady & fixed; side columns float softly in 3D space
-          if (heroLeft) heroLeft.style.transform = `perspective(1200px) translate3d(${(curPx * 14).toFixed(2)}px, ${(curPy * 9).toFixed(2)}px, 0) rotateY(${(curPx * 5).toFixed(2)}deg) rotateX(${(curPy * -4).toFixed(2)}deg)`;
-          if (heroRight) heroRight.style.transform = `perspective(1200px) translate3d(${(curPx * 18).toFixed(2)}px, ${(curPy * 11).toFixed(2)}px, 0) rotateY(${(curPx * 5).toFixed(2)}deg) rotateX(${(curPy * -4).toFixed(2)}deg)`;
-        }
-      } else if (portraitParallax) {
-        portraitParallax.style.transform = "";
-        if (heroLeft) heroLeft.style.transform = "";
-        if (heroRight) heroRight.style.transform = "";
-      }
 
       requestAnimationFrame(animateCursor);
     }
@@ -1123,14 +1098,12 @@
   }
 
   // --------------------------------------------------------------------------
-  // Hero 3D Architectural Perspective Grid (adaptive FPS, pauses when hidden/mobile)
+  // Ultra-Lightweight Full-Site 3D Wireframe Wave & Orbital Ring (Desktop + Mobile)
+  // Zero Three.js bloat, ~100-220 vertices, adaptive 30/60fps, pauses when hidden
   // --------------------------------------------------------------------------
   function initHero3D() {
-    const canvas = document.getElementById("heroCanvas");
-    const hero = document.getElementById("home");
-    if (!canvas || !hero || prefersReducedMotion || (navigator.connection && navigator.connection.saveData)) return;
-    // Skip continuous canvas loop on narrow mobile screens to keep battery & weak CPUs at 60fps
-    if (window.innerWidth <= 768) return;
+    const canvas = document.getElementById("bg3dCanvas");
+    if (!canvas || prefersReducedMotion || (navigator.connection && navigator.connection.saveData)) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -1140,16 +1113,18 @@
     let my = 0.5;
     let smx = 0.5;
     let smy = 0.5;
-    let offsetZ = 0;
-    let pulse = 0;
-    let visible = true;
+    let t = 0;
     let lastFrameTime = 0;
-    const minFrameInterval = isLowEndDevice ? 33 : 16; // 30fps on weak CPUs, 60fps on fast GPUs
+
+    function isMobileView() {
+      return window.innerWidth <= 960;
+    }
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, isLowEndDevice ? 1 : 1.5);
-      w = hero.clientWidth;
-      h = hero.clientHeight;
+      const mobile = isMobileView();
+      const dpr = Math.min(window.devicePixelRatio || 1, mobile || isLowEndDevice ? 1 : 1.35);
+      w = window.innerWidth;
+      h = window.innerHeight;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = `${w}px`;
@@ -1157,114 +1132,125 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    hero.addEventListener("pointermove", (e) => {
-      const rect = hero.getBoundingClientRect();
-      mx = (e.clientX - rect.left) / Math.max(1, w);
-      my = (e.clientY - rect.top) / Math.max(1, h);
-    });
-
-    hero.addEventListener("pointerleave", () => {
-      mx = 0.5;
-      my = 0.5;
-    });
-
-    hero.addEventListener("pointerdown", () => {
-      pulse = 1;
-    });
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-      }).observe(hero);
-    }
-
-    function project(x, y, z, cx, cy, fov) {
-      const s = fov / (fov + z);
-      return { x: cx + x * s, y: cy + y * s, s };
+    if (!isTouchDevice) {
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          mx = e.clientX / Math.max(1, w);
+          my = e.clientY / Math.max(1, h);
+        },
+        { passive: true }
+      );
     }
 
     function frame(now) {
       requestAnimationFrame(frame);
-      if (!visible || document.hidden || w <= 0 || window.innerWidth <= 768) return;
-      if (now - lastFrameTime < minFrameInterval) return;
+      if (document.hidden || w <= 0) return;
+
+      const mobile = isMobileView();
+      const minInterval = mobile || isLowEndDevice ? 33 : 16; // 30fps on phones/weak CPUs, 60fps on desktop
+      if (now - lastFrameTime < minInterval) return;
       lastFrameTime = now;
 
-      smx += (mx - smx) * 0.06;
-      smy += (my - smy) * 0.06;
-      offsetZ = (offsetZ + (isLowEndDevice ? 0.012 : 0.008)) % 1;
-      pulse *= 0.94;
+      t += mobile || isLowEndDevice ? 0.022 : 0.015;
+      smx += (mx - smx) * 0.05;
+      smy += (my - smy) * 0.05;
 
       ctx.clearRect(0, 0, w, h);
 
-      const shiftX = (smx - 0.5) * 90;
-      const shiftY = (smy - 0.5) * 45;
-      const cx = w / 2 - shiftX;
-      const horizonY = h * 0.54 - shiftY * 0.6;
-      const fov = Math.min(w, h) * 0.72;
-      const floorY = h * 0.34;
-      const cols = isLowEndDevice ? 9 : 14;
-      const rows = isLowEndDevice ? 9 : 14;
-      const spanX = w * 1.45;
-      const depthStep = 140;
+      const scrollShift = (window.scrollY || 0) * 0.0022;
+      const cols = mobile || isLowEndDevice ? 12 : 18;
+      const rows = mobile || isLowEndDevice ? 9 : 13;
+      const fov = Math.min(w, h) * 0.85;
+      const cx = w * 0.5 - (smx - 0.5) * (mobile ? 0 : 75);
+      const cy = h * 0.56 - (smy - 0.5) * (mobile ? 0 : 38);
+      const spanX = w * 1.4;
+      const depthGap = mobile ? 95 : 88;
+      const baseY = h * 0.28;
 
+      // Project a lightweight 3D undulating wireframe wave mesh
+      const grid = new Array(rows);
+      for (let r = 0; r < rows; r++) {
+        grid[r] = new Array(cols);
+        const z = 140 + r * depthGap;
+        const scale = fov / (fov + z);
+        for (let c = 0; c < cols; c++) {
+          const u = c / (cols - 1) - 0.5;
+          const x3 = u * spanX;
+          const wave =
+            Math.sin(u * 6.5 + t + scrollShift) * 28 +
+            Math.cos(r * 0.55 - t * 1.15 - scrollShift * 1.4) * 20;
+          const y3 = baseY + wave;
+          grid[r][c] = {
+            x: cx + x3 * scale,
+            y: cy + y3 * scale,
+            scale,
+          };
+        }
+      }
+
+      // Draw smooth horizontal 3D depth ribbons
       ctx.lineWidth = 1;
       for (let r = 0; r < rows; r++) {
-        const z = (r + (1 - offsetZ)) * depthStep;
-        const depthFade = Math.max(0, 1 - r / rows);
-        const alpha = 0.04 + depthFade * 0.14 + pulse * 0.12 * depthFade;
-        const left = project(-spanX, floorY, z, cx, horizonY, fov);
-        const right = project(spanX, floorY, z, cx, horizonY, fov);
-        ctx.strokeStyle = `rgba(229, 9, 37, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(left.x, left.y);
-        ctx.lineTo(right.x, right.y);
-        ctx.stroke();
-      }
-
-      for (let c = -cols; c <= cols; c++) {
-        const x = (c / cols) * spanX;
-        const edgeFade = 1 - Math.abs(c) / (cols + 2);
-        const near = project(x, floorY, depthStep * 0.4, cx, horizonY, fov);
-        const far = project(x, floorY, depthStep * rows, cx, horizonY, fov);
-        ctx.strokeStyle = `rgba(229, 9, 37, ${(0.04 + edgeFade * 0.13 + pulse * 0.08).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(near.x, near.y);
-        ctx.lineTo(far.x, far.y);
-        ctx.stroke();
-      }
-
-      const frames = isLowEndDevice ? [1.4, 2.8] : [1.4, 2.6, 4.0];
-      for (let f = 0; f < frames.length; f++) {
-        const z = frames[f] * 260;
-        const halfW = w * 0.56;
-        const halfH = h * 0.42;
-        const tl = project(-halfW, -halfH, z, cx, horizonY - h * 0.06, fov);
-        const tr = project(halfW, -halfH, z, cx, horizonY - h * 0.06, fov);
-        const br = project(halfW, halfH, z, cx, horizonY - h * 0.06, fov);
-        const bl = project(-halfW, halfH, z, cx, horizonY - h * 0.06, fov);
-        const fAlpha = 0.055 - f * 0.012 + pulse * 0.05;
+        const depthAlpha = Math.max(0.03, (1 - r / rows) * 0.24);
         ctx.strokeStyle =
-          f === 0
-            ? `rgba(229, 9, 37, ${(fAlpha + 0.05).toFixed(3)})`
-            : `rgba(255, 255, 255, ${fAlpha.toFixed(3)})`;
+          r % 3 === 0
+            ? `rgba(229, 9, 37, ${(depthAlpha + 0.06).toFixed(3)})`
+            : `rgba(255, 255, 255, ${(depthAlpha * 0.52).toFixed(3)})`;
         ctx.beginPath();
-        ctx.moveTo(tl.x, tl.y);
-        ctx.lineTo(tr.x, tr.y);
-        ctx.lineTo(br.x, br.y);
-        ctx.lineTo(bl.x, bl.y);
-        ctx.closePath();
+        for (let c = 0; c < cols; c++) {
+          const pt = grid[r][c];
+          if (c === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
         ctx.stroke();
       }
+
+      // Draw subtle longitudinal perspective lines
+      for (let c = 0; c < cols; c += 2) {
+        const edgeFade = 1 - Math.abs(c / (cols - 1) - 0.5) * 1.8;
+        ctx.strokeStyle = `rgba(229, 9, 37, ${(Math.max(0.02, edgeFade * 0.14)).toFixed(3)})`;
+        ctx.beginPath();
+        for (let r = 0; r < rows; r++) {
+          const pt = grid[r][c];
+          if (r === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+      }
+
+      // Subtle floating 3D tilted wireframe ring in deep upper background
+      const ringCx = cx + (mobile ? 0 : w * 0.04);
+      const ringCy = h * 0.34 - (smy - 0.5) * 20;
+      const ringR = Math.min(w, h) * (mobile ? 0.34 : 0.3);
+      const segments = mobile ? 28 : 44;
+      const tiltX = 0.65 + (smy - 0.5) * 0.3;
+      const rotZ = t * 0.35 + scrollShift * 0.4;
+      ctx.strokeStyle = "rgba(229, 9, 37, 0.16)";
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      for (let i = 0; i <= segments; i++) {
+        const a = (i / segments) * Math.PI * 2 + rotZ;
+        const rx = Math.cos(a) * ringR;
+        const rz = Math.sin(a) * ringR;
+        const ry = rz * Math.sin(tiltX);
+        const pScale = fov / (fov + rz * Math.cos(tiltX) + 320);
+        const sx = ringCx + rx * pScale;
+        const sy = ringCy + ry * pScale;
+        if (i === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
     }
 
     resize();
     let resizeTimer;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(resize, 150);
+      resizeTimer = setTimeout(resize, 160);
     });
     requestAnimationFrame(frame);
-    setTimeout(() => canvas.classList.add("is-ready"), 1100);
+    setTimeout(() => canvas.classList.add("is-ready"), 900);
   }
 
   // --------------------------------------------------------------------------
@@ -1277,6 +1263,6 @@
   onScroll();
   initDesktopMotion();
   initHero3D();
-  document.querySelectorAll(".editorial-frame__mask, .manifesto-block").forEach((el) => bindTilt(el, 6));
+  document.querySelectorAll(".hero-portrait-card, .editorial-frame__mask, .manifesto-block").forEach((el) => bindTilt(el, 6));
   runCinematicEntrance();
 })();
