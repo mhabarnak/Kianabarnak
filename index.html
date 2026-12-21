@@ -45,8 +45,26 @@
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- Ultra-Lightweight 3D Wireframe Wave Background (runs smoothly on desktop & smartphones) -->
+  <!-- Ultra-Lightweight 3D Wireframe Wave Background (behind entire site, desktop & mobile) -->
   <canvas class="bg-3d-canvas" id="bg3dCanvas" aria-hidden="true"></canvas>
+
+  <!-- Wide Full-Screen Interactive 3D Portrait Layer (matches reference composition) -->
+  <div class="wide-portrait-stage" id="widePortraitStage" aria-hidden="true">
+    <div class="wide-portrait-glow"></div>
+    <div class="wide-portrait-3d" id="widePortrait3D">
+      <img
+        src="portrait.jpg"
+        alt="Kianabarnak — Website Developer Portrait"
+        class="wide-portrait-img"
+        id="heroPortraitImg"
+        width="1440"
+        height="810"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="wide-portrait-fade"></div>
+    </div>
+  </div>
 
   <!-- Cinematic Kianabarnak Preloader (single unified brand) -->
   <div class="preloader" id="preloader" role="status" aria-label="Loading Kianabarnak Portfolio">
@@ -178,21 +196,35 @@
 
   <main id="mainContent">
     <!-- ============================================================
-         SECTION 1: SCULPTED EDITORIAL HERO + INTERACTIVE SLIDER
+         SECTION 1: WIDE FULL-SCREEN CINEMATIC HERO (Reference Composition)
     ============================================================ -->
     <section class="hero" id="home" aria-label="Hero">
-      <div class="hero__atmosphere" aria-hidden="true">
-        <div class="hero__glow hero__glow--primary" id="heroGlowPrimary"></div>
-        <div class="hero__glow hero__glow--secondary" id="heroGlowSecondary"></div>
+      <!-- Top Editorial Meta Strip (matching reference) -->
+      <div class="hero__meta-strip container hero-reveal">
+        <div class="availability-pill">
+          <span class="availability-pill__dot" aria-hidden="true"></span>
+          <span data-i18n="hero.availability">آماده پذیرش پروژه جدید</span>
+        </div>
+        <span class="hero__meta-role" data-i18n="about.photoCaption">Kianabarnak // برنامه‌نویس و سایت‌نویس</span>
       </div>
 
-      <!-- Clean 2-Column Editorial Hero: Typography + Sculpted 3D Portrait Card -->
-      <div class="hero__grid container">
+      <!-- Mobile Wide Portrait Frame (shown cleanly above text on smartphones only) -->
+      <div class="hero__mobile-wide-portrait" aria-hidden="true">
+        <img
+          src="portrait.jpg"
+          alt="Kianabarnak"
+          class="hero__mobile-wide-img"
+          width="1440"
+          height="810"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <div class="hero__mobile-wide-fade"></div>
+      </div>
+
+      <!-- Symmetric 3-Zone Wide Hero Framing Kian's Center Portrait -->
+      <div class="hero__grid hero__grid--wide container">
         <div class="hero__left">
-          <div class="availability-pill hero-reveal">
-            <span class="availability-pill__dot" aria-hidden="true"></span>
-            <span data-i18n="hero.availability">آماده پذیرش پروژه جدید</span>
-          </div>
           <p class="hero__intro hero-reveal" data-i18n="hero.introSmall">سلام، من Kianabarnak هستم.</p>
           <h1 class="hero__headline">
             <span class="line-mask">
@@ -204,12 +236,6 @@
               </span>
             </span>
           </h1>
-          <p class="hero__tagline hero-reveal" data-i18n="hero.tagline">
-            پیاده‌سازی ۱۰۰٪ یک سایت کامل، مدرن و مشتری‌پسند؛ از طراحی تا کدنویسی و اجرا با خودم.
-          </p>
-          <p class="hero__statement hero-reveal" data-i18n="hero.rightIntro">
-            برنامه‌نویس و سایت‌نویس؛ طراحی، کدنویسی، موشن و پیاده‌سازی صددرصدی یک وب‌سایت کامل از صفر تا صد توسط خودم انجام می‌شود.
-          </p>
           <div class="hero__cta-wrap hero-reveal">
             <a href="#contact" class="btn-primary magnetic" data-magnetic>
               <span data-i18n="hero.ctaPrimary">سفارش پروژه شما</span>
@@ -225,50 +251,23 @@
           </div>
         </div>
 
-        <!-- Multi-Layer Interactive 3D Portrait Stage (feathered edges, orbital rings & depth layers) -->
-        <div class="hero__portrait-card-wrap hero-reveal">
-          <div class="portrait-3d-stage" id="heroPortraitStage3D">
-            <!-- Layer 0: Interactive Deep Crimson Backlight -->
-            <div class="p3d-layer p3d-aura" id="p3dAura" aria-hidden="true"></div>
+        <!-- Center open window for Kian's wide full-screen portrait -->
+        <div class="hero__center-window" aria-hidden="true"></div>
 
-            <!-- Layer 1: Rotating 3D Orbital Rings & Floating Corner Nodes -->
-            <div class="p3d-layer p3d-orbit p3d-orbit--outer" aria-hidden="true">
-              <span class="p3d-orbit__dot p3d-orbit__dot--a"></span>
-              <span class="p3d-orbit__dot p3d-orbit__dot--b"></span>
-            </div>
-            <div class="p3d-layer p3d-orbit p3d-orbit--inner" aria-hidden="true">
-              <span class="p3d-orbit__dot p3d-orbit__dot--c"></span>
-            </div>
-
-            <!-- Layer 2: Softly Edge-Faded Portrait (blends smoothly all around) -->
-            <div class="p3d-layer p3d-photo-wrap">
-              <img
-                src="portrait.jpg"
-                alt="Kianabarnak — Website Developer Portrait"
-                class="p3d-photo"
-                id="heroPortraitImg"
-                width="1440"
-                height="810"
-                decoding="async"
-                fetchpriority="high"
-              />
-              <div class="p3d-photo-sheen" aria-hidden="true"></div>
-            </div>
-
-            <!-- Layer 3: Floating 3D Foreground Glass Chips (distinct Z-depth parallax) -->
-            <div class="p3d-layer p3d-chip p3d-chip--top" aria-hidden="true">
-              <span class="p3d-chip__dot"></span>
-              <span>100% Full-Stack</span>
-            </div>
-            <div class="p3d-layer p3d-chip p3d-chip--side" aria-hidden="true">
-              <span class="p3d-chip__icon">◈</span>
-              <span>3D &amp; Motion</span>
-            </div>
-            <a href="#about" class="p3d-layer p3d-chip p3d-chip--bottom">
-              <span class="status-pulse" aria-hidden="true"></span>
-              <span class="p3d-chip__brand">Kianabarnak</span>
-              <span class="p3d-chip__sep">·</span>
+        <div class="hero__right">
+          <div class="hero__right-inner">
+            <span class="mono-accent hero-reveal">01 — INTRO</span>
+            <p class="hero__tagline hero-reveal" data-i18n="hero.tagline">
+              پیاده‌سازی ۱۰۰٪ یک سایت کامل، مدرن و مشتری‌پسند؛ از طراحی تا کدنویسی و اجرا با خودم.
+            </p>
+            <p class="hero__statement hero-reveal" data-i18n="hero.rightIntro">
+              برنامه‌نویس و سایت‌نویس؛ طراحی، کدنویسی، موشن و پیاده‌سازی صددرصدی یک وب‌سایت کامل از صفر تا صد توسط خودم انجام می‌شود.
+            </p>
+            <a href="#about" class="link-editorial hero-reveal magnetic" data-magnetic>
               <span data-i18n="hero.rightLink">بیشتر درباره من</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </a>
           </div>
         </div>

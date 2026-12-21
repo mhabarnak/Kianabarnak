@@ -4209,6 +4209,212 @@ html[lang="fa"] .hero__headline {
   100% { transform: perspective(900px) rotateY(4deg) rotateX(-2deg); }
 }
 
+/* ============================================================================
+   V14 WIDE FULL-SCREEN INTERACTIVE 3D PORTRAIT (Reference Composition)
+   - Full-bleed wide portrait spanning the entire site with interactive 3D depth
+   - 3D Wireframe Wave Canvas stays visible behind the entire site (z-index: 0)
+   - Symmetric 3-zone Hero framing Kian cleanly + translucent bottom slider
+   ============================================================================ */
+.bg-3d-canvas {
+  z-index: 0;
+}
+
+.wide-portrait-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1400px;
+  transition: opacity 0.35s ease;
+}
+
+.wide-portrait-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 56% 62% at 50% 42%, rgba(229, 9, 37, 0.28) 0%, rgba(120, 6, 20, 0.14) 44%, transparent 74%);
+  pointer-events: none;
+}
+
+.wide-portrait-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  mix-blend-mode: lighten;
+}
+
+.wide-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  filter: brightness(1.06) contrast(1.05) saturate(1.06);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+}
+
+.wide-portrait-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(8, 8, 8, 0.94) 0%, rgba(8, 8, 8, 0.32) 22%, transparent 48%),
+    radial-gradient(ellipse 88% 82% at 50% 42%, transparent 40%, rgba(8, 8, 8, 0.78) 100%);
+  pointer-events: none;
+}
+
+.hero {
+  background: transparent;
+  min-height: 100svh;
+  min-height: 100vh;
+  padding-top: calc(var(--nav-h) + 8px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero__meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.hero__meta-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+html[lang="fa"] .hero__meta-role {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+
+.hero__mobile-wide-portrait {
+  display: none;
+}
+
+.hero__grid--wide {
+  grid-template-columns: minmax(290px, 1.05fr) minmax(280px, 0.95fr) minmax(260px, 0.92fr);
+  gap: clamp(18px, 2.5vw, 36px);
+  align-items: center;
+  padding-block: clamp(18px, 3vh, 40px);
+}
+
+.hero__grid--wide .hero__left {
+  max-width: 470px;
+}
+
+.hero__grid--wide .hero__right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero__grid--wide .hero__right-inner {
+  max-width: 340px;
+  gap: 14px;
+}
+
+.hero__grid--wide .hero__tagline {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  opacity: 0.96;
+}
+
+.hero__grid--wide .hero__statement {
+  font-size: 0.88rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+/* Semi-transparent sections so both the 3D wave & dimmed wide portrait remain subtly alive */
+.section {
+  background: rgba(8, 8, 10, 0.74);
+}
+
+.about,
+.skills,
+.contact {
+  background: rgba(9, 9, 12, 0.78);
+}
+
+@media (max-width: 1120px) {
+  .hero__grid--wide {
+    grid-template-columns: minmax(250px, 1fr) minmax(200px, 0.7fr) minmax(230px, 0.9fr);
+  }
+}
+
+/* Mobile Wide Portrait Layout (clean full-width portrait at top, zero overlap with text) */
+@media (max-width: 960px) {
+  .wide-portrait-stage {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: var(--nav-h);
+    justify-content: flex-start;
+  }
+
+  .hero__meta-strip {
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+
+  .hero__mobile-wide-portrait {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: clamp(290px, 44vh, 430px);
+    overflow: hidden;
+    mix-blend-mode: lighten;
+  }
+
+  .hero__mobile-wide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    filter: brightness(1.06) contrast(1.05);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 76%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 76%, transparent 100%);
+  }
+
+  .hero__mobile-wide-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8, 8, 10, 0.96) 0%, rgba(8, 8, 10, 0.35) 20%, transparent 45%);
+    pointer-events: none;
+  }
+
+  .hero__grid--wide {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 4px;
+    padding-bottom: 24px;
+  }
+
+  .hero__center-window {
+    display: none;
+  }
+
+  .hero__grid--wide .hero__right {
+    justify-content: flex-start;
+  }
+
+  .hero__grid--wide .hero__right-inner {
+    max-width: 100%;
+  }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

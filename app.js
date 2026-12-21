@@ -11,6 +11,14 @@
   const CFG = window.KIAN_CONFIG;
   if (!CFG) return;
 
+  // Prevent browser from restoring mid-page scroll position on initial load
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouchDevice = window.matchMedia("(hover: none), (pointer: coarse)").matches;
   const isLowEndDevice =
@@ -272,7 +280,11 @@
     heroSliderIndex = (index + slides.length) % slides.length;
     const target = slides[heroSliderIndex];
     if (target) {
-      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest", inline: "start" });
+      // Horizontal scroll ONLY — never vertically jumps the page!
+      track.scrollTo({
+        left: target.offsetLeft - track.offsetLeft,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
     }
     document.querySelectorAll(".hero-slider__dot-btn").forEach((d, i) => {
       d.classList.toggle("is-active", i === heroSliderIndex);
@@ -610,6 +622,14 @@
     // Show floating mobile dock once user scrolls past initial hero fold
     if (mobileDock) {
       mobileDock.classList.toggle("is-visible", scrollY > 260);
+    }
+
+    // Gently dim the fixed wide portrait backdrop as user scrolls below the hero
+    const wideStage = document.getElementById("widePortraitStage");
+    if (wideStage && window.innerWidth > 960) {
+      const progress = Math.min(1, scrollY / (window.innerHeight * 0.85));
+      const opacity = 1 - progress * 0.78; // 1.0 in hero -> 0.22 cinematic backdrop while scrolling
+      wideStage.style.opacity = opacity.toFixed(3);
     }
 
     // Active section highlight (navbar + mobile dock)
@@ -1254,62 +1274,42 @@
   }
 
   // --------------------------------------------------------------------------
-  // Interactive 3D Layered Portrait Stage (reacts as cursor approaches or hovers!)
+  // Interactive 3D Mouse-Reactive Wide Portrait Layer (smooth, GPU-accelerated)
   // --------------------------------------------------------------------------
   function initPortrait3DStage() {
-    const stage = document.getElementById("heroPortraitStage3D");
-    const hero = document.getElementById("home");
-    if (!stage || !hero || isTouchDevice || prefersReducedMotion) return;
+    const portrait3D = document.getElementById("widePortrait3D");
+    if (!portrait3D || isTouchDevice || prefersReducedMotion) return;
 
-    let targetRx = 0;
-    let targetRy = 0;
-    let curRx = 0;
-    let curRy = 0;
-    let active = false;
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
 
-    hero.addEventListener(
+    window.addEventListener(
       "pointermove",
       (e) => {
-        const rect = stage.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = (e.clientX - cx) / (rect.width * 0.85);
-        const dy = (e.clientY - cy) / (rect.height * 0.85);
-        const dist = Math.hypot(dx, dy);
-
-        // Engage strong 3D immersion as cursor gets close to or enters the portrait
-        const proximity = Math.max(0, 1 - Math.max(0, dist - 0.6) / 1.4);
-        const clampedX = Math.max(-1, Math.min(1, dx));
-        const clampedY = Math.max(-1, Math.min(1, dy));
-        targetRy = clampedX * 16 * proximity;
-        targetRx = -clampedY * 13 * proximity;
-        active = proximity > 0.02;
-
-        const mx = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-        const my = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-        stage.style.setProperty("--mx", `${mx.toFixed(1)}%`);
-        stage.style.setProperty("--my", `${my.toFixed(1)}%`);
+        if (window.innerWidth <= 960) return;
+        targetX = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+        targetY = e.clientY / Math.max(1, window.innerHeight) - 0.5;
       },
       { passive: true }
     );
 
-    hero.addEventListener("pointerleave", () => {
-      targetRx = 0;
-      targetRy = 0;
-      active = false;
+    window.addEventListener("pointerleave", () => {
+      targetX = 0;
+      targetY = 0;
     });
 
     function tick() {
       requestAnimationFrame(tick);
-      if (document.hidden) return;
-      curRx += (targetRx - curRx) * 0.1;
-      curRy += (targetRy - curRy) * 0.1;
-      if (Math.abs(curRx) > 0.02 || Math.abs(curRy) > 0.02 || active) {
-        const lift = active ? 1.03 : 1;
-        stage.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg) scale(${lift})`;
-      } else {
-        stage.style.transform = "";
-      }
+      if (document.hidden || window.innerWidth <= 960) return;
+      curX += (targetX - curX) * 0.06;
+      curY += (targetY - curY) * 0.06;
+      const tx = (-curX * 22).toFixed(2);
+      const ty = (-curY * 14).toFixed(2);
+      const ry = (curX * 6.5).toFixed(2);
+      const rx = (-curY * 4.5).toFixed(2);
+      portrait3D.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateY(${ry}deg) rotateX(${rx}deg) scale(1.04)`;
     }
     requestAnimationFrame(tick);
   }
