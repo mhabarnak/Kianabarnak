@@ -208,7 +208,7 @@
           <span class="availability-pill__dot" aria-hidden="true"></span>
           <span data-i18n="hero.availability">آماده پذیرش پروژه جدید</span>
         </div>
-        <span class="hero__meta-role" data-i18n="about.photoCaption">Kianabarnak // برنامه‌نویس و سایت‌نویس</span>
+        <span class="hero__meta-role" data-i18n="about.photoCaption">کیان ابرناک // برنامه‌نویس و سایت‌نویس</span>
       </div>
 
       <!-- Mobile Wide Portrait Frame (shown cleanly above text on smartphones only) -->
@@ -228,7 +228,7 @@
       <!-- Symmetric 3-Zone Wide Hero Framing Kian's Center Portrait -->
       <div class="hero__grid hero__grid--wide container">
         <div class="hero__left">
-          <p class="hero__intro hero-reveal" data-i18n="hero.introSmall">سلام، من Kianabarnak هستم.</p>
+          <p class="hero__intro hero-reveal" data-i18n="hero.introSmall">سلام، من کیان ابرناک هستم.</p>
           <h1 class="hero__headline">
             <span class="line-mask">
               <span class="line-inner hero-reveal-line" data-i18n="hero.headlineTop">برنامه‌نویس و</span>
@@ -338,7 +338,7 @@
           </div>
 
           <div class="about__visual reveal-image">
-            <div class="code-stage-card" id="aboutCodeCard">
+            <div class="code-stage-card" id="aboutCodeCard" role="button" tabindex="0" aria-label="Click to run live typing animation">
               <div class="code-stage-card__glow" aria-hidden="true"></div>
               <div class="code-stage-card__bar">
                 <div class="code-stage-card__dots" aria-hidden="true">
@@ -347,23 +347,12 @@
                   <span class="dot-dim"></span>
                 </div>
                 <span class="code-stage-card__file">kianabarnak.config.ts</span>
-                <span class="code-stage-card__live">● LIVE</span>
+                <span class="code-stage-card__live" id="codeRunHint">▶ کلیک برای اجرا</span>
               </div>
-              <pre class="code-stage-card__code" dir="ltr"><code><span class="tk-kw">export const</span> <span class="tk-fn">Kianabarnak</span> = {
-  <span class="tk-key">role</span>: <span class="tk-str">"Full Website Builder"</span>,
-  <span class="tk-key">ownership</span>: <span class="tk-num">"100% End-to-End"</span>,
-  <span class="tk-key">craft</span>: [
-    <span class="tk-str">"UI &amp; Visual Design"</span>,
-    <span class="tk-str">"Clean Modern Code"</span>,
-    <span class="tk-str">"3D &amp; Smooth Motion"</span>,
-    <span class="tk-str">"AI &amp; Speed Optimization"</span>
-  ],
-  <span class="tk-key">featured</span>: <span class="tk-str">"euroturkcapital.com"</span>,
-  <span class="tk-key">status</span>: <span class="tk-ok">"AVAILABLE_FOR_PROJECTS"</span>
-};<span class="code-cursor" aria-hidden="true"></span></code></pre>
+              <pre class="code-stage-card__code" dir="ltr"><code id="liveCodeOutput"></code><span class="code-cursor" aria-hidden="true"></span></pre>
               <div class="code-stage-card__footer">
                 <span class="status-pulse" aria-hidden="true"></span>
-                <span data-i18n="about.photoCaption">Kianabarnak // برنامه‌نویس و سایت‌نویس</span>
+                <span data-i18n="about.photoCaption">کیان ابرناک // برنامه‌نویس و سایت‌نویس</span>
               </div>
             </div>
           </div>

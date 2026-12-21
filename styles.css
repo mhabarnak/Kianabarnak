@@ -4959,6 +4959,67 @@ html[lang="fa"] .hero__headline {
   }
 }
 
+/* ============================================================================
+   V19 POLISH:
+   - Portrait slightly zoomed out so full jacket & silver zippers show clearly
+   - 3D graphic motion strictly BEHIND portrait & across all black areas of site
+   - Interactive click-to-type code card cursor & hover affordance
+   ============================================================================ */
+
+/* Place 3D canvas strictly BEHIND the portrait layer so lines NEVER cross face or jacket */
+.bg-3d-canvas {
+  z-index: 1;
+  opacity: 0.92;
+}
+
+.wide-portrait-stage {
+  z-index: 2;
+  background: transparent;
+}
+
+.wide-portrait-3d {
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+/* Slightly zoomed out so head is natural & full black jacket + zippers are clearly visible */
+.wide-portrait-img {
+  width: min(1680px, 96vw);
+  height: min(91vh, 920px);
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: none;
+  -webkit-mask-image:
+    radial-gradient(ellipse 64% 88% at 50% 58%, #000 58%, rgba(0, 0, 0, 0.78) 76%, transparent 98%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 64% 88% at 50% 58%, #000 58%, rgba(0, 0, 0, 0.78) 76%, transparent 98%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.wide-portrait-fade {
+  background: linear-gradient(to top, rgba(5, 5, 6, 0.65) 0%, transparent 10%);
+}
+
+/* Make interactive code card clearly clickable */
+.code-stage-card {
+  cursor: pointer;
+  transition: border-color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.code-stage-card:hover {
+  border-color: rgba(229, 9, 37, 0.52);
+  box-shadow: 0 30px 76px rgba(0, 0, 0, 0.75), 0 0 54px rgba(229, 9, 37, 0.2);
+}
+
+.code-stage-card__code {
+  min-height: 295px;
+  white-space: pre-wrap;
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
