@@ -709,15 +709,13 @@
         gsap.registerPlugin(window.ScrollTrigger);
       }
 
-      // Initial hidden hero states for unforgettable entrance
-      gsap.set(".hero__glow", { opacity: 0, scale: 0.72 });
-      gsap.set("#heroPortraitImg", { opacity: 0, scale: 1.07 });
+      // Initial hidden hero states for crisp entrance
+      gsap.set(".hero__glow", { opacity: 0, scale: 0.78 });
+      gsap.set("#heroPortraitImg", { opacity: 0, scale: 1.05 });
       gsap.set(".hero-reveal-line", { yPercent: 112 });
-      gsap.set(".hero-reveal", { opacity: 0, y: 20 });
-      gsap.set(".pillars-bar", { opacity: 0, y: 24 });
+      gsap.set(".hero-reveal", { opacity: 0, y: 18 });
+      gsap.set(".pillars-bar", { opacity: 0, y: 22 });
       gsap.set(".navbar", { opacity: 0, y: -14 });
-      gsap.set(".preloader__face", { transformOrigin: "50% 50% -0.6em" });
-      gsap.set(".preloader__face--back", { rotationX: -90, opacity: 0 });
 
       const counter = { val: 0 };
       const tl = gsap.timeline({
@@ -727,29 +725,29 @@
         },
       });
 
-      // Step 1: Pure obsidian screen -> KIAN. letters rise cleanly
-      tl.to(".preloader__letter", {
+      // Step 1: Unified "Kianabarnak." glides in cleanly
+      tl.to(".preloader__word, .preloader__dot", {
         y: 0,
         opacity: 1,
-        duration: 0.65,
-        stagger: 0.055,
+        duration: 0.6,
+        stagger: 0.08,
         ease: "expo.out",
       })
-        // Step 2: Crimson progress sweeps to 100
+        // Step 2: Progress sweeps to 100
         .to(
           preloaderBar,
           {
             width: "100%",
-            duration: 0.85,
+            duration: 0.72,
             ease: "power2.inOut",
           },
-          "-=0.25"
+          "-=0.2"
         )
         .to(
           counter,
           {
             val: 100,
-            duration: 0.85,
+            duration: 0.72,
             ease: "power2.inOut",
             onUpdate: () => {
               if (preloaderPercent) {
@@ -759,28 +757,16 @@
           },
           "<"
         )
-        // Step 2b: "KIAN." rotates away in 3D and "Kianabarnak." rotates in
-        .to(
-          ".preloader__face--front",
-          { rotationX: 90, opacity: 0, duration: 0.8, ease: "power3.inOut" },
-          "-=0.3"
-        )
-        .to(
-          ".preloader__face--back",
-          { rotationX: 0, opacity: 1, duration: 0.8, ease: "power3.inOut" },
-          "<"
-        )
-        .to({}, { duration: 0.6 })
         // Step 3: Preloader lifts away smoothly
         .to(".preloader__inner", {
           opacity: 0,
-          y: -16,
-          duration: 0.4,
+          y: -14,
+          duration: 0.35,
           ease: "power2.in",
         })
         .to(preloader, {
           opacity: 0,
-          duration: 0.55,
+          duration: 0.45,
           ease: "power2.out",
           onComplete: () => preloader?.classList.add("is-done"),
         })
@@ -850,26 +836,22 @@
         );
     } else {
       // Graceful native fallback if GSAP CDN is offline
-      const letters = document.querySelectorAll(".preloader__letter");
-      letters.forEach((l, i) => {
-        setTimeout(() => {
-          l.style.transition = "transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease";
-          l.style.transform = "translateY(0)";
-          l.style.opacity = "1";
-        }, i * 60);
+      const words = document.querySelectorAll(".preloader__word, .preloader__dot");
+      words.forEach((el) => {
+        el.style.transition = "transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease";
+        el.style.transform = "translateY(0)";
+        el.style.opacity = "1";
       });
       if (preloaderBar) {
-        preloaderBar.style.transition = "width 0.85s ease";
+        preloaderBar.style.transition = "width 0.75s ease";
         requestAnimationFrame(() => (preloaderBar.style.width = "100%"));
       }
       if (preloaderPercent) preloaderPercent.textContent = "100";
-      preloader?.classList.add("no-gsap");
-      setTimeout(() => preloader?.classList.add("is-flipped"), 950);
       setTimeout(() => {
         preloader?.classList.add("is-done");
         document.body.classList.remove("is-loading");
         initNativeScrollReveals();
-      }, 2300);
+      }, 1050);
     }
   }
 
@@ -1001,7 +983,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Hero 3D Particle Sphere — rotates with the mouse, particles scatter near the cursor
+  // Hero Interactive 3D Luminous Constellation + Magnetic Threads + Click Ripple
   // --------------------------------------------------------------------------
   function initHero3D() {
     const canvas = document.getElementById("heroCanvas");
@@ -1013,8 +995,12 @@
     let w = 0;
     let h = 0;
     let points = [];
+    let ripples = [];
     let mx = -9999;
     let my = -9999;
+    let smx = -9999;
+    let smy = -9999;
+    let pointerActive = false;
     let tRotX = 0;
     let tRotY = 0;
     let rotX = 0;
@@ -1023,21 +1009,30 @@
     let visible = true;
 
     function build() {
-      const count = window.innerWidth < 760 ? 340 : 760;
+      const mobile = window.innerWidth < 760;
+      const count = mobile ? 95 : 170;
       const golden = Math.PI * (3 - Math.sqrt(5));
       points = [];
       for (let i = 0; i < count; i++) {
-        const y = 1 - (i / (count - 1)) * 2;
-        const r = Math.sqrt(1 - y * y);
-        const th = golden * i;
+        // Blend orbital torus-shell + floating outer depth stars for a rich 3D space
+        const t = i / count;
+        const angle = golden * i;
+        const ringBand = i % 3 === 0 ? 1.18 : 0.72 + (i % 5) * 0.14;
+        const y = (1 - t * 2) * 0.85;
+        const r = Math.sqrt(Math.max(0.05, 1 - y * y)) * ringBand;
+        const toneRoll = Math.random();
+        const tone = toneRoll < 0.32 ? "gold" : toneRoll < 0.55 ? "sky" : "ivory";
         points.push({
-          x: Math.cos(th) * r,
+          x: Math.cos(angle) * r,
           y,
-          z: Math.sin(th) * r,
-          accent: Math.random() < 0.035,
-          s: 0.7 + Math.random() * 0.9,
+          z: Math.sin(angle) * r,
+          tone,
+          s: 1.2 + Math.random() * 1.6,
           ox: 0,
           oy: 0,
+          sx: 0,
+          sy: 0,
+          alpha: 0.4,
         });
       }
     }
@@ -1057,14 +1052,31 @@
       const rect = hero.getBoundingClientRect();
       mx = e.clientX - rect.left;
       my = e.clientY - rect.top;
-      tRotY = (mx / w - 0.5) * 1.3;
-      tRotX = (my / h - 0.5) * 0.9;
+      if (!pointerActive) {
+        smx = mx;
+        smy = my;
+        pointerActive = true;
+      }
+      tRotY = (mx / w - 0.5) * 1.15;
+      tRotX = (my / h - 0.5) * 0.75;
     });
+
     hero.addEventListener("pointerleave", () => {
-      mx = -9999;
-      my = -9999;
+      pointerActive = false;
       tRotX = 0;
       tRotY = 0;
+    });
+
+    // Interactive click shockwave pulse across the 3D field
+    hero.addEventListener("pointerdown", (e) => {
+      const rect = hero.getBoundingClientRect();
+      ripples.push({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+        r: 12,
+        maxR: Math.min(w, h) * 0.65,
+        alpha: 0.7,
+      });
     });
 
     if ("IntersectionObserver" in window) {
@@ -1075,25 +1087,60 @@
 
     function frame() {
       if (visible && w > 0) {
-        spin += 0.0018;
+        spin += 0.0022;
         rotX += (tRotX - rotX) * 0.05;
         rotY += (tRotY - rotY) * 0.05;
+        if (pointerActive) {
+          smx += (mx - smx) * 0.16;
+          smy += (my - smy) * 0.16;
+        }
+
         ctx.clearRect(0, 0, w, h);
+
+        // Soft magnetic cursor aura glow
+        if (pointerActive) {
+          const halo = ctx.createRadialGradient(smx, smy, 4, smx, smy, 190);
+          halo.addColorStop(0, "rgba(242, 194, 114, 0.16)");
+          halo.addColorStop(0.5, "rgba(96, 165, 250, 0.06)");
+          halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(smx, smy, 190, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Update & draw click shockwave ripples
+        for (let r = ripples.length - 1; r >= 0; r--) {
+          const rp = ripples[r];
+          rp.r += 9.5;
+          rp.alpha *= 0.945;
+          if (rp.alpha < 0.02 || rp.r > rp.maxR) {
+            ripples.splice(r, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(242, 194, 114, ${rp.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
 
         const mobile = w <= 960;
         const stage = document.getElementById("heroPortraitStage");
         const cx = w / 2;
-        const cy = mobile && stage ? stage.offsetTop + stage.offsetHeight * 0.48 : h * 0.45;
-        const R = mobile ? Math.min(w * 0.6, 260) : Math.min(w * 0.34, h * 0.46);
-        const fov = 2.6;
+        const cy = mobile && stage ? stage.offsetTop + stage.offsetHeight * 0.48 : h * 0.46;
+        const R = mobile ? Math.min(w * 0.62, 270) : Math.min(w * 0.42, h * 0.54);
+        const fov = 2.8;
         const ay = spin + rotY;
-        const ax = rotX;
+        const ax = rotX + 0.14;
         const cosY = Math.cos(ay);
         const sinY = Math.sin(ay);
         const cosX = Math.cos(ax);
         const sinX = Math.sin(ax);
-        const radius = mobile ? 90 : 140;
+        const cursorLinkDist = mobile ? 110 : 185;
+        const pairLinkDist = mobile ? 75 : 115;
 
+        // 1. Project 3D nodes & apply magnetic attraction + click ripple push
         for (let i = 0; i < points.length; i++) {
           const p = points[i];
           const x1 = p.x * cosY - p.z * sinY;
@@ -1104,30 +1151,97 @@
           let sx = cx + x1 * R * scale;
           let sy = cy + y1 * R * scale;
 
-          // Particles scatter away from the cursor
-          const dx = sx - mx;
-          const dy = sy - my;
-          const d2 = dx * dx + dy * dy;
           let tx = 0;
           let ty = 0;
-          if (d2 < radius * radius) {
-            const d = Math.sqrt(d2) || 1;
-            const f = (1 - d / radius) * 42;
-            tx = (dx / d) * f;
-            ty = (dy / d) * f;
+          if (pointerActive) {
+            const dx = smx - sx;
+            const dy = smy - sy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < cursorLinkDist * cursorLinkDist && d2 > 4) {
+              const d = Math.sqrt(d2);
+              // Gentle orbital pull toward cursor ring
+              const pull = (1 - d / cursorLinkDist) * 18;
+              tx += (dx / d) * pull;
+              ty += (dy / d) * pull;
+            }
           }
-          p.ox += (tx - p.ox) * 0.12;
-          p.oy += (ty - p.oy) * 0.12;
-          sx += p.ox;
-          sy += p.oy;
 
-          const near = (1 - z2) / 2; // 1 = closest to viewer
-          const alpha = 0.06 + near * 0.5;
-          const size = p.s * (0.6 + near * 1.4);
-          ctx.fillStyle = p.accent
-            ? `rgba(229, 9, 37, ${(alpha + 0.15).toFixed(3)})`
-            : `rgba(244, 243, 240, ${(alpha * 0.75).toFixed(3)})`;
-          ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
+          for (let r = 0; r < ripples.length; r++) {
+            const rp = ripples[r];
+            const dx = sx - rp.x;
+            const dy = sy - rp.y;
+            const d = Math.sqrt(dx * dx + dy * dy) || 1;
+            const band = Math.abs(d - rp.r);
+            if (band < 48) {
+              const push = (1 - band / 48) * 34 * rp.alpha;
+              tx += (dx / d) * push;
+              ty += (dy / d) * push;
+            }
+          }
+
+          p.ox += (tx - p.ox) * 0.14;
+          p.oy += (ty - p.oy) * 0.14;
+          p.sx = sx + p.ox;
+          p.sy = sy + p.oy;
+          const near = Math.max(0, Math.min(1, (1.2 - z2) / 2.2));
+          p.alpha = 0.16 + near * 0.68;
+          p.r = p.s * (0.65 + near * 1.15);
+        }
+
+        // 2. Draw delicate luminous constellation threads between nearby nodes & cursor
+        ctx.lineWidth = 0.8;
+        for (let i = 0; i < points.length; i++) {
+          const a = points[i];
+
+          // Link to user's cursor with warm golden silk threads
+          if (pointerActive) {
+            const dx = a.sx - smx;
+            const dy = a.sy - smy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < cursorLinkDist * cursorLinkDist) {
+              const dist = Math.sqrt(d2);
+              const lineAlpha = (1 - dist / cursorLinkDist) * 0.42;
+              ctx.strokeStyle = `rgba(242, 194, 114, ${lineAlpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.sx, a.sy);
+              ctx.lineTo(smx, smy);
+              ctx.stroke();
+            }
+          }
+
+          // Link close neighboring 3D nodes into geometric mesh
+          for (let j = i + 1; j < points.length; j++) {
+            const b = points[j];
+            const dx = a.sx - b.sx;
+            const dy = a.sy - b.sy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < pairLinkDist * pairLinkDist) {
+              const dist = Math.sqrt(d2);
+              const lineAlpha = (1 - dist / pairLinkDist) * 0.14;
+              ctx.strokeStyle =
+                a.tone === "gold" || b.tone === "gold"
+                  ? `rgba(242, 194, 114, ${lineAlpha.toFixed(3)})`
+                  : `rgba(186, 214, 255, ${lineAlpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.sx, a.sy);
+              ctx.lineTo(b.sx, b.sy);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // 3. Draw glowing 3D star nodes
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          ctx.fillStyle =
+            p.tone === "gold"
+              ? `rgba(242, 194, 114, ${p.alpha.toFixed(3)})`
+              : p.tone === "sky"
+              ? `rgba(147, 197, 253, ${(p.alpha * 0.88).toFixed(3)})`
+              : `rgba(248, 250, 252, ${(p.alpha * 0.82).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
       requestAnimationFrame(frame);
@@ -1144,7 +1258,7 @@
       }, 150);
     });
     requestAnimationFrame(frame);
-    setTimeout(() => canvas.classList.add("is-ready"), 2900);
+    setTimeout(() => canvas.classList.add("is-ready"), 1300);
   }
 
   // --------------------------------------------------------------------------

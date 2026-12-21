@@ -12,8 +12,8 @@ window.KIAN_CONFIG = {
   defaultLang: "fa", // Persian first ('fa'), switchable to English ('en')
 
   brand: {
-    wordmark: "KIAN",
-    fullName: "Kianabarnak", // Shown when the intro "KIAN." flips in the preloader
+    wordmark: "Kianabarnak",
+    fullName: "Kianabarnak",
     portraitHero: "portrait.png",
     portraitAbout: "portrait.png",
   },
@@ -32,7 +32,7 @@ window.KIAN_CONFIG = {
 
   content: {
     en: {
-      metaTitle: "KIAN — Creative Developer",
+      metaTitle: "Kianabarnak — Website Developer & Programmer",
       nav: {
         home: "Home",
         about: "About",
@@ -40,19 +40,21 @@ window.KIAN_CONFIG = {
         skills: "Skills",
         journey: "Journey",
         contact: "Contact",
-        cta: "Let's Talk",
+        cta: "Start a Project",
       },
       preloader: {
-        status: "LOADING EXPERIENCE",
+        status: "WELCOME",
       },
       hero: {
+        availability: "Available for New Projects",
         introSmall: "Hi, I'm Kianabarnak.",
         headlineTop: "Website",
         headlineBottom: "Developer",
-        tagline: "100% end-to-end website design, programming & complete implementation.",
-        ctaPrimary: "Explore My Work",
+        tagline: "100% end-to-end website design, programming & complete launch — built to attract your clients.",
+        ctaPrimary: "Start Your Website",
+        ctaSecondary: "Explore Work",
         rightIntro:
-          "I handle 100% of building a complete website — from visual design and modern code to full launch and performance.",
+          "I handle 100% of building a complete website — from standout design and interactive motion to clean code and fast performance.",
         rightLink: "More about me",
         pillars: [
           { num: "01", title: "Development", sub: "Modern & Responsive Web" },
@@ -280,7 +282,7 @@ window.KIAN_CONFIG = {
         },
       },
       footer: {
-        tagline: "Creative Developer — Crafted with precision.",
+        tagline: "Kianabarnak — Full Website Design & Programming.",
         backToTop: "Back to top",
         rights: "All rights reserved.",
       },
@@ -295,17 +297,19 @@ window.KIAN_CONFIG = {
         skills: "مهارت‌ها",
         journey: "مسیر و اهداف",
         contact: "ارتباط",
-        cta: "شروع گفتگو",
+        cta: "سفارش سایت",
       },
       preloader: {
-        status: "در حال آماده‌سازی",
+        status: "خوش آمدید",
       },
       hero: {
-        introSmall: "سلام، من کیان هستم.",
+        availability: "آماده پذیرش پروژه جدید",
+        introSmall: "سلام، من Kianabarnak هستم.",
         headlineTop: "برنامه‌نویس و",
         headlineBottom: "سازنده وب‌سایت",
-        tagline: "پیاده‌سازی ۱۰۰٪ یک سایت کامل؛ از طراحی تا کدنویسی و اجرا با خودم.",
-        ctaPrimary: "مشاهده نمونه‌کارها",
+        tagline: "پیاده‌سازی ۱۰۰٪ یک سایت کامل، مدرن و مشتری‌پسند؛ از طراحی تا کدنویسی و اجرا با خودم.",
+        ctaPrimary: "سفارش پروژه شما",
+        ctaSecondary: "مشاهده نمونه‌کارها",
         rightIntro:
           "برنامه‌نویس و سایت‌نویس؛ طراحی، کدنویسی، موشن و پیاده‌سازی صددرصدی یک وب‌سایت کامل از صفر تا صد توسط خودم انجام می‌شود.",
         rightLink: "بیشتر درباره من",
@@ -535,7 +539,7 @@ window.KIAN_CONFIG = {
         },
       },
       footer: {
-        tagline: "کیان — برنامه‌نویس و توسعه‌دهنده خلاق وب",
+        tagline: "Kianabarnak — برنامه‌نویس و سازنده کامل وب‌سایت",
         backToTop: "بازگشت به بالا",
         rights: "تمامی حقوق محفوظ است.",
       },

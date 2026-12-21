@@ -39,26 +39,17 @@
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- Cinematic KIAN Preloader -->
-  <div class="preloader" id="preloader" role="status" aria-label="Loading KIAN Portfolio">
+  <!-- Cinematic Kianabarnak Preloader (single unified brand) -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading Kianabarnak Portfolio">
     <div class="preloader__inner">
-      <div class="preloader__stage" aria-hidden="true">
-        <div class="preloader__brand preloader__face preloader__face--front">
-          <span class="preloader__letter">K</span>
-          <span class="preloader__letter">I</span>
-          <span class="preloader__letter">A</span>
-          <span class="preloader__letter">N</span>
-          <span class="preloader__letter preloader__dot">.</span>
-        </div>
-        <div class="preloader__brand preloader__face preloader__face--back">
-          <span id="preloaderFullName">Kianabarnak</span><span class="preloader__dot">.</span>
-        </div>
+      <div class="preloader__brand" aria-hidden="true">
+        <span class="preloader__word" id="preloaderFullName">Kianabarnak</span><span class="preloader__dot">.</span>
       </div>
       <div class="preloader__track">
         <div class="preloader__bar" id="preloaderBar"></div>
       </div>
       <div class="preloader__meta">
-        <span id="preloaderStatus">LOADING EXPERIENCE</span>
+        <span id="preloaderStatus" data-i18n="preloader.status">خوش آمدید</span>
         <span class="preloader__percent" id="preloaderPercent">00</span>
       </div>
     </div>
@@ -67,8 +58,8 @@
   <!-- Minimal Translucent Navigation Bar -->
   <header class="navbar" id="navbar">
     <div class="navbar__inner container">
-      <a href="#home" class="brand-mark" aria-label="KIAN Home">
-        <span class="brand-mark__text">KIAN</span><span class="accent-dot">.</span>
+      <a href="#home" class="brand-mark" aria-label="Kianabarnak Home">
+        <span class="brand-mark__text">Kianabarnak</span><span class="accent-dot">.</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
@@ -168,28 +159,35 @@
       <!-- Editorial Left & Right Hero Composition -->
       <div class="hero__grid container">
         <div class="hero__left">
-          <p class="hero__intro hero-reveal" data-i18n="hero.introSmall">Hi, I'm Kian.</p>
+          <div class="availability-pill hero-reveal">
+            <span class="availability-pill__dot" aria-hidden="true"></span>
+            <span data-i18n="hero.availability">آماده پذیرش پروژه جدید</span>
+          </div>
+          <p class="hero__intro hero-reveal" data-i18n="hero.introSmall">سلام، من Kianabarnak هستم.</p>
           <h1 class="hero__headline">
             <span class="line-mask">
-              <span class="line-inner hero-reveal-line" data-i18n="hero.headlineTop">Creative</span>
+              <span class="line-inner hero-reveal-line" data-i18n="hero.headlineTop">برنامه‌نویس و</span>
             </span>
             <span class="line-mask">
               <span class="line-inner hero-reveal-line">
-                <span data-i18n="hero.headlineBottom">Developer</span><span class="accent-dot">.</span>
+                <span data-i18n="hero.headlineBottom">سازنده وب‌سایت</span><span class="accent-dot">.</span>
               </span>
             </span>
           </h1>
           <p class="hero__tagline hero-reveal" data-i18n="hero.tagline">
-            Designing the future. Building the unexpected.
+            پیاده‌سازی ۱۰۰٪ یک سایت کامل، مدرن و مشتری‌پسند؛ از طراحی تا کدنویسی و اجرا با خودم.
           </p>
           <div class="hero__cta-wrap hero-reveal">
-            <a href="#projects" class="btn-primary magnetic" data-magnetic>
-              <span data-i18n="hero.ctaPrimary">Explore My Work</span>
+            <a href="#contact" class="btn-primary magnetic" data-magnetic>
+              <span data-i18n="hero.ctaPrimary">سفارش پروژه شما</span>
               <span class="btn-primary__arrow" aria-hidden="true">
                 <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
                   <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
+            </a>
+            <a href="#projects" class="btn-ghost magnetic" data-magnetic data-i18n="hero.ctaSecondary">
+              مشاهده نمونه‌کارها
             </a>
           </div>
         </div>
@@ -488,9 +486,9 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <a href="#home" class="brand-mark">
-          <span class="brand-mark__text">KIAN</span><span class="accent-dot">.</span>
+          <span class="brand-mark__text">Kianabarnak</span><span class="accent-dot">.</span>
         </a>
-        <p class="footer__tagline" data-i18n="footer.tagline">Creative Developer — Crafted with precision.</p>
+        <p class="footer__tagline" data-i18n="footer.tagline">Kianabarnak — برنامه‌نویس و سازنده کامل وب‌سایت</p>
       </div>
 
       <div class="footer__socials" id="footerSocials">
@@ -508,7 +506,7 @@
     </div>
 
     <div class="container footer__bottom">
-      <span>© <span id="footerYear">2026</span> KIAN. <span data-i18n="footer.rights">All rights reserved.</span></span>
+      <span>© <span id="footerYear">2026</span> Kianabarnak. <span data-i18n="footer.rights">All rights reserved.</span></span>
       <span class="footer__location" id="footerLocation">Available Worldwide</span>
     </div>
   </footer>
