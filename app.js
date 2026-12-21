@@ -13,6 +13,14 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouchDevice = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  const isLowEndDevice =
+    (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4) ||
+    (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4) ||
+    Boolean(navigator.connection && navigator.connection.saveData);
+
+  if (isLowEndDevice || isTouchDevice) {
+    document.body.classList.add("perf-lite");
+  }
 
   let currentLang = localStorage.getItem("kianabarnak_lang") || CFG.defaultLang || "fa";
   if (!CFG.content[currentLang]) currentLang = "fa";
@@ -233,6 +241,27 @@
         }
       });
     });
+
+    // Sync active indicator dot automatically when user swipes on mobile
+    if ("IntersectionObserver" in window) {
+      const slideIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+              const idx = Number(entry.target.dataset.slideIdx);
+              if (!Number.isNaN(idx)) {
+                heroSliderIndex = idx;
+                document.querySelectorAll(".hero-slider__dot-btn").forEach((d, i) => {
+                  d.classList.toggle("is-active", i === idx);
+                });
+              }
+            }
+          });
+        },
+        { root: track, threshold: 0.6 }
+      );
+      track.querySelectorAll(".hero-slide").forEach((s) => slideIO.observe(s));
+    }
   }
 
   function scrollHeroSliderTo(index) {
@@ -345,8 +374,8 @@
 
     grid.innerHTML = filtered
       .map(
-        (proj) => `
-      <article class="project-card" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="${proj.title}">
+        (proj, idx) => `
+      <article class="project-card is-entering" style="animation-delay:${(idx * 0.06).toFixed(2)}s" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="${proj.title}">
         <div class="project-card__visual">
           <span class="project-card__badge ${proj.isReal ? "project-card__badge--live" : ""}">${proj.isReal ? proj.status : projectsData.placeholderBadge}</span>
           ${renderProjectVisualHtml(proj)}
@@ -554,15 +583,33 @@
     link.addEventListener("click", closeMobileMenu);
   });
 
-  // Scroll state + Active nav highlight + Native timeline progress
+  // Scroll state + Active nav highlight + Mobile Dock + Progress Beam (rAF-throttled)
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+  const dockLinks = Array.from(document.querySelectorAll(".mobile-dock__item"));
+  const mobileDock = document.getElementById("mobileDock");
+  const scrollProgressEl = document.getElementById("scrollProgress");
   const sections = ["home", "about", "projects", "skills", "journey", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
+  let scrollTicking = false;
+
   function onScroll() {
+    scrollTicking = false;
     const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     navbar?.classList.toggle("is-scrolled", scrollY > 36);
+
+    // Top GPU scroll progress beam
+    if (scrollProgressEl && docHeight > 0) {
+      const ratio = Math.min(1, Math.max(0, scrollY / docHeight));
+      scrollProgressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    // Show floating mobile dock once user scrolls past initial hero fold
+    if (mobileDock) {
+      mobileDock.classList.toggle("is-visible", scrollY > 260);
+    }
 
     // Gently dim the fixed desktop backdrop portrait as user scrolls past the hero
     const portraitStage = document.getElementById("heroPortraitStage");
@@ -576,7 +623,7 @@
       }
     }
 
-    // Active section highlight
+    // Active section highlight (navbar + mobile dock)
     const offset = scrollY + window.innerHeight * 0.32;
     let activeId = "home";
     for (const sec of sections) {
@@ -586,6 +633,10 @@
     }
     navLinks.forEach((link) => {
       link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`);
+    });
+    dockLinks.forEach((link) => {
+      const target = link.dataset.dockTarget;
+      link.classList.toggle("active", target === activeId || (target === "home" && activeId === "about"));
     });
 
     // Update vertical timeline progress bar smoothly
@@ -599,7 +650,16 @@
     }
   }
 
-  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true }
+  );
 
   // Language switcher button with cinematic transition veil (matching video)
   document.getElementById("langToggle")?.addEventListener("click", () => {
@@ -957,6 +1017,19 @@
       });
     });
 
+    gsap.from(".triptych-card", {
+      y: 38,
+      opacity: 0,
+      duration: 0.85,
+      stagger: 0.12,
+      ease: "expo.out",
+      scrollTrigger: {
+        trigger: "#triptychStage",
+        start: "top 86%",
+        once: true,
+      },
+    });
+
     gsap.from(".principle-cell", {
       y: 26,
       opacity: 0,
@@ -1050,12 +1123,14 @@
   }
 
   // --------------------------------------------------------------------------
-  // Hero 3D Architectural Perspective Grid & Depth Planes (strictly in background, never over face)
+  // Hero 3D Architectural Perspective Grid (adaptive FPS, pauses when hidden/mobile)
   // --------------------------------------------------------------------------
   function initHero3D() {
     const canvas = document.getElementById("heroCanvas");
     const hero = document.getElementById("home");
-    if (!canvas || !hero || prefersReducedMotion) return;
+    if (!canvas || !hero || prefersReducedMotion || (navigator.connection && navigator.connection.saveData)) return;
+    // Skip continuous canvas loop on narrow mobile screens to keep battery & weak CPUs at 60fps
+    if (window.innerWidth <= 768) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -1068,9 +1143,11 @@
     let offsetZ = 0;
     let pulse = 0;
     let visible = true;
+    let lastFrameTime = 0;
+    const minFrameInterval = isLowEndDevice ? 33 : 16; // 30fps on weak CPUs, 60fps on fast GPUs
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, isLowEndDevice ? 1 : 1.5);
       w = hero.clientWidth;
       h = hero.clientHeight;
       canvas.width = Math.round(w * dpr);
@@ -1106,77 +1183,78 @@
       return { x: cx + x * s, y: cy + y * s, s };
     }
 
-    function frame() {
-      if (visible && w > 0) {
-        smx += (mx - smx) * 0.06;
-        smy += (my - smy) * 0.06;
-        offsetZ = (offsetZ + 0.008) % 1;
-        pulse *= 0.94;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!visible || document.hidden || w <= 0 || window.innerWidth <= 768) return;
+      if (now - lastFrameTime < minFrameInterval) return;
+      lastFrameTime = now;
 
-        ctx.clearRect(0, 0, w, h);
+      smx += (mx - smx) * 0.06;
+      smy += (my - smy) * 0.06;
+      offsetZ = (offsetZ + (isLowEndDevice ? 0.012 : 0.008)) % 1;
+      pulse *= 0.94;
 
-        const shiftX = (smx - 0.5) * 90;
-        const shiftY = (smy - 0.5) * 45;
-        const cx = w / 2 - shiftX;
-        const horizonY = h * 0.54 - shiftY * 0.6;
-        const fov = Math.min(w, h) * 0.72;
-        const floorY = h * 0.34;
-        const cols = 14;
-        const rows = 14;
-        const spanX = w * 1.45;
-        const depthStep = 140;
+      ctx.clearRect(0, 0, w, h);
 
-        // 1. 3D Perspective Floor Grid (recedes smoothly into dark crimson horizon)
-        ctx.lineWidth = 1;
-        for (let r = 0; r < rows; r++) {
-          const z = (r + (1 - offsetZ)) * depthStep;
-          const depthFade = Math.max(0, 1 - r / rows);
-          const alpha = (0.04 + depthFade * 0.14 + pulse * 0.12 * depthFade);
-          const left = project(-spanX, floorY, z, cx, horizonY, fov);
-          const right = project(spanX, floorY, z, cx, horizonY, fov);
-          ctx.strokeStyle = `rgba(229, 9, 37, ${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(left.x, left.y);
-          ctx.lineTo(right.x, right.y);
-          ctx.stroke();
-        }
+      const shiftX = (smx - 0.5) * 90;
+      const shiftY = (smy - 0.5) * 45;
+      const cx = w / 2 - shiftX;
+      const horizonY = h * 0.54 - shiftY * 0.6;
+      const fov = Math.min(w, h) * 0.72;
+      const floorY = h * 0.34;
+      const cols = isLowEndDevice ? 9 : 14;
+      const rows = isLowEndDevice ? 9 : 14;
+      const spanX = w * 1.45;
+      const depthStep = 140;
 
-        for (let c = -cols; c <= cols; c++) {
-          const x = (c / cols) * spanX;
-          const edgeFade = 1 - Math.abs(c) / (cols + 2);
-          const near = project(x, floorY, depthStep * 0.4, cx, horizonY, fov);
-          const far = project(x, floorY, depthStep * rows, cx, horizonY, fov);
-          ctx.strokeStyle = `rgba(229, 9, 37, ${(0.04 + edgeFade * 0.13 + pulse * 0.08).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(near.x, near.y);
-          ctx.lineTo(far.x, far.y);
-          ctx.stroke();
-        }
+      ctx.lineWidth = 1;
+      for (let r = 0; r < rows; r++) {
+        const z = (r + (1 - offsetZ)) * depthStep;
+        const depthFade = Math.max(0, 1 - r / rows);
+        const alpha = 0.04 + depthFade * 0.14 + pulse * 0.12 * depthFade;
+        const left = project(-spanX, floorY, z, cx, horizonY, fov);
+        const right = project(spanX, floorY, z, cx, horizonY, fov);
+        ctx.strokeStyle = `rgba(229, 9, 37, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(left.x, left.y);
+        ctx.lineTo(right.x, right.y);
+        ctx.stroke();
+      }
 
-        // 2. Subtle Architectural 3D Depth Frames (outer perimeter only, framing Kian cleanly)
-        const frames = [1.4, 2.6, 4.0];
-        for (let f = 0; f < frames.length; f++) {
-          const z = frames[f] * 260;
-          const halfW = w * 0.56;
-          const halfH = h * 0.42;
-          const tl = project(-halfW, -halfH, z, cx, horizonY - h * 0.06, fov);
-          const tr = project(halfW, -halfH, z, cx, horizonY - h * 0.06, fov);
-          const br = project(halfW, halfH, z, cx, horizonY - h * 0.06, fov);
-          const bl = project(-halfW, halfH, z, cx, horizonY - h * 0.06, fov);
-          const fAlpha = 0.055 - f * 0.012 + pulse * 0.05;
-          ctx.strokeStyle = f === 0
+      for (let c = -cols; c <= cols; c++) {
+        const x = (c / cols) * spanX;
+        const edgeFade = 1 - Math.abs(c) / (cols + 2);
+        const near = project(x, floorY, depthStep * 0.4, cx, horizonY, fov);
+        const far = project(x, floorY, depthStep * rows, cx, horizonY, fov);
+        ctx.strokeStyle = `rgba(229, 9, 37, ${(0.04 + edgeFade * 0.13 + pulse * 0.08).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(near.x, near.y);
+        ctx.lineTo(far.x, far.y);
+        ctx.stroke();
+      }
+
+      const frames = isLowEndDevice ? [1.4, 2.8] : [1.4, 2.6, 4.0];
+      for (let f = 0; f < frames.length; f++) {
+        const z = frames[f] * 260;
+        const halfW = w * 0.56;
+        const halfH = h * 0.42;
+        const tl = project(-halfW, -halfH, z, cx, horizonY - h * 0.06, fov);
+        const tr = project(halfW, -halfH, z, cx, horizonY - h * 0.06, fov);
+        const br = project(halfW, halfH, z, cx, horizonY - h * 0.06, fov);
+        const bl = project(-halfW, halfH, z, cx, horizonY - h * 0.06, fov);
+        const fAlpha = 0.055 - f * 0.012 + pulse * 0.05;
+        ctx.strokeStyle =
+          f === 0
             ? `rgba(229, 9, 37, ${(fAlpha + 0.05).toFixed(3)})`
             : `rgba(255, 255, 255, ${fAlpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(tl.x, tl.y);
-          ctx.lineTo(tr.x, tr.y);
-          ctx.lineTo(br.x, br.y);
-          ctx.lineTo(bl.x, bl.y);
-          ctx.closePath();
-          ctx.stroke();
-        }
+        ctx.beginPath();
+        ctx.moveTo(tl.x, tl.y);
+        ctx.lineTo(tr.x, tr.y);
+        ctx.lineTo(br.x, br.y);
+        ctx.lineTo(bl.x, bl.y);
+        ctx.closePath();
+        ctx.stroke();
       }
-      requestAnimationFrame(frame);
     }
 
     resize();
@@ -1186,7 +1264,7 @@
       resizeTimer = setTimeout(resize, 150);
     });
     requestAnimationFrame(frame);
-    setTimeout(() => canvas.classList.add("is-ready"), 1200);
+    setTimeout(() => canvas.classList.add("is-ready"), 1100);
   }
 
   // --------------------------------------------------------------------------

@@ -14,8 +14,8 @@ window.KIAN_CONFIG = {
   brand: {
     wordmark: "Kianabarnak",
     fullName: "Kianabarnak",
-    portraitHero: "portrait.png",
-    portraitAbout: "portrait.png",
+    portraitHero: "portrait.jpg",
+    portraitAbout: "portrait.jpg",
   },
 
   contactInfo: {
@@ -124,7 +124,7 @@ window.KIAN_CONFIG = {
             status: "Live Production Website",
             isReal: true,
             year: "2026",
-            image: "project-euroturk.png",
+            image: "project-euroturk.jpg",
             visualStyle: "editorial-web",
             tags: ["Full Website", "Bilingual FA/EN", "Comparison & Calculator", "AI Assistant"],
             description:
@@ -385,7 +385,7 @@ window.KIAN_CONFIG = {
             status: "پروژه واقعی · آنلاین",
             isReal: true,
             year: "2026",
-            image: "project-euroturk.png",
+            image: "project-euroturk.jpg",
             visualStyle: "editorial-web",
             tags: ["پیاده‌سازی کامل سایت", "دوزبانه FA/EN", "مقایسه و ماشین‌حساب", "دستیار هوشمند AI"],
             description:
