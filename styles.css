@@ -5066,37 +5066,53 @@ html[lang="fa"] .hero__headline {
 }
 
 @media (max-width: 960px) {
-  .hero__mobile-wide-portrait {
-    aspect-ratio: 16 / 9.4;
-    max-height: 340px;
-    background: transparent;
-    mix-blend-mode: normal;
-    overflow: visible;
+  /* Full-hero seamless crimson studio glow (never clipped to a box!) */
+  .hero {
+    position: relative;
+    overflow: hidden;
   }
 
-  /* Unified site-generated crimson aura behind Kian's cutout on smartphones too! */
-  .hero__mobile-wide-portrait::before {
+  .hero::before {
     content: "";
     position: absolute;
-    inset: -14% -6% -24% -6%;
+    inset: 0;
     z-index: 0;
     background:
-      radial-gradient(ellipse 54% 58% at 50% 42%, rgba(229, 9, 37, 0.36) 0%, rgba(120, 6, 20, 0.14) 48%, transparent 74%),
-      radial-gradient(circle at 0% 50%, rgba(229, 9, 37, 0.2), transparent 48%),
-      radial-gradient(circle at 100% 50%, rgba(229, 9, 37, 0.2), transparent 48%);
+      radial-gradient(ellipse 95% 42% at 50% 28%, rgba(229, 9, 37, 0.34) 0%, rgba(120, 6, 20, 0.14) 48%, transparent 80%);
     pointer-events: none;
   }
 
+  .hero > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero__mobile-wide-portrait {
+    aspect-ratio: auto;
+    height: clamp(320px, 44svh, 420px);
+    max-height: 420px;
+    width: 100%;
+    margin-bottom: -24px;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  /* Remove old clipped box glow */
+  .hero__mobile-wide-portrait::before {
+    display: none;
+  }
+
+  /* Edge-to-edge natural portrait sitting cleanly in frame + silky bottom fade into black */
   .hero__mobile-wide-img {
     position: relative;
     z-index: 1;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: 50% 100%;
-    filter: drop-shadow(0 0 26px rgba(229, 9, 37, 0.24));
-    -webkit-mask-image: none;
-    mask-image: none;
+    object-fit: cover;
+    object-position: 50% 10%;
+    filter: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0, 0, 0, 0.45) 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0, 0, 0, 0.45) 84%, transparent 100%);
   }
 
   .hero__mobile-wide-fade {
