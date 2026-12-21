@@ -48,9 +48,10 @@
   <!-- Ultra-Lightweight 3D Wireframe Wave Background (behind entire site, desktop & mobile) -->
   <canvas class="bg-3d-canvas" id="bg3dCanvas" aria-hidden="true"></canvas>
 
-  <!-- Wide Full-Screen Interactive 3D Portrait Layer (matches reference composition) -->
+  <!-- Wide Full-Screen Interactive 3D Portrait Layer (exact reference composition) -->
   <div class="wide-portrait-stage" id="widePortraitStage" aria-hidden="true">
-    <div class="wide-portrait-glow"></div>
+    <div class="side-glow side-glow--left"></div>
+    <div class="side-glow side-glow--right"></div>
     <div class="wide-portrait-3d" id="widePortrait3D">
       <img
         src="portrait.jpg"
@@ -86,8 +87,10 @@
   <header class="navbar" id="navbar">
     <div class="navbar__inner container">
       <a href="#home" class="brand-mark" aria-label="Kianabarnak Home">
-        <span class="brand-mark__badge" aria-hidden="true"></span>
-        <span class="brand-mark__text">Kianabarnak</span><span class="accent-dot">.</span>
+        <svg class="brand-mark__tri" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+          <path d="M12 2L22 20H2L12 2Z" stroke="#E50925" stroke-width="2.2" fill="rgba(229,9,37,0.18)" />
+        </svg>
+        <span class="brand-mark__text">Kianabarnak</span>
       </a>
 
       <nav class="nav-pill" aria-label="Primary Navigation">
