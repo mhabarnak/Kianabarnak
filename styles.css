@@ -5078,7 +5078,7 @@ html[lang="fa"] .hero__headline {
     inset: 0;
     z-index: 0;
     background:
-      radial-gradient(ellipse 92% 40% at 50% 28%, transparent 24%, rgba(229, 9, 37, 0.28) 52%, transparent 82%);
+      radial-gradient(ellipse 95% 42% at 50% 30%, rgba(229, 9, 37, 0.28) 0%, rgba(120, 6, 20, 0.12) 48%, transparent 80%);
     pointer-events: none;
   }
 
