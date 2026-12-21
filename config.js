@@ -19,7 +19,7 @@ window.KIAN_CONFIG = {
   },
 
   contactInfo: {
-    email: "mhabarnak@gmail.com",
+    email: "mh.abarnak@gmail.com",
     locationEn: "Available Worldwide",
     locationFa: "آماده همکاری بین‌المللی",
     socials: [
