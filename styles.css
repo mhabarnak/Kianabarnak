@@ -4598,6 +4598,50 @@ body.perf-lite .contact {
   }
 }
 
+/* ============================================================================
+   V16 NATURAL ZOOMED-OUT PORTRAIT FRAMING (DESKTOP & MOBILE)
+   Shows full natural face proportions, shoulders & black jacket — zero over-zoom
+   ============================================================================ */
+.wide-portrait-3d {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 138px;
+}
+
+.wide-portrait-img {
+  width: min(1160px, 84vw);
+  height: min(74vh, 660px);
+  object-fit: contain;
+  object-position: 50% 100%;
+  -webkit-mask-image:
+    radial-gradient(ellipse 74% 88% at 50% 56%, #000 66%, rgba(0, 0, 0, 0.8) 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 74% 88% at 50% 56%, #000 66%, rgba(0, 0, 0, 0.8) 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 86%, transparent 100%);
+  mask-composite: intersect;
+}
+
+@media (max-width: 960px) {
+  .hero__mobile-wide-portrait {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 310px;
+    background: transparent;
+  }
+
+  .hero__mobile-wide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 82%, transparent 100%);
+  }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

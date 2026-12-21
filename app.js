@@ -1333,11 +1333,11 @@
       if (document.hidden || window.innerWidth <= 960) return;
       curX += (targetX - curX) * 0.06;
       curY += (targetY - curY) * 0.06;
-      const tx = (-curX * 22).toFixed(2);
-      const ty = (-curY * 14).toFixed(2);
-      const ry = (curX * 6.5).toFixed(2);
-      const rx = (-curY * 4.5).toFixed(2);
-      portrait3D.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateY(${ry}deg) rotateX(${rx}deg) scale(1.04)`;
+      const tx = (-curX * 18).toFixed(2);
+      const ty = (-curY * 12).toFixed(2);
+      const ry = (curX * 5.5).toFixed(2);
+      const rx = (-curY * 3.8).toFixed(2);
+      portrait3D.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateY(${ry}deg) rotateX(${rx}deg)`;
     }
     requestAnimationFrame(tick);
   }
