@@ -156,7 +156,7 @@
       footerLocation.textContent = isFa ? CFG.contactInfo.locationFa : CFG.contactInfo.locationEn;
     }
 
-    renderHeroPillars(data.hero.pillars);
+    renderHeroSlider(data.projects, data.hero);
     renderAbout(data.about);
     renderTriptych(data.projects);
     renderProjectFilters(data.projects.categories);
@@ -166,25 +166,92 @@
     renderSocials();
   }
 
-  function renderHeroPillars(pillars) {
-    const container = document.getElementById("heroPillars");
-    if (!container) return;
-    container.innerHTML = pillars
+  function renderProjectVisualHtml(proj) {
+    if (proj.image) {
+      return `<img src="${proj.image}" alt="${proj.title}" class="project-cover-img" loading="lazy" decoding="async" />`;
+    }
+    return `
+      <div class="art-canvas">
+        <div class="art-canvas__grid"></div>
+        <div class="art-canvas__glow"></div>
+        ${getProjectArtwork(proj.visualStyle)}
+      </div>`;
+  }
+
+  let heroSliderIndex = 0;
+
+  function renderHeroSlider(projectsData, heroData) {
+    const track = document.getElementById("heroSliderTrack");
+    const dotsWrap = document.getElementById("heroSliderDots");
+    if (!track) return;
+
+    const items = projectsData.items;
+    track.innerHTML = items
       .map(
-        (p, idx) => `
-      <a href="#skills" class="pillar-item" role="listitem">
-        <span class="pillar-item__icon" aria-hidden="true">${PILLAR_ICONS[idx % PILLAR_ICONS.length]}</span>
-        <span class="pillar-item__text">
-          <span class="pillar-item__head">
-            <span class="pillar-item__num">${p.num}</span>
-            <span class="pillar-item__title">${p.title}</span>
-          </span>
-          <span class="pillar-item__sub">${p.sub}</span>
-        </span>
-      </a>`
+        (proj, i) => `
+      <article class="hero-slide ${proj.isReal ? "is-featured" : ""}" data-project-id="${proj.id}" data-slide-idx="${i}" tabindex="0" role="button" aria-label="${proj.title}">
+        <div class="hero-slide__thumb">
+          ${renderProjectVisualHtml(proj)}
+        </div>
+        <div class="hero-slide__info">
+          <div class="hero-slide__meta">
+            <span>${proj.num} · ${proj.categoryLabel}</span>
+            ${proj.isReal ? `<span>LIVE</span>` : ""}
+          </div>
+          <h3 class="hero-slide__title">${proj.title}</h3>
+          <p class="hero-slide__sub">${proj.subtitle}</p>
+          ${
+            proj.isReal && proj.liveUrl
+              ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="hero-slide__live" onclick="event.stopPropagation()">${heroData.sliderLive || "Live Site"} ↗</a>`
+              : ""
+          }
+        </div>
+      </article>`
       )
       .join("");
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = items
+        .map(
+          (_, i) =>
+            `<button type="button" class="hero-slider__dot-btn ${i === 0 ? "is-active" : ""}" data-dot-idx="${i}" aria-label="Slide ${i + 1}"></button>`
+        )
+        .join("");
+
+      dotsWrap.querySelectorAll(".hero-slider__dot-btn").forEach((dot) => {
+        dot.addEventListener("click", () => scrollHeroSliderTo(Number(dot.dataset.dotIdx)));
+      });
+    }
+
+    track.querySelectorAll(".hero-slide").forEach((slide) => {
+      const open = () => openProjectModal(slide.dataset.projectId);
+      slide.addEventListener("click", open);
+      slide.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
   }
+
+  function scrollHeroSliderTo(index) {
+    const track = document.getElementById("heroSliderTrack");
+    if (!track) return;
+    const slides = track.querySelectorAll(".hero-slide");
+    if (!slides.length) return;
+    heroSliderIndex = (index + slides.length) % slides.length;
+    const target = slides[heroSliderIndex];
+    if (target) {
+      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest", inline: "start" });
+    }
+    document.querySelectorAll(".hero-slider__dot-btn").forEach((d, i) => {
+      d.classList.toggle("is-active", i === heroSliderIndex);
+    });
+  }
+
+  document.getElementById("heroSliderPrev")?.addEventListener("click", () => scrollHeroSliderTo(heroSliderIndex - 1));
+  document.getElementById("heroSliderNext")?.addEventListener("click", () => scrollHeroSliderTo(heroSliderIndex + 1));
 
   function renderAbout(about) {
     const paraContainer = document.getElementById("aboutParagraphs");
@@ -216,11 +283,7 @@
         (proj) => `
       <article class="triptych-card" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="${proj.title}">
         <div class="triptych-card__visual">
-          <div class="art-canvas">
-            <div class="art-canvas__grid"></div>
-            <div class="art-canvas__glow"></div>
-            ${getProjectArtwork(proj.visualStyle)}
-          </div>
+          ${renderProjectVisualHtml(proj)}
         </div>
         <div class="triptych-card__body">
           <div class="triptych-card__top">
@@ -285,12 +348,8 @@
         (proj) => `
       <article class="project-card" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="${proj.title}">
         <div class="project-card__visual">
-          <span class="project-card__badge">${projectsData.placeholderBadge}</span>
-          <div class="art-canvas">
-            <div class="art-canvas__grid"></div>
-            <div class="art-canvas__glow"></div>
-            ${getProjectArtwork(proj.visualStyle)}
-          </div>
+          <span class="project-card__badge ${proj.isReal ? "project-card__badge--live" : ""}">${proj.isReal ? proj.status : projectsData.placeholderBadge}</span>
+          ${renderProjectVisualHtml(proj)}
         </div>
         <div class="project-card__body">
           <div class="project-card__top">
@@ -408,12 +467,7 @@
     const proj = projectsData.items.find((p) => p.id === projectId);
     if (!proj || !modal) return;
 
-    document.getElementById("modalVisual").innerHTML = `
-      <div class="art-canvas">
-        <div class="art-canvas__grid"></div>
-        <div class="art-canvas__glow"></div>
-        ${getProjectArtwork(proj.visualStyle)}
-      </div>`;
+    document.getElementById("modalVisual").innerHTML = renderProjectVisualHtml(proj);
     document.getElementById("modalCategory").textContent = `${proj.num} — ${proj.categoryLabel}`;
     document.getElementById("modalStatus").textContent = proj.status;
     document.getElementById("modalTitle").textContent = proj.title;
@@ -422,12 +476,26 @@
     document.getElementById("modalTags").innerHTML = proj.tags
       .map((t) => `<span class="tag-pill">${t}</span>`)
       .join("");
-    document.getElementById("modalNote").textContent = projectsData.modal.note;
+    const noteEl = document.getElementById("modalNote");
+    if (noteEl) {
+      noteEl.hidden = Boolean(proj.isReal);
+      noteEl.textContent = projectsData.modal.note;
+    }
 
     const liveBtn = document.getElementById("modalLiveBtn");
     const codeBtn = document.getElementById("modalCodeBtn");
-    liveBtn.textContent = projectsData.modal.liveBtn;
+    const isExternalLive = typeof proj.liveUrl === "string" && proj.liveUrl.startsWith("http");
+    liveBtn.textContent = isExternalLive
+      ? (currentLang === "fa" ? "مشاهده سایت زنده ↗" : "Visit Live Website ↗")
+      : projectsData.modal.liveBtn;
     liveBtn.href = proj.liveUrl || "#contact";
+    if (isExternalLive) {
+      liveBtn.target = "_blank";
+      liveBtn.rel = "noopener noreferrer";
+    } else {
+      liveBtn.removeAttribute("target");
+      liveBtn.removeAttribute("rel");
+    }
     codeBtn.textContent = projectsData.modal.codeBtn;
     codeBtn.href = proj.codeUrl || "#contact";
 
@@ -713,7 +781,7 @@
       gsap.set("#heroPortraitImg", { opacity: 0, scale: 1.05 });
       gsap.set(".hero-reveal-line", { yPercent: 112 });
       gsap.set(".hero-reveal", { opacity: 0, y: 18 });
-      gsap.set(".pillars-bar", { opacity: 0, y: 22 });
+      gsap.set(".hero-slider", { opacity: 0, y: 22 });
       gsap.set(".navbar", { opacity: 0, y: -14 });
 
       const counter = { val: 0 };
@@ -824,7 +892,7 @@
           "-=0.65"
         )
         .to(
-          ".pillars-bar",
+          ".hero-slider",
           {
             opacity: 1,
             y: 0,
