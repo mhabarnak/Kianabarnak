@@ -185,7 +185,7 @@
 
   function renderProjectVisualHtml(proj) {
     if (proj.image) {
-      return `<img src="${proj.image}" alt="${proj.title}" class="project-cover-img" loading="lazy" decoding="async" />`;
+      return `<img src="${proj.image}" alt="${proj.title}" class="project-cover-img" draggable="false" loading="lazy" decoding="async" />`;
     }
     return `
       <div class="art-canvas">
@@ -197,6 +197,8 @@
 
   let heroSliderIndex = 0;
   let coverflowItems = [];
+
+  let didDragCoverflow = false;
 
   function renderHeroSlider(projectsData, heroData) {
     const stage = document.getElementById("heroSliderTrack");
@@ -246,6 +248,7 @@
 
     stage.querySelectorAll(".cf-card").forEach((card) => {
       card.addEventListener("click", () => {
+        if (didDragCoverflow) return;
         const idx = Number(card.dataset.slideIdx);
         if (idx !== heroSliderIndex) {
           scrollHeroSliderTo(idx);
@@ -264,31 +267,32 @@
     updateCoverflowLayout();
   }
 
-  function updateCoverflowLayout() {
+  function updateCoverflowLayout(dragOffsetPx = 0) {
     const stage = document.getElementById("heroSliderTrack");
     if (!stage || !coverflowItems.length) return;
     const cards = stage.querySelectorAll(".cf-card");
     const n = cards.length;
     const isMobile = window.innerWidth <= 640;
-    const stepX = isMobile ? 155 : Math.min(275, window.innerWidth * 0.21);
+    const stepX = isMobile ? 165 : Math.min(310, window.innerWidth * 0.24);
+    const dragNorm = dragOffsetPx / stepX;
 
     cards.forEach((card, i) => {
-      let diff = i - heroSliderIndex;
+      let diff = i - heroSliderIndex + dragNorm;
       if (diff > n / 2) diff -= n;
       if (diff < -n / 2) diff += n;
 
       const abs = Math.abs(diff);
       const tx = diff * stepX;
-      const tz = -abs * (isMobile ? 95 : 130);
-      const ry = diff === 0 ? 0 : diff > 0 ? -24 : 24;
-      const sc = diff === 0 ? 1.05 : Math.max(0.76, 1 - abs * 0.1);
-      const op = abs > 2 ? 0 : Math.max(0.38, 1 - abs * 0.26);
+      const tz = -abs * (isMobile ? 95 : 135);
+      const ry = Math.max(-28, Math.min(28, -diff * 24));
+      const sc = Math.max(0.76, 1.05 - abs * 0.14);
+      const op = abs > 2.2 ? 0 : Math.max(0.42, 1 - abs * 0.28);
 
-      card.classList.toggle("is-center", diff === 0);
-      card.style.zIndex = String(20 - abs);
+      card.classList.toggle("is-center", Math.abs(i - heroSliderIndex) === 0 && dragOffsetPx === 0);
+      card.style.zIndex = String(20 - Math.round(abs));
       card.style.opacity = op.toFixed(2);
       card.style.pointerEvents = abs > 2 ? "none" : "auto";
-      card.style.transform = `translate(-50%, -50%) translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${ry}deg) scale(${sc.toFixed(3)})`;
+      card.style.transform = `translate(-50%, -50%) translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
     });
 
     const activeProj = coverflowItems[heroSliderIndex];
@@ -316,26 +320,50 @@
   function scrollHeroSliderTo(index) {
     if (!coverflowItems.length) return;
     heroSliderIndex = ((index % coverflowItems.length) + coverflowItems.length) % coverflowItems.length;
-    updateCoverflowLayout();
+    updateCoverflowLayout(0);
   }
 
-  // Drag / swipe support on the 3D Coverflow deck
+  // Silky real-time drag / swipe on 3D Coverflow (never grabs image!)
   (function bindCoverflowDrag() {
     const stage = document.getElementById("heroSliderTrack");
     if (!stage) return;
     let startX = null;
+    let lastDx = 0;
+
+    stage.addEventListener("dragstart", (e) => e.preventDefault());
+
     stage.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
       startX = e.clientX;
+      lastDx = 0;
+      didDragCoverflow = false;
+      stage.querySelectorAll(".cf-card").forEach((c) => c.classList.add("is-dragging"));
     });
-    window.addEventListener("pointerup", (e) => {
+
+    window.addEventListener("pointermove", (e) => {
       if (startX === null) return;
-      const dx = e.clientX - startX;
-      startX = null;
-      if (Math.abs(dx) > 45) {
-        scrollHeroSliderTo(heroSliderIndex + (dx < 0 ? 1 : -1));
-      }
+      lastDx = e.clientX - startX;
+      if (Math.abs(lastDx) > 8) didDragCoverflow = true;
+      updateCoverflowLayout(lastDx * 0.72);
     });
-    window.addEventListener("resize", updateCoverflowLayout);
+
+    window.addEventListener("pointerup", () => {
+      if (startX === null) return;
+      const dx = lastDx;
+      startX = null;
+      lastDx = 0;
+      stage.querySelectorAll(".cf-card").forEach((c) => c.classList.remove("is-dragging"));
+      if (Math.abs(dx) > 48) {
+        scrollHeroSliderTo(heroSliderIndex + (dx < 0 ? 1 : -1));
+      } else {
+        updateCoverflowLayout(0);
+      }
+      setTimeout(() => {
+        didDragCoverflow = false;
+      }, 60);
+    });
+
+    window.addEventListener("resize", () => updateCoverflowLayout(0));
   })();
 
   document.getElementById("heroSliderPrev")?.addEventListener("click", () => scrollHeroSliderTo(heroSliderIndex - 1));
@@ -1590,26 +1618,25 @@
       }
       scheduleBlink();
 
-      window.addEventListener(
-        "pointermove",
-        (e) => {
-          orbs.forEach((orb) => {
-            const iris = orb.querySelector(".eye-iris");
-            if (!iris) return;
-            const rect = orb.getBoundingClientRect();
-            if (rect.width === 0 || rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
-            const maxMove = rect.width * 0.2;
-            const dist = Math.min(maxMove, Math.hypot(e.clientX - cx, e.clientY - cy) * 0.08);
-            const tx = Math.cos(angle) * dist;
-            const ty = Math.sin(angle) * dist;
-            iris.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
-          });
-        },
-        { passive: true }
-      );
+      function lookAtPoint(px, py) {
+        orbs.forEach((orb) => {
+          const iris = orb.querySelector(".eye-iris");
+          if (!iris) return;
+          const rect = orb.getBoundingClientRect();
+          if (rect.width === 0 || rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const angle = Math.atan2(py - cy, px - cx);
+          const maxMove = rect.width * 0.22;
+          const dist = Math.min(maxMove, Math.hypot(px - cx, py - cy) * 0.085);
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist;
+          iris.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+        });
+      }
+
+      window.addEventListener("pointermove", (e) => lookAtPoint(e.clientX, e.clientY), { passive: true });
+      window.addEventListener("pointerdown", (e) => lookAtPoint(e.clientX, e.clientY), { passive: true });
     }
   }
 
