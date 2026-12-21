@@ -643,6 +643,25 @@
     link.addEventListener("click", closeMobileMenu);
   });
 
+  // Swipe to close mobile drawer naturally with finger
+  (function bindMobileDrawerSwipe() {
+    const panel = mobileDrawer?.querySelector(".mobile-drawer__panel");
+    if (!panel) return;
+    let startX = null;
+    panel.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+    panel.addEventListener("touchend", (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      startX = null;
+      const isRtl = document.documentElement.dir === "rtl";
+      if ((isRtl && dx < -60) || (!isRtl && dx > 60)) {
+        closeMobileMenu();
+      }
+    }, { passive: true });
+  })();
+
   // Scroll state + Active nav highlight + Mobile Dock + Progress Beam (rAF-throttled)
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
   const dockLinks = Array.from(document.querySelectorAll(".mobile-dock__item"));
@@ -1538,40 +1557,37 @@
   }
 
   // --------------------------------------------------------------------------
-  // Interactive 3D Crimson Tracking Eyes (follows cursor & blinks on click)
+  // Interactive 3D Crimson Tracking Eyes (ALL eyes across Skills & Contact)
+  // Tracks cursor smoothly & blinks naturally every few seconds
   // --------------------------------------------------------------------------
   function initCrimsonEyes() {
-    const widget = document.getElementById("crimsonEyesWidget");
-    if (!widget) return;
-    const orbs = Array.from(widget.querySelectorAll(".eye-orb"));
-    const irises = Array.from(widget.querySelectorAll(".eye-iris"));
+    const orbs = Array.from(document.querySelectorAll(".eye-orb"));
+    if (!orbs.length) return;
 
-    function blink() {
-      widget.classList.add("is-blinking");
-      setTimeout(() => widget.classList.remove("is-blinking"), 170);
+    function blinkAll() {
+      orbs.forEach((orb) => orb.classList.add("is-blinking"));
+      setTimeout(() => orbs.forEach((orb) => orb.classList.remove("is-blinking")), 160);
     }
 
-    widget.addEventListener("click", blink);
-    widget.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        blink();
-      }
-    });
-
     if (!prefersReducedMotion) {
-      // Natural occasional blink every ~5.5s
-      setInterval(() => {
-        if (!document.hidden) blink();
-      }, 5600);
+      // Natural organic auto-blink with slight random rhythm (every 3.5s - 6s)
+      function scheduleBlink() {
+        const delay = 3500 + Math.random() * 2600;
+        setTimeout(() => {
+          if (!document.hidden) blinkAll();
+          scheduleBlink();
+        }, delay);
+      }
+      scheduleBlink();
 
       window.addEventListener(
         "pointermove",
         (e) => {
-          orbs.forEach((orb, idx) => {
-            const iris = irises[idx];
+          orbs.forEach((orb) => {
+            const iris = orb.querySelector(".eye-iris");
             if (!iris) return;
             const rect = orb.getBoundingClientRect();
+            if (rect.width === 0 || rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
             const cx = rect.left + rect.width / 2;
             const cy = rect.top + rect.height / 2;
             const angle = Math.atan2(e.clientY - cy, e.clientX - cx);

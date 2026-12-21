@@ -5527,6 +5527,128 @@ html[lang="fa"] .hero__headline {
   }
 }
 
+/* ============================================================================
+   V23 ORGANIC FLOATING 3D EYES AROUND SKILLS + CLEAN CONTACT EYES (NO BOX)
+   ============================================================================ */
+.eyes-widget--clean {
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+.eyes-widget--clean:hover {
+  border: none;
+  box-shadow: none;
+}
+
+/* Floating 3D Crimson Eyes organically positioned around Skills section */
+.skills {
+  overflow: hidden;
+}
+
+.skills-eyes-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.skills > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.eye-orb--float {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.eye-orb--lg {
+  width: 78px;
+  height: 78px;
+  top: 64px;
+  inset-inline-end: 7%;
+  animation: eyeFloatA 6.4s ease-in-out infinite alternate;
+}
+
+.eye-orb--lg .eye-iris { width: 42px; height: 42px; }
+.eye-orb--lg .eye-pupil { width: 19px; height: 19px; }
+
+.eye-orb--md {
+  width: 56px;
+  height: 56px;
+  top: 46%;
+  inset-inline-start: 3.5%;
+  animation: eyeFloatB 7.2s ease-in-out infinite alternate;
+}
+
+.eye-orb--md .eye-iris { width: 30px; height: 30px; }
+.eye-orb--md .eye-pupil { width: 13px; height: 13px; }
+
+.eye-orb--sm {
+  width: 44px;
+  height: 44px;
+  bottom: 58px;
+  inset-inline-end: 11%;
+  animation: eyeFloatA 5.6s ease-in-out infinite alternate-reverse;
+}
+
+.eye-orb--sm .eye-iris { width: 24px; height: 24px; }
+.eye-orb--sm .eye-pupil { width: 11px; height: 11px; }
+
+.eye-orb.is-blinking .eye-lid {
+  transform: translateY(0%);
+}
+
+@keyframes eyeFloatA {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -14px, 0); }
+}
+
+@keyframes eyeFloatB {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(8px, 12px, 0); }
+}
+
+/* Interactive crimson hover spotlight on Skills rows */
+.expertise-row {
+  border-radius: 14px;
+  transition: background-color 0.35s ease, transform 0.35s var(--ease-expo);
+}
+
+.expertise-row:hover {
+  background: linear-gradient(90deg, rgba(229, 9, 37, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+@media (max-width: 960px) {
+  .eye-orb--lg {
+    width: 56px;
+    height: 56px;
+    top: 26px;
+    inset-inline-end: 18px;
+  }
+
+  .eye-orb--lg .eye-iris { width: 30px; height: 30px; }
+  .eye-orb--lg .eye-pupil { width: 14px; height: 14px; }
+
+  .eye-orb--md {
+    display: none;
+  }
+
+  .eye-orb--sm {
+    width: 40px;
+    height: 40px;
+    bottom: 24px;
+    inset-inline-end: 20px;
+  }
+
+  .eye-orb--sm .eye-iris { width: 22px; height: 22px; }
+  .eye-orb--sm .eye-pupil { width: 10px; height: 10px; }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

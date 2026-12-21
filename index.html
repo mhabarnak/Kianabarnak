@@ -414,9 +414,24 @@
     </section>
 
     <!-- ============================================================
-         SECTION 4: SKILLS & EXPERTISE
+         SECTION 4: SKILLS & EXPERTISE (with floating 3D crimson eyes)
     ============================================================ -->
     <section class="section skills" id="skills">
+      <!-- Floating 3D Crimson Eyes organically around Skills (auto-blinking, tracks cursor) -->
+      <div class="skills-eyes-layer" aria-hidden="true">
+        <div class="eye-orb eye-orb--float eye-orb--lg">
+          <div class="eye-iris"><div class="eye-pupil"><span class="eye-glint eye-glint--main"></span><span class="eye-glint eye-glint--sub"></span></div></div>
+          <div class="eye-lid"></div>
+        </div>
+        <div class="eye-orb eye-orb--float eye-orb--md">
+          <div class="eye-iris"><div class="eye-pupil"><span class="eye-glint eye-glint--main"></span><span class="eye-glint eye-glint--sub"></span></div></div>
+          <div class="eye-lid"></div>
+        </div>
+        <div class="eye-orb eye-orb--float eye-orb--sm">
+          <div class="eye-iris"><div class="eye-pupil"><span class="eye-glint eye-glint--main"></span><span class="eye-glint eye-glint--sub"></span></div></div>
+          <div class="eye-lid"></div>
+        </div>
+      </div>
       <div class="container">
         <div class="section-header section-header--split reveal-up">
           <div>
@@ -499,8 +514,8 @@
 
         <div class="contact__grid">
           <div class="contact__channels reveal-up">
-            <!-- Interactive 3D Crimson Tracking Eyes (follows cursor & blinks on click) -->
-            <div class="eyes-widget" id="crimsonEyesWidget" role="button" tabindex="0" aria-label="Interactive crimson eyes — click to blink">
+            <!-- Clean Floating 3D Crimson Eyes (no box, no helper text, natural auto-blink) -->
+            <div class="eyes-widget eyes-widget--clean" id="crimsonEyesWidget" aria-hidden="true">
               <div class="eyes-pair" id="crimsonEyesPair">
                 <div class="eye-orb">
                   <div class="eye-iris">
@@ -521,7 +536,6 @@
                   <div class="eye-lid"></div>
                 </div>
               </div>
-              <span class="eyes-hint" id="eyesHint">چشم‌ها ماوس را دنبال می‌کنند؛ کلیک کن!</span>
             </div>
 
             <div class="channel-block">
