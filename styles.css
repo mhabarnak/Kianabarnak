@@ -5927,12 +5927,7 @@ img {
   pointer-events: none;
 }
 
-body.shield-blur main,
-body.shield-blur .wide-portrait-stage,
-body.shield-blur .footer {
-  filter: blur(22px) brightness(0.35);
-  transition: filter 0.12s ease;
-}
+/* Anti-copy & anti-drag kept active; screenshots & print allowed */
 
 .shield-toast {
   position: fixed;

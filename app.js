@@ -1689,39 +1689,24 @@
       e.preventDefault();
     });
 
-    // Block common copy / view-source / save / print / screenshot shortcuts
+    // Block common copy / view-source / save shortcuts (screenshots allowed!)
     document.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
       const ctrlOrCmd = e.ctrlKey || e.metaKey;
 
-      if (e.key === "PrintScreen") {
-        e.preventDefault();
-        flashShield();
-        try { navigator.clipboard.writeText(""); } catch {}
-        return;
-      }
-
       if (
         e.key === "F12" ||
-        (ctrlOrCmd && (k === "u" || k === "s" || k === "p")) ||
-        (ctrlOrCmd && e.shiftKey && (k === "i" || k === "j" || k === "c" || k === "s" || k === "3" || k === "4"))
+        (ctrlOrCmd && (k === "u" || k === "s")) ||
+        (ctrlOrCmd && e.shiftKey && (k === "i" || k === "j" || k === "c"))
       ) {
         e.preventDefault();
-        flashShield();
+        notifyBlocked();
         return;
       }
 
       if (ctrlOrCmd && (k === "c" || k === "a") && !e.target.closest("input, textarea")) {
         e.preventDefault();
         notifyBlocked();
-      }
-    });
-
-    // PrintScreen often fires only on keyup in Windows browsers
-    document.addEventListener("keyup", (e) => {
-      if (e.key === "PrintScreen") {
-        flashShield();
-        try { navigator.clipboard.writeText(""); } catch {}
       }
     });
   })();
