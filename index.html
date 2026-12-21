@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#080808" />
   <meta
     name="description"
-    content="KIAN — Creative Developer. Turning ideas into refined digital experiences through design, technology, and creativity."
+    content="Kianabarnak — برنامه‌نویس و سازنده کامل وب‌سایت. پیاده‌سازی ۱۰۰٪ یک سایت کامل از طراحی تا کدنویسی و اجرا."
   />
-  <title>KIAN — Creative Developer</title>
+  <title>Kianabarnak — برنامه‌نویس و سازنده کامل وب‌سایت</title>
 
   <!-- Premium Typography: Satoshi & General Sans (Fontshare) + Vazirmatn & JetBrains Mono (Google Fonts) -->
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
@@ -29,6 +29,12 @@
   <!-- Subtle Cinematic Film Grain Overlay -->
   <div class="film-grain" aria-hidden="true"></div>
 
+  <!-- Cinematic Language Switch Veil (matching video transition) -->
+  <div class="lang-veil" id="langVeil" aria-hidden="true">
+    <div class="lang-veil__ring"></div>
+    <span class="lang-veil__label" id="langVeilLabel">فارسی</span>
+  </div>
+
   <!-- Custom Minimal Desktop Cursor -->
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
@@ -36,12 +42,17 @@
   <!-- Cinematic KIAN Preloader -->
   <div class="preloader" id="preloader" role="status" aria-label="Loading KIAN Portfolio">
     <div class="preloader__inner">
-      <div class="preloader__brand" aria-hidden="true">
-        <span class="preloader__letter">K</span>
-        <span class="preloader__letter">I</span>
-        <span class="preloader__letter">A</span>
-        <span class="preloader__letter">N</span>
-        <span class="preloader__letter preloader__dot">.</span>
+      <div class="preloader__stage" aria-hidden="true">
+        <div class="preloader__brand preloader__face preloader__face--front">
+          <span class="preloader__letter">K</span>
+          <span class="preloader__letter">I</span>
+          <span class="preloader__letter">A</span>
+          <span class="preloader__letter">N</span>
+          <span class="preloader__letter preloader__dot">.</span>
+        </div>
+        <div class="preloader__brand preloader__face preloader__face--back">
+          <span id="preloaderFullName">Kianabarnak</span><span class="preloader__dot">.</span>
+        </div>
       </div>
       <div class="preloader__track">
         <div class="preloader__bar" id="preloaderBar"></div>
@@ -135,6 +146,7 @@
       <div class="hero__atmosphere" aria-hidden="true">
         <div class="hero__glow hero__glow--primary" id="heroGlowPrimary"></div>
         <div class="hero__glow hero__glow--secondary" id="heroGlowSecondary"></div>
+        <canvas class="hero__canvas" id="heroCanvas"></canvas>
         <div class="hero__vignette"></div>
       </div>
 
@@ -285,6 +297,11 @@
           <p class="section-sub" data-i18n="projects.sub">
             Editable showcase templates organized across my five core focus areas.
           </p>
+        </div>
+
+        <!-- 3-Card 3D Perspective Floating Showcase (Video-inspired) -->
+        <div class="triptych-stage reveal-up" id="triptychStage" aria-label="Featured 3D Showcase">
+          <!-- Populated from config.js (top 3 showcase cards in 3D perspective) -->
         </div>
 
         <div class="filter-bar reveal-up" id="projectFilters" role="tablist" aria-label="Project Categories">

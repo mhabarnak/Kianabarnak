@@ -9,10 +9,11 @@
  */
 
 window.KIAN_CONFIG = {
-  defaultLang: "en", // 'en' or 'fa'
+  defaultLang: "fa", // Persian first ('fa'), switchable to English ('en')
 
   brand: {
     wordmark: "KIAN",
+    fullName: "Kianabarnak", // Shown when the intro "KIAN." flips in the preloader
     portraitHero: "portrait.png",
     portraitAbout: "portrait.png",
   },
@@ -45,13 +46,13 @@ window.KIAN_CONFIG = {
         status: "LOADING EXPERIENCE",
       },
       hero: {
-        introSmall: "Hi, I'm Kian.",
-        headlineTop: "Creative",
+        introSmall: "Hi, I'm Kianabarnak.",
+        headlineTop: "Website",
         headlineBottom: "Developer",
-        tagline: "Designing the future. Building the unexpected.",
+        tagline: "100% end-to-end website design, programming & complete implementation.",
         ctaPrimary: "Explore My Work",
         rightIntro:
-          "I turn ideas into digital experiences through design, technology and creativity.",
+          "I handle 100% of building a complete website — from visual design and modern code to full launch and performance.",
         rightLink: "More about me",
         pillars: [
           { num: "01", title: "Development", sub: "Modern & Responsive Web" },
@@ -64,13 +65,13 @@ window.KIAN_CONFIG = {
         index: "01",
         label: "ABOUT ME",
         headline:
-          "Programming is more than writing code — it is a craft for solving problems and turning ideas into real digital products.",
+          "From first idea to final launch — 100% of designing, coding, and delivering a complete website is built directly by me.",
         paragraphs: [
-          "I'm Kian — a programmer and web developer deeply passionate about technology, software, and the digital world.",
-          "What has always fascinated me is how a simple idea, combined with creativity, engineering knowledge, and modern tools, can be transformed into a useful, living digital product.",
-          "I focus on designing and building modern websites with refined visual craft, intuitive user experience, and dependable performance.",
+          "I'm Kian (Kianabarnak) — a programmer and full website builder passionate about technology, clean code, and modern digital design.",
+          "Every stage of a complete website — visual structure, interactive motion, responsive layout, programming, and final optimization — is implemented 100% hands-on by me.",
+          "For me, programming isn't just writing code; it's solving real problems and turning ideas into fast, refined, production-ready websites.",
         ],
-        photoCaption: "KIAN // CREATIVE DEVELOPER",
+        photoCaption: "Kianabarnak // WEBSITE DEVELOPER",
         traitsLabel: "MINDSET & PRINCIPLES",
         traitsIntro:
           "Always curious about technology and computing — driven to learn, experiment, and build with intention.",
@@ -286,7 +287,7 @@ window.KIAN_CONFIG = {
     },
 
     fa: {
-      metaTitle: "کیان — برنامه‌نویس و توسعه‌دهنده وب",
+      metaTitle: "Kianabarnak — برنامه‌نویس و سازنده کامل وب‌سایت",
       nav: {
         home: "خانه",
         about: "درباره من",
@@ -301,12 +302,12 @@ window.KIAN_CONFIG = {
       },
       hero: {
         introSmall: "سلام، من کیان هستم.",
-        headlineTop: "توسعه‌دهنده",
-        headlineBottom: "خلاق وب",
-        tagline: "طراحی آینده، ساختن آنچه انتظارش را ندارید.",
+        headlineTop: "برنامه‌نویس و",
+        headlineBottom: "سازنده وب‌سایت",
+        tagline: "پیاده‌سازی ۱۰۰٪ یک سایت کامل؛ از طراحی تا کدنویسی و اجرا با خودم.",
         ctaPrimary: "مشاهده نمونه‌کارها",
         rightIntro:
-          "برنامه‌نویس و توسعه‌دهنده وب، علاقه‌مند به تکنولوژی، طراحی دیجیتال و ساخت ایده‌هایی که می‌توانند به محصولات واقعی تبدیل شوند.",
+          "برنامه‌نویس و سایت‌نویس؛ طراحی، کدنویسی، موشن و پیاده‌سازی صددرصدی یک وب‌سایت کامل از صفر تا صد توسط خودم انجام می‌شود.",
         rightLink: "بیشتر درباره من",
         pillars: [
           { num: "01", title: "توسعه وب", sub: "طراحی مدرن و واکنش‌گرا" },
@@ -319,13 +320,13 @@ window.KIAN_CONFIG = {
         index: "01",
         label: "درباره من",
         headline:
-          "برای من برنامه‌نویسی فقط نوشتن کد نیست؛ بلکه راهی برای حل مسئله، خلق ایده‌های جدید و ساختن چیزهایی است که در دنیای واقعی کاربرد دارند.",
+          "پیاده‌سازی ۱۰۰٪ یک وب‌سایت کامل از ایده و طراحی تا کدنویسی تمیز و اجرای نهایی، تماماً توسط خودم انجام می‌شود.",
         paragraphs: [
-          "من کیان هستم؛ برنامه‌نویس و فعال در زمینه طراحی و توسعه وب‌سایت. به دنیای تکنولوژی، کامپیوتر، نرم‌افزار و دنیای دیجیتال علاقه زیادی دارم.",
-          "همیشه برای من جذاب بوده که چطور می‌توان یک ایده ساده را با استفاده از خلاقیت، دانش برنامه‌نویسی و ابزارهای مدرن به یک محصول دیجیتال کاربردی تبدیل کرد.",
-          "در زمینه برنامه‌نویسی و طراحی وب فعالیت می‌کنم و به ساخت وب‌سایت‌هایی با طراحی مدرن، تجربه کاربری مناسب و عملکرد مطلوب علاقه‌مندم.",
+          "من کیان (Kianabarnak) هستم؛ برنامه‌نویس و سایت‌نویس، علاقه‌مند به دنیای تکنولوژی، نرم‌افزار و طراحی دیجیتال مدرن.",
+          "تمام مراحل ساخت یک وب‌سایت کامل — از طراحی رابط کاربری و تجربه کاربری تا برنامه‌نویسی، انیمیشن‌های مدرن، واکنش‌گرایی و بهینه‌سازی سرعت — را ۱۰۰٪ خودم پیاده‌سازی می‌کنم.",
+          "برای من برنامه‌نویسی فقط نوشتن کد نیست؛ بلکه راهی برای حل مسئله، خلق ایده‌های جدید و تبدیل آن‌ها به وب‌سایت‌ها و محصولات دیجیتال واقعی و کاربردی است.",
         ],
-        photoCaption: "کیان // برنامه‌نویس و توسعه‌دهنده وب",
+        photoCaption: "Kianabarnak // برنامه‌نویس و سایت‌نویس",
         traitsLabel: "علایق و شخصیت من",
         traitsIntro:
           "من به تکنولوژی و دنیای کامپیوتر علاقه دارم و همیشه دوست دارم چیزهای جدید یاد بگیرم و تجربه کنم.",

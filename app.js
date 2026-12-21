@@ -14,8 +14,8 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouchDevice = window.matchMedia("(hover: none), (pointer: coarse)").matches;
 
-  let currentLang = localStorage.getItem("kian_lang") || CFG.defaultLang || "en";
-  if (!CFG.content[currentLang]) currentLang = "en";
+  let currentLang = localStorage.getItem("kianabarnak_lang") || CFG.defaultLang || "fa";
+  if (!CFG.content[currentLang]) currentLang = "fa";
   let currentFilter = "all";
 
   // --------------------------------------------------------------------------
@@ -116,7 +116,7 @@
   // --------------------------------------------------------------------------
   function renderLanguage(lang) {
     currentLang = lang;
-    localStorage.setItem("kian_lang", lang);
+    localStorage.setItem("kianabarnak_lang", lang);
     const data = CFG.content[lang];
     const isFa = lang === "fa";
 
@@ -158,6 +158,7 @@
 
     renderHeroPillars(data.hero.pillars);
     renderAbout(data.about);
+    renderTriptych(data.projects);
     renderProjectFilters(data.projects.categories);
     renderProjects(data.projects);
     renderExpertise(data.skills.disciplines);
@@ -204,6 +205,45 @@
         )
         .join("");
     }
+  }
+
+  function renderTriptych(projectsData) {
+    const stage = document.getElementById("triptychStage");
+    if (!stage) return;
+    const featured = projectsData.items.slice(0, 3);
+    stage.innerHTML = featured
+      .map(
+        (proj) => `
+      <article class="triptych-card" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="${proj.title}">
+        <div class="triptych-card__visual">
+          <div class="art-canvas">
+            <div class="art-canvas__grid"></div>
+            <div class="art-canvas__glow"></div>
+            ${getProjectArtwork(proj.visualStyle)}
+          </div>
+        </div>
+        <div class="triptych-card__body">
+          <div class="triptych-card__top">
+            <span>${proj.num} — ${proj.categoryLabel}</span>
+            <span>${proj.year}</span>
+          </div>
+          <h3 class="triptych-card__title">${proj.title}</h3>
+          <p class="triptych-card__sub">${proj.subtitle}</p>
+        </div>
+      </article>`
+      )
+      .join("");
+
+    stage.querySelectorAll(".triptych-card").forEach((card) => {
+      const open = () => openProjectModal(card.dataset.projectId);
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
   }
 
   function renderProjectFilters(categories) {
@@ -286,17 +326,7 @@
         }
       });
 
-      if (!isTouchDevice && !prefersReducedMotion) {
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(1100px) rotateX(${(-y * 3.2).toFixed(2)}deg) rotateY(${(x * 3.2).toFixed(2)}deg) translateY(-3px)`;
-        });
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "";
-        });
-      }
+      bindTilt(card, 7);
     });
   }
 
@@ -466,6 +496,18 @@
     const scrollY = window.scrollY;
     navbar?.classList.toggle("is-scrolled", scrollY > 36);
 
+    // Gently dim the fixed desktop backdrop portrait as user scrolls past the hero
+    const portraitStage = document.getElementById("heroPortraitStage");
+    if (portraitStage) {
+      if (window.innerWidth > 960) {
+        const progress = Math.min(1, scrollY / (window.innerHeight * 0.85));
+        const opacity = 1 - progress * 0.82; // 1.0 in hero -> 0.18 ambient backdrop while scrolling
+        portraitStage.style.opacity = opacity.toFixed(3);
+      } else {
+        portraitStage.style.opacity = "";
+      }
+    }
+
     // Active section highlight
     const offset = scrollY + window.innerHeight * 0.32;
     let activeId = "home";
@@ -491,10 +533,19 @@
 
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  // Language switcher button
+  // Language switcher button with cinematic transition veil (matching video)
   document.getElementById("langToggle")?.addEventListener("click", () => {
     const next = currentLang === "en" ? "fa" : "en";
-    renderLanguage(next);
+    const veil = document.getElementById("langVeil");
+    const label = document.getElementById("langVeilLabel");
+    if (veil && label && !prefersReducedMotion) {
+      label.textContent = next === "fa" ? "فارسی" : "English";
+      veil.classList.add("is-active");
+      setTimeout(() => renderLanguage(next), 220);
+      setTimeout(() => veil.classList.remove("is-active"), 580);
+    } else {
+      renderLanguage(next);
+    }
   });
 
   // Copy email
@@ -568,6 +619,8 @@
     let ringY = mouseY;
 
     const portraitParallax = document.getElementById("heroPortraitParallax");
+    const heroLeft = document.querySelector(".hero__left");
+    const heroRight = document.querySelector(".hero__right");
     let targetPx = 0;
     let targetPy = 0;
     let curPx = 0;
@@ -580,10 +633,8 @@
 
       // Subtle mouse-responsive portrait parallax (desktop only)
       if (window.innerWidth > 960 && portraitParallax) {
-        const nx = mouseX / window.innerWidth - 0.5;
-        const ny = mouseY / window.innerHeight - 0.5;
-        targetPx = nx * -16;
-        targetPy = ny * -10;
+        targetPx = mouseX / window.innerWidth - 0.5;
+        targetPy = mouseY / window.innerHeight - 0.5;
       }
     });
 
@@ -606,9 +657,16 @@
       if (portraitParallax && window.innerWidth > 960) {
         curPx += (targetPx - curPx) * 0.06;
         curPy += (targetPy - curPy) * 0.06;
-        portraitParallax.style.transform = `translate3d(${curPx.toFixed(2)}px, ${curPy.toFixed(2)}px, 0)`;
+        if (window.scrollY < window.innerHeight) {
+          // 3D depth: portrait turns toward the cursor, side columns float on their own planes
+          portraitParallax.style.transform = `perspective(1400px) translate3d(${(curPx * -18).toFixed(2)}px, ${(curPy * -10).toFixed(2)}px, 0) rotateY(${(curPx * 11).toFixed(2)}deg) rotateX(${(curPy * -8).toFixed(2)}deg)`;
+          if (heroLeft) heroLeft.style.transform = `perspective(1200px) translate3d(${(curPx * 18).toFixed(2)}px, ${(curPy * 12).toFixed(2)}px, 0) rotateY(${(curPx * 7).toFixed(2)}deg) rotateX(${(curPy * -5).toFixed(2)}deg)`;
+          if (heroRight) heroRight.style.transform = `perspective(1200px) translate3d(${(curPx * 26).toFixed(2)}px, ${(curPy * 14).toFixed(2)}px, 0) rotateY(${(curPx * 7).toFixed(2)}deg) rotateX(${(curPy * -5).toFixed(2)}deg)`;
+        }
       } else if (portraitParallax) {
         portraitParallax.style.transform = "";
+        if (heroLeft) heroLeft.style.transform = "";
+        if (heroRight) heroRight.style.transform = "";
       }
 
       requestAnimationFrame(animateCursor);
@@ -658,6 +716,8 @@
       gsap.set(".hero-reveal", { opacity: 0, y: 20 });
       gsap.set(".pillars-bar", { opacity: 0, y: 24 });
       gsap.set(".navbar", { opacity: 0, y: -14 });
+      gsap.set(".preloader__face", { transformOrigin: "50% 50% -0.6em" });
+      gsap.set(".preloader__face--back", { rotationX: -90, opacity: 0 });
 
       const counter = { val: 0 };
       const tl = gsap.timeline({
@@ -699,6 +759,18 @@
           },
           "<"
         )
+        // Step 2b: "KIAN." rotates away in 3D and "Kianabarnak." rotates in
+        .to(
+          ".preloader__face--front",
+          { rotationX: 90, opacity: 0, duration: 0.8, ease: "power3.inOut" },
+          "-=0.3"
+        )
+        .to(
+          ".preloader__face--back",
+          { rotationX: 0, opacity: 1, duration: 0.8, ease: "power3.inOut" },
+          "<"
+        )
+        .to({}, { duration: 0.6 })
         // Step 3: Preloader lifts away smoothly
         .to(".preloader__inner", {
           opacity: 0,
@@ -791,11 +863,13 @@
         requestAnimationFrame(() => (preloaderBar.style.width = "100%"));
       }
       if (preloaderPercent) preloaderPercent.textContent = "100";
+      preloader?.classList.add("no-gsap");
+      setTimeout(() => preloader?.classList.add("is-flipped"), 950);
       setTimeout(() => {
         preloader?.classList.add("is-done");
         document.body.classList.remove("is-loading");
         initNativeScrollReveals();
-      }, 1050);
+      }, 2300);
     }
   }
 
@@ -898,10 +972,191 @@
   }
 
   // --------------------------------------------------------------------------
+  // Generic 3D Tilt + Light Glare (follows the mouse)
+  // --------------------------------------------------------------------------
+  function bindTilt(el, max) {
+    if (!el || isTouchDevice || prefersReducedMotion || el.dataset.tiltBound) return;
+    el.dataset.tiltBound = "1";
+    el.classList.add("tilt-3d");
+    const glare = document.createElement("span");
+    glare.className = "tilt-glare";
+    glare.setAttribute("aria-hidden", "true");
+    el.appendChild(glare);
+
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      el.style.transform = `perspective(1000px) rotateX(${((0.5 - y) * max).toFixed(2)}deg) rotateY(${((x - 0.5) * max).toFixed(2)}deg) scale(1.012)`;
+      el.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+      el.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+      el.style.setProperty("--px", (x - 0.5).toFixed(3));
+      el.style.setProperty("--py", (y - 0.5).toFixed(3));
+    });
+    el.addEventListener("mouseleave", () => {
+      el.style.transform = "";
+      el.style.setProperty("--px", "0");
+      el.style.setProperty("--py", "0");
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Hero 3D Particle Sphere — rotates with the mouse, particles scatter near the cursor
+  // --------------------------------------------------------------------------
+  function initHero3D() {
+    const canvas = document.getElementById("heroCanvas");
+    const hero = document.getElementById("home");
+    if (!canvas || !hero || prefersReducedMotion) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    let points = [];
+    let mx = -9999;
+    let my = -9999;
+    let tRotX = 0;
+    let tRotY = 0;
+    let rotX = 0;
+    let rotY = 0;
+    let spin = 0;
+    let visible = true;
+
+    function build() {
+      const count = window.innerWidth < 760 ? 340 : 760;
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      points = [];
+      for (let i = 0; i < count; i++) {
+        const y = 1 - (i / (count - 1)) * 2;
+        const r = Math.sqrt(1 - y * y);
+        const th = golden * i;
+        points.push({
+          x: Math.cos(th) * r,
+          y,
+          z: Math.sin(th) * r,
+          accent: Math.random() < 0.035,
+          s: 0.7 + Math.random() * 0.9,
+          ox: 0,
+          oy: 0,
+        });
+      }
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = hero.clientWidth;
+      h = hero.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    hero.addEventListener("pointermove", (e) => {
+      const rect = hero.getBoundingClientRect();
+      mx = e.clientX - rect.left;
+      my = e.clientY - rect.top;
+      tRotY = (mx / w - 0.5) * 1.3;
+      tRotX = (my / h - 0.5) * 0.9;
+    });
+    hero.addEventListener("pointerleave", () => {
+      mx = -9999;
+      my = -9999;
+      tRotX = 0;
+      tRotY = 0;
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+      }).observe(hero);
+    }
+
+    function frame() {
+      if (visible && w > 0) {
+        spin += 0.0018;
+        rotX += (tRotX - rotX) * 0.05;
+        rotY += (tRotY - rotY) * 0.05;
+        ctx.clearRect(0, 0, w, h);
+
+        const mobile = w <= 960;
+        const stage = document.getElementById("heroPortraitStage");
+        const cx = w / 2;
+        const cy = mobile && stage ? stage.offsetTop + stage.offsetHeight * 0.48 : h * 0.45;
+        const R = mobile ? Math.min(w * 0.6, 260) : Math.min(w * 0.34, h * 0.46);
+        const fov = 2.6;
+        const ay = spin + rotY;
+        const ax = rotX;
+        const cosY = Math.cos(ay);
+        const sinY = Math.sin(ay);
+        const cosX = Math.cos(ax);
+        const sinX = Math.sin(ax);
+        const radius = mobile ? 90 : 140;
+
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          const x1 = p.x * cosY - p.z * sinY;
+          const z1 = p.x * sinY + p.z * cosY;
+          const y1 = p.y * cosX - z1 * sinX;
+          const z2 = p.y * sinX + z1 * cosX;
+          const scale = fov / (fov + z2);
+          let sx = cx + x1 * R * scale;
+          let sy = cy + y1 * R * scale;
+
+          // Particles scatter away from the cursor
+          const dx = sx - mx;
+          const dy = sy - my;
+          const d2 = dx * dx + dy * dy;
+          let tx = 0;
+          let ty = 0;
+          if (d2 < radius * radius) {
+            const d = Math.sqrt(d2) || 1;
+            const f = (1 - d / radius) * 42;
+            tx = (dx / d) * f;
+            ty = (dy / d) * f;
+          }
+          p.ox += (tx - p.ox) * 0.12;
+          p.oy += (ty - p.oy) * 0.12;
+          sx += p.ox;
+          sy += p.oy;
+
+          const near = (1 - z2) / 2; // 1 = closest to viewer
+          const alpha = 0.06 + near * 0.5;
+          const size = p.s * (0.6 + near * 1.4);
+          ctx.fillStyle = p.accent
+            ? `rgba(229, 9, 37, ${(alpha + 0.15).toFixed(3)})`
+            : `rgba(244, 243, 240, ${(alpha * 0.75).toFixed(3)})`;
+          ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    build();
+    resize();
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        build();
+        resize();
+      }, 150);
+    });
+    requestAnimationFrame(frame);
+    setTimeout(() => canvas.classList.add("is-ready"), 2900);
+  }
+
+  // --------------------------------------------------------------------------
   // Boot
   // --------------------------------------------------------------------------
+  const fullNameEl = document.getElementById("preloaderFullName");
+  if (fullNameEl && CFG.brand.fullName) fullNameEl.textContent = CFG.brand.fullName;
+
   renderLanguage(currentLang);
   onScroll();
   initDesktopMotion();
+  initHero3D();
+  document.querySelectorAll(".editorial-frame__mask, .manifesto-block").forEach((el) => bindTilt(el, 6));
   runCinematicEntrance();
 })();
