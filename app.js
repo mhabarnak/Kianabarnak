@@ -1163,6 +1163,17 @@
       );
     }
 
+    // Subtle floating luminous crimson/white embers rising in 3D depth (ultra-lightweight)
+    const emberCount = isMobileView() || isLowEndDevice ? 26 : 48;
+    const embers = Array.from({ length: emberCount }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      z: 0.3 + Math.random() * 0.9,
+      vy: 0.00045 + Math.random() * 0.0009,
+      r: 0.9 + Math.random() * 1.9,
+      red: Math.random() < 0.62,
+    }));
+
     function frame(now) {
       requestAnimationFrame(frame);
       if (document.hidden || w <= 0) return;
@@ -1172,23 +1183,23 @@
       if (now - lastFrameTime < minInterval) return;
       lastFrameTime = now;
 
-      t += mobile || isLowEndDevice ? 0.022 : 0.015;
-      smx += (mx - smx) * 0.05;
-      smy += (my - smy) * 0.05;
+      t += mobile || isLowEndDevice ? 0.024 : 0.016;
+      smx += (mx - smx) * 0.06;
+      smy += (my - smy) * 0.06;
 
       ctx.clearRect(0, 0, w, h);
 
-      const scrollShift = (window.scrollY || 0) * 0.0022;
+      const scrollShift = (window.scrollY || 0) * 0.0025;
       const cols = mobile || isLowEndDevice ? 12 : 18;
       const rows = mobile || isLowEndDevice ? 9 : 13;
       const fov = Math.min(w, h) * 0.85;
-      const cx = w * 0.5 - (smx - 0.5) * (mobile ? 0 : 75);
-      const cy = h * 0.56 - (smy - 0.5) * (mobile ? 0 : 38);
-      const spanX = w * 1.4;
-      const depthGap = mobile ? 95 : 88;
-      const baseY = h * 0.28;
+      const cx = w * 0.5 - (smx - 0.5) * (mobile ? 0 : 85);
+      const cy = h * 0.56 - (smy - 0.5) * (mobile ? 0 : 42);
+      const spanX = w * 1.45;
+      const depthGap = mobile ? 92 : 86;
+      const baseY = h * 0.27;
 
-      // Project a lightweight 3D undulating wireframe wave mesh
+      // 1. Project & draw vivid 3D undulating wireframe wave mesh
       const grid = new Array(rows);
       for (let r = 0; r < rows; r++) {
         grid[r] = new Array(cols);
@@ -1198,8 +1209,8 @@
           const u = c / (cols - 1) - 0.5;
           const x3 = u * spanX;
           const wave =
-            Math.sin(u * 6.5 + t + scrollShift) * 28 +
-            Math.cos(r * 0.55 - t * 1.15 - scrollShift * 1.4) * 20;
+            Math.sin(u * 6.5 + t + scrollShift) * 32 +
+            Math.cos(r * 0.55 - t * 1.2 - scrollShift * 1.5) * 24;
           const y3 = baseY + wave;
           grid[r][c] = {
             x: cx + x3 * scale,
@@ -1209,14 +1220,13 @@
         }
       }
 
-      // Draw smooth horizontal 3D depth ribbons
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.1;
       for (let r = 0; r < rows; r++) {
-        const depthAlpha = Math.max(0.03, (1 - r / rows) * 0.24);
+        const depthAlpha = Math.max(0.05, (1 - r / rows) * 0.36);
         ctx.strokeStyle =
-          r % 3 === 0
-            ? `rgba(229, 9, 37, ${(depthAlpha + 0.06).toFixed(3)})`
-            : `rgba(255, 255, 255, ${(depthAlpha * 0.52).toFixed(3)})`;
+          r % 2 === 0
+            ? `rgba(229, 9, 37, ${(depthAlpha + 0.08).toFixed(3)})`
+            : `rgba(255, 255, 255, ${(depthAlpha * 0.55).toFixed(3)})`;
         ctx.beginPath();
         for (let c = 0; c < cols; c++) {
           const pt = grid[r][c];
@@ -1226,10 +1236,9 @@
         ctx.stroke();
       }
 
-      // Draw subtle longitudinal perspective lines
       for (let c = 0; c < cols; c += 2) {
-        const edgeFade = 1 - Math.abs(c / (cols - 1) - 0.5) * 1.8;
-        ctx.strokeStyle = `rgba(229, 9, 37, ${(Math.max(0.02, edgeFade * 0.14)).toFixed(3)})`;
+        const edgeFade = 1 - Math.abs(c / (cols - 1) - 0.5) * 1.75;
+        ctx.strokeStyle = `rgba(229, 9, 37, ${(Math.max(0.03, edgeFade * 0.22)).toFixed(3)})`;
         ctx.beginPath();
         for (let r = 0; r < rows; r++) {
           const pt = grid[r][c];
@@ -1239,15 +1248,15 @@
         ctx.stroke();
       }
 
-      // Subtle floating 3D tilted wireframe ring in deep upper background
-      const ringCx = cx + (mobile ? 0 : w * 0.04);
-      const ringCy = h * 0.34 - (smy - 0.5) * 20;
-      const ringR = Math.min(w, h) * (mobile ? 0.34 : 0.3);
-      const segments = mobile ? 28 : 44;
-      const tiltX = 0.65 + (smy - 0.5) * 0.3;
-      const rotZ = t * 0.35 + scrollShift * 0.4;
-      ctx.strokeStyle = "rgba(229, 9, 37, 0.16)";
-      ctx.lineWidth = 1.1;
+      // 2. Floating 3D tilted wireframe ring in deep space
+      const ringCx = cx + (mobile ? 0 : w * 0.02);
+      const ringCy = h * 0.36 - (smy - 0.5) * 24;
+      const ringR = Math.min(w, h) * (mobile ? 0.36 : 0.32);
+      const segments = mobile ? 30 : 48;
+      const tiltX = 0.68 + (smy - 0.5) * 0.34;
+      const rotZ = t * 0.42 + scrollShift * 0.5;
+      ctx.strokeStyle = "rgba(229, 9, 37, 0.26)";
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       for (let i = 0; i <= segments; i++) {
         const a = (i / segments) * Math.PI * 2 + rotZ;
@@ -1261,6 +1270,25 @@
         else ctx.lineTo(sx, sy);
       }
       ctx.stroke();
+
+      // 3. Gently rising crimson & silver ambient sparks across full viewport
+      for (let i = 0; i < embers.length; i++) {
+        const e = embers[i];
+        e.y -= e.vy * e.z;
+        if (e.y < -0.05) {
+          e.y = 1.05;
+          e.x = Math.random();
+        }
+        const ex = e.x * w + Math.sin(t * 1.4 + i) * 14 - (smx - 0.5) * 35 * e.z;
+        const ey = e.y * h - (smy - 0.5) * 20 * e.z;
+        const alpha = 0.22 + e.z * 0.42;
+        ctx.fillStyle = e.red
+          ? `rgba(229, 9, 37, ${alpha.toFixed(3)})`
+          : `rgba(255, 255, 255, ${(alpha * 0.72).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(ex, ey, e.r * e.z, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     resize();
@@ -1325,6 +1353,6 @@
   initDesktopMotion();
   initHero3D();
   initPortrait3DStage();
-  document.querySelectorAll(".editorial-frame__mask, .manifesto-block").forEach((el) => bindTilt(el, 6));
+  document.querySelectorAll(".code-stage-card, .manifesto-block").forEach((el) => bindTilt(el, 7));
   runCinematicEntrance();
 })();
