@@ -19,14 +19,12 @@ window.KIAN_CONFIG = {
   },
 
   contactInfo: {
-    email: "hello@kian.dev", // <-- Replace with your real email
+    email: "mhabarnak@gmail.com",
     locationEn: "Available Worldwide",
     locationFa: "آماده همکاری بین‌المللی",
     socials: [
-      { name: "GitHub", handle: "@kian-dev", url: "https://github.com/" },
-      { name: "LinkedIn", handle: "/in/kian", url: "https://linkedin.com/" },
-      { name: "Telegram", handle: "@kian", url: "https://t.me/" },
-      { name: "Instagram", handle: "@kian", url: "https://instagram.com/" },
+      { name: "Instagram", handle: "@kianabarnak", url: "https://instagram.com/kianabarnak" },
+      { name: "GitHub", handle: "@mhabarnak", url: "https://github.com/mhabarnak" },
     ],
   },
 
@@ -271,7 +269,7 @@ window.KIAN_CONFIG = {
         headlineTop: "Let's build",
         headlineBottom: "something great",
         sub: "For collaborations, professional inquiries, project proposals, or exchanging ideas — reach out directly.",
-        emailLabel: "DIRECT EMAIL (EDITABLE)",
+        emailLabel: "DIRECT EMAIL",
         copyBtn: "Copy",
         copiedBtn: "Copied",
         socialLabel: "SOCIAL CHANNELS",
@@ -538,7 +536,7 @@ window.KIAN_CONFIG = {
         headlineTop: "بیایید چیزی",
         headlineBottom: "فوق‌العاده بسازیم",
         sub: "برای همکاری، ارتباط کاری، پیشنهاد پروژه یا تبادل ایده می‌توانی از راه‌های ارتباطی زیر با من در تماس باشی.",
-        emailLabel: "ایمیل مستقیم (قابل ویرایش)",
+        emailLabel: "ایمیل مستقیم",
         copyBtn: "کپی",
         copiedBtn: "کپی شد",
         socialLabel: "شبکه‌های ارتباطی",
