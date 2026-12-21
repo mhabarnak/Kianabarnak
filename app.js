@@ -196,42 +196,46 @@
   }
 
   let heroSliderIndex = 0;
+  let coverflowItems = [];
 
   function renderHeroSlider(projectsData, heroData) {
-    const track = document.getElementById("heroSliderTrack");
+    const stage = document.getElementById("heroSliderTrack");
     const dotsWrap = document.getElementById("heroSliderDots");
-    if (!track) return;
+    if (!stage) return;
 
-    const items = projectsData.items;
-    track.innerHTML = items
+    coverflowItems = projectsData.items;
+    const isFa = currentLang === "fa";
+
+    const headingEl = document.getElementById("coverflowHeading");
+    const hintEl = document.getElementById("coverflowHint");
+    const eyesHintEl = document.getElementById("eyesHint");
+    if (headingEl) headingEl.textContent = isFa ? "وب‌سایت‌هایی که ساخته‌ام" : "Websites I've Built";
+    if (hintEl) {
+      hintEl.textContent = isFa
+        ? "کارت‌ها را به چپ و راست بکشید یا برای مشاهده جزئیات کلیک کنید."
+        : "Drag the cards left and right. Tap a card to inspect up close.";
+    }
+    if (eyesHintEl) {
+      eyesHintEl.textContent = isFa
+        ? "چشم‌ها ماوس را دنبال می‌کنند؛ کلیک کن!"
+        : "The eyes watch your cursor — click to blink!";
+    }
+
+    stage.innerHTML = coverflowItems
       .map(
         (proj, i) => `
-      <article class="hero-slide ${proj.isReal ? "is-featured" : ""}" data-project-id="${proj.id}" data-slide-idx="${i}" tabindex="0" role="button" aria-label="${proj.title}">
-        <div class="hero-slide__thumb">
-          ${renderProjectVisualHtml(proj)}
-        </div>
-        <div class="hero-slide__info">
-          <div class="hero-slide__meta">
-            <span>${proj.num} · ${proj.categoryLabel}</span>
-            ${proj.isReal ? `<span>LIVE</span>` : ""}
-          </div>
-          <h3 class="hero-slide__title">${proj.title}</h3>
-          <p class="hero-slide__sub">${proj.subtitle}</p>
-          ${
-            proj.isReal && proj.liveUrl
-              ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="hero-slide__live" onclick="event.stopPropagation()">${heroData.sliderLive || "Live Site"} ↗</a>`
-              : ""
-          }
-        </div>
+      <article class="cf-card" data-project-id="${proj.id}" data-slide-idx="${i}" tabindex="0" role="button" aria-label="${proj.title}">
+        <span class="cf-card__badge ${proj.isReal ? "cf-card__badge--live" : ""}">${proj.isReal ? "LIVE" : proj.num}</span>
+        ${renderProjectVisualHtml(proj)}
       </article>`
       )
       .join("");
 
     if (dotsWrap) {
-      dotsWrap.innerHTML = items
+      dotsWrap.innerHTML = coverflowItems
         .map(
           (_, i) =>
-            `<button type="button" class="hero-slider__dot-btn ${i === 0 ? "is-active" : ""}" data-dot-idx="${i}" aria-label="Slide ${i + 1}"></button>`
+            `<button type="button" class="hero-slider__dot-btn ${i === heroSliderIndex ? "is-active" : ""}" data-dot-idx="${i}" aria-label="Slide ${i + 1}"></button>`
         )
         .join("");
 
@@ -240,57 +244,99 @@
       });
     }
 
-    track.querySelectorAll(".hero-slide").forEach((slide) => {
-      const open = () => openProjectModal(slide.dataset.projectId);
-      slide.addEventListener("click", open);
-      slide.addEventListener("keydown", (e) => {
+    stage.querySelectorAll(".cf-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const idx = Number(card.dataset.slideIdx);
+        if (idx !== heroSliderIndex) {
+          scrollHeroSliderTo(idx);
+        } else {
+          openProjectModal(card.dataset.projectId);
+        }
+      });
+      card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          open();
+          openProjectModal(card.dataset.projectId);
         }
       });
     });
 
-    // Sync active indicator dot automatically when user swipes on mobile
-    if ("IntersectionObserver" in window) {
-      const slideIO = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-              const idx = Number(entry.target.dataset.slideIdx);
-              if (!Number.isNaN(idx)) {
-                heroSliderIndex = idx;
-                document.querySelectorAll(".hero-slider__dot-btn").forEach((d, i) => {
-                  d.classList.toggle("is-active", i === idx);
-                });
-              }
-            }
-          });
-        },
-        { root: track, threshold: 0.6 }
-      );
-      track.querySelectorAll(".hero-slide").forEach((s) => slideIO.observe(s));
-    }
+    updateCoverflowLayout();
   }
 
-  function scrollHeroSliderTo(index) {
-    const track = document.getElementById("heroSliderTrack");
-    if (!track) return;
-    const slides = track.querySelectorAll(".hero-slide");
-    if (!slides.length) return;
-    heroSliderIndex = (index + slides.length) % slides.length;
-    const target = slides[heroSliderIndex];
-    if (target) {
-      // Horizontal scroll ONLY — never vertically jumps the page!
-      track.scrollTo({
-        left: target.offsetLeft - track.offsetLeft,
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-      });
+  function updateCoverflowLayout() {
+    const stage = document.getElementById("heroSliderTrack");
+    if (!stage || !coverflowItems.length) return;
+    const cards = stage.querySelectorAll(".cf-card");
+    const n = cards.length;
+    const isMobile = window.innerWidth <= 640;
+    const stepX = isMobile ? 155 : Math.min(275, window.innerWidth * 0.21);
+
+    cards.forEach((card, i) => {
+      let diff = i - heroSliderIndex;
+      if (diff > n / 2) diff -= n;
+      if (diff < -n / 2) diff += n;
+
+      const abs = Math.abs(diff);
+      const tx = diff * stepX;
+      const tz = -abs * (isMobile ? 95 : 130);
+      const ry = diff === 0 ? 0 : diff > 0 ? -24 : 24;
+      const sc = diff === 0 ? 1.05 : Math.max(0.76, 1 - abs * 0.1);
+      const op = abs > 2 ? 0 : Math.max(0.38, 1 - abs * 0.26);
+
+      card.classList.toggle("is-center", diff === 0);
+      card.style.zIndex = String(20 - abs);
+      card.style.opacity = op.toFixed(2);
+      card.style.pointerEvents = abs > 2 ? "none" : "auto";
+      card.style.transform = `translate(-50%, -50%) translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${ry}deg) scale(${sc.toFixed(3)})`;
+    });
+
+    const activeProj = coverflowItems[heroSliderIndex];
+    if (activeProj) {
+      const titleEl = document.getElementById("coverflowActiveTitle");
+      const subEl = document.getElementById("coverflowActiveSub");
+      const linkEl = document.getElementById("coverflowActiveLink");
+      if (titleEl) titleEl.textContent = activeProj.title;
+      if (subEl) subEl.textContent = activeProj.subtitle;
+      if (linkEl) {
+        const hasLive = activeProj.isReal && activeProj.liveUrl;
+        linkEl.hidden = !hasLive;
+        if (hasLive) {
+          linkEl.href = activeProj.liveUrl;
+          linkEl.textContent = currentLang === "fa" ? "مشاهده سایت زنده ↗" : "Visit Live Site ↗";
+        }
+      }
     }
+
     document.querySelectorAll(".hero-slider__dot-btn").forEach((d, i) => {
       d.classList.toggle("is-active", i === heroSliderIndex);
     });
   }
+
+  function scrollHeroSliderTo(index) {
+    if (!coverflowItems.length) return;
+    heroSliderIndex = ((index % coverflowItems.length) + coverflowItems.length) % coverflowItems.length;
+    updateCoverflowLayout();
+  }
+
+  // Drag / swipe support on the 3D Coverflow deck
+  (function bindCoverflowDrag() {
+    const stage = document.getElementById("heroSliderTrack");
+    if (!stage) return;
+    let startX = null;
+    stage.addEventListener("pointerdown", (e) => {
+      startX = e.clientX;
+    });
+    window.addEventListener("pointerup", (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 45) {
+        scrollHeroSliderTo(heroSliderIndex + (dx < 0 ? 1 : -1));
+      }
+    });
+    window.addEventListener("resize", updateCoverflowLayout);
+  })();
 
   document.getElementById("heroSliderPrev")?.addEventListener("click", () => scrollHeroSliderTo(heroSliderIndex - 1));
   document.getElementById("heroSliderNext")?.addEventListener("click", () => scrollHeroSliderTo(heroSliderIndex + 1));
@@ -1492,6 +1538,56 @@
   }
 
   // --------------------------------------------------------------------------
+  // Interactive 3D Crimson Tracking Eyes (follows cursor & blinks on click)
+  // --------------------------------------------------------------------------
+  function initCrimsonEyes() {
+    const widget = document.getElementById("crimsonEyesWidget");
+    if (!widget) return;
+    const orbs = Array.from(widget.querySelectorAll(".eye-orb"));
+    const irises = Array.from(widget.querySelectorAll(".eye-iris"));
+
+    function blink() {
+      widget.classList.add("is-blinking");
+      setTimeout(() => widget.classList.remove("is-blinking"), 170);
+    }
+
+    widget.addEventListener("click", blink);
+    widget.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        blink();
+      }
+    });
+
+    if (!prefersReducedMotion) {
+      // Natural occasional blink every ~5.5s
+      setInterval(() => {
+        if (!document.hidden) blink();
+      }, 5600);
+
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          orbs.forEach((orb, idx) => {
+            const iris = irises[idx];
+            if (!iris) return;
+            const rect = orb.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+            const maxMove = rect.width * 0.2;
+            const dist = Math.min(maxMove, Math.hypot(e.clientX - cx, e.clientY - cy) * 0.08);
+            const tx = Math.cos(angle) * dist;
+            const ty = Math.sin(angle) * dist;
+            iris.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+          });
+        },
+        { passive: true }
+      );
+    }
+  }
+
+  // --------------------------------------------------------------------------
   // Boot
   // --------------------------------------------------------------------------
   const fullNameEl = document.getElementById("preloaderFullName");
@@ -1503,6 +1599,7 @@
   initDesktopMotion();
   initHero3D();
   initPortrait3DStage();
+  initCrimsonEyes();
   document.querySelectorAll(".code-stage-card, .manifesto-block").forEach((el) => bindTilt(el, 7));
   runCinematicEntrance();
 })();

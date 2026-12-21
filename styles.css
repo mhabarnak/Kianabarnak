@@ -5195,6 +5195,338 @@ html[lang="fa"] .hero__headline {
   100% { opacity: 0; transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% - 46px)) scale(1.15); }
 }
 
+/* ============================================================================
+   V22 3D ANGLED COVERFLOW PROJECT DECK + INTERACTIVE 3D CRIMSON TRACKING EYES
+   ============================================================================ */
+.featured-slider-band {
+  padding-block: clamp(56px, 7vw, 96px);
+  overflow: hidden;
+}
+
+.coverflow-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.coverflow-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e50925;
+  margin-bottom: 6px;
+}
+
+.coverflow-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.coverflow-hint {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  max-width: 38ch;
+}
+
+.coverflow-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 26px 34px;
+}
+
+.coverflow-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(250px, 34vw, 390px);
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.coverflow-stage:active {
+  cursor: grabbing;
+}
+
+.cf-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(260px, 36vw, 490px);
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0d0d11;
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.72);
+  transform-origin: center center;
+  transition:
+    transform 0.65s var(--ease-expo),
+    opacity 0.55s ease,
+    border-color 0.35s ease,
+    box-shadow 0.45s ease;
+  cursor: pointer;
+}
+
+.cf-card.is-center {
+  border-color: rgba(229, 9, 37, 0.68);
+  box-shadow:
+    0 32px 84px rgba(0, 0, 0, 0.85),
+    0 0 42px rgba(229, 9, 37, 0.24);
+}
+
+.cf-card__badge {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(8, 8, 10, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #f5f4f2;
+}
+
+.cf-card__badge--live {
+  background: rgba(229, 9, 37, 0.92);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.coverflow-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(14, 14, 18, 0.88);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.coverflow-nav:hover {
+  border-color: #e50925;
+  background: #e50925;
+}
+
+.coverflow-nav--prev { left: 8px; }
+.coverflow-nav--next { right: 8px; }
+
+.coverflow-nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+.coverflow-caption {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.coverflow-caption__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.coverflow-caption__sub {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  max-width: 56ch;
+}
+
+.coverflow-caption__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 9, 37, 0.45);
+  background: rgba(229, 9, 37, 0.12);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.coverflow-caption__link:hover {
+  background: #e50925;
+  border-color: #e50925;
+}
+
+.coverflow-caption__link[hidden] {
+  display: none;
+}
+
+.coverflow-dots {
+  justify-content: center;
+  margin-top: 18px;
+  margin-inline-end: 0;
+}
+
+/* ============================================================================
+   INTERACTIVE 3D CRIMSON TRACKING EYES (Obsidian & Red Luxury Theme)
+   ============================================================================ */
+.eyes-widget {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: radial-gradient(circle at 50% 45%, rgba(229, 9, 37, 0.12), rgba(14, 14, 18, 0.86) 72%);
+  cursor: pointer;
+  user-select: none;
+  width: fit-content;
+  transition: border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.eyes-widget:hover {
+  border-color: rgba(229, 9, 37, 0.48);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 32px rgba(229, 9, 37, 0.16);
+}
+
+.eyes-pair {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  direction: ltr;
+}
+
+.eye-orb {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #f4f2f4 0%, #d4ccd0 46%, #8e7b82 78%, #26161b 100%);
+  box-shadow:
+    inset -8px -10px 18px rgba(10, 4, 6, 0.72),
+    inset 4px 5px 10px rgba(255, 255, 255, 0.55),
+    0 12px 26px rgba(0, 0, 0, 0.72),
+    0 0 20px rgba(229, 9, 37, 0.22);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.eye-iris {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255, 80, 96, 0.25) 0deg 6deg, rgba(90, 4, 14, 0.35) 6deg 12deg),
+    radial-gradient(circle at 50% 50%, #ff2a42 0%, #e50925 46%, #750412 82%, #1d0206 100%);
+  box-shadow:
+    0 0 14px rgba(229, 9, 37, 0.75),
+    inset 0 0 8px rgba(0, 0, 0, 0.72);
+  display: grid;
+  place-items: center;
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+.eye-pupil {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #050506;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+}
+
+.eye-glint {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.eye-glint--main {
+  width: 6px;
+  height: 6px;
+  top: 2px;
+  right: 2px;
+  opacity: 0.95;
+}
+
+.eye-glint--sub {
+  width: 3px;
+  height: 3px;
+  bottom: 3px;
+  left: 3px;
+  opacity: 0.65;
+}
+
+.eye-lid {
+  position: absolute;
+  inset: 0;
+  background: #0d0a0c;
+  transform: translateY(-102%);
+  transition: transform 0.14s ease-in-out;
+  pointer-events: none;
+}
+
+.eyes-widget.is-blinking .eye-lid {
+  transform: translateY(0%);
+}
+
+.eyes-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .coverflow-stage {
+    height: 240px;
+  }
+
+  .cf-card {
+    width: 78vw;
+  }
+
+  .coverflow-nav {
+    width: 36px;
+    height: 36px;
+  }
+
+  .eye-orb {
+    width: 60px;
+    height: 60px;
+  }
+
+  .eye-iris {
+    width: 32px;
+    height: 32px;
+  }
+
+  .eye-pupil {
+    width: 14px;
+    height: 14px;
+  }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

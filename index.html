@@ -282,35 +282,41 @@
       </div>
     </section>
 
-    <!-- Dedicated Featured Portfolio Slider Strip (below full portrait Hero so jacket is 100% visible) -->
-    <section class="featured-slider-band" aria-label="Featured Projects Slider">
+    <!-- Dedicated 3D Angled Coverflow Project Showcase (matching reference screenshots) -->
+    <section class="featured-slider-band" aria-label="Featured Projects Coverflow">
       <div class="container">
-        <div class="hero-slider" id="heroSlider" aria-label="Portfolio Showcase Slider">
-          <div class="hero-slider__head">
-            <div class="hero-slider__title-group">
-              <span class="hero-slider__dot" aria-hidden="true"></span>
-              <span class="hero-slider__label" data-i18n="hero.sliderLabel">نمونه‌کارهای منتخب</span>
-            </div>
-            <div class="hero-slider__controls">
-              <div class="hero-slider__dots" id="heroSliderDots" role="tablist" aria-label="Slide indicators"></div>
-              <button type="button" class="hero-slider__btn" id="heroSliderPrev" aria-label="Previous project">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
-              <button type="button" class="hero-slider__btn" id="heroSliderNext" aria-label="Next project">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
-            </div>
+        <div class="coverflow-head">
+          <div>
+            <span class="coverflow-kicker" data-i18n="hero.sliderLabel">نمونه‌کارهای منتخب</span>
+            <h2 class="coverflow-title" id="coverflowHeading">وب‌سایت‌هایی که ساخته‌ام</h2>
           </div>
-          <div class="hero-slider__viewport">
-            <div class="hero-slider__track" id="heroSliderTrack">
-              <!-- Populated dynamically from config.js projects -->
-            </div>
-          </div>
+          <p class="coverflow-hint" id="coverflowHint">کارت‌ها را به چپ و راست بکشید یا برای مشاهده جزئیات کلیک کنید.</p>
         </div>
+
+        <div class="coverflow-shell" id="heroSlider">
+          <button type="button" class="coverflow-nav coverflow-nav--prev" id="heroSliderPrev" aria-label="Previous project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="coverflow-stage" id="heroSliderTrack" role="region" aria-label="3D Project Cards">
+            <!-- Populated dynamically as 3D angled cards from config.js -->
+          </div>
+
+          <button type="button" class="coverflow-nav coverflow-nav--next" id="heroSliderNext" aria-label="Next project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="coverflow-caption" id="coverflowCaption">
+          <h3 class="coverflow-caption__title" id="coverflowActiveTitle">EuroTurk Capital</h3>
+          <p class="coverflow-caption__sub" id="coverflowActiveSub"></p>
+          <a href="https://euroturkcapital.com/" target="_blank" rel="noopener noreferrer" class="coverflow-caption__link" id="coverflowActiveLink">مشاهده سایت زنده ↗</a>
+        </div>
+        <div class="hero-slider__dots coverflow-dots" id="heroSliderDots" role="tablist" aria-label="Slide indicators"></div>
       </div>
     </section>
 
@@ -493,6 +499,31 @@
 
         <div class="contact__grid">
           <div class="contact__channels reveal-up">
+            <!-- Interactive 3D Crimson Tracking Eyes (follows cursor & blinks on click) -->
+            <div class="eyes-widget" id="crimsonEyesWidget" role="button" tabindex="0" aria-label="Interactive crimson eyes — click to blink">
+              <div class="eyes-pair" id="crimsonEyesPair">
+                <div class="eye-orb">
+                  <div class="eye-iris">
+                    <div class="eye-pupil">
+                      <span class="eye-glint eye-glint--main"></span>
+                      <span class="eye-glint eye-glint--sub"></span>
+                    </div>
+                  </div>
+                  <div class="eye-lid"></div>
+                </div>
+                <div class="eye-orb">
+                  <div class="eye-iris">
+                    <div class="eye-pupil">
+                      <span class="eye-glint eye-glint--main"></span>
+                      <span class="eye-glint eye-glint--sub"></span>
+                    </div>
+                  </div>
+                  <div class="eye-lid"></div>
+                </div>
+              </div>
+              <span class="eyes-hint" id="eyesHint">چشم‌ها ماوس را دنبال می‌کنند؛ کلیک کن!</span>
+            </div>
+
             <div class="channel-block">
               <span class="mono-label" data-i18n="contact.emailLabel">DIRECT EMAIL</span>
               <div class="email-row">
