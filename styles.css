@@ -5352,6 +5352,337 @@ html[lang="fa"] .hero__headline {
   user-select: none;
 }
 
+/* ============================================================================
+   INTERACTIVE KA_ BRAND LOGO + FLOATING E=MC², </> & ATOMIC ORBIT PLAYGROUND
+   ============================================================================ */
+.brand-mark--ka {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ka-logo {
+  display: block;
+  overflow: visible;
+  transition: transform 0.35s var(--ease-expo), filter 0.35s ease;
+}
+
+.ka-logo--nav {
+  width: 44px;
+  height: 23px;
+}
+
+.ka-logo--footer {
+  width: 52px;
+  height: 27px;
+}
+
+.ka-logo--preloader {
+  width: 96px;
+  height: 50px;
+  margin-inline: auto;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 22px rgba(255, 10, 50, 0.55));
+}
+
+.ka-logo__cursor {
+  animation: kaCursorBlink 1.15s steps(2, start) infinite;
+}
+
+@keyframes kaCursorBlink {
+  0%, 55% { opacity: 1; }
+  65%, 100% { opacity: 0.15; }
+}
+
+.brand-mark--ka:hover .ka-logo {
+  transform: scale(1.1) rotate(-2deg);
+  filter: drop-shadow(0 0 14px rgba(255, 10, 50, 0.75));
+}
+
+.brand-mark--ka.is-popped .ka-logo {
+  transform: scale(1.22) rotate(3deg);
+  filter: drop-shadow(0 0 24px rgba(255, 10, 50, 0.95));
+}
+
+/* Quantum Interactive Layer (Hero + Empty Section Spaces) */
+.quantum-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.q-item {
+  position: absolute;
+  pointer-events: auto;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: filter 0.3s ease;
+  will-change: transform;
+}
+
+.q-item:active {
+  cursor: grabbing;
+}
+
+.q-item.is-grabbed {
+  z-index: 25;
+  filter: drop-shadow(0 0 28px rgba(229, 9, 37, 0.9));
+}
+
+/* Handwritten Neon E = mc² */
+.q-emc2 {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  transform: rotate(-7deg);
+  animation: qFloatSlow 7.2s ease-in-out infinite;
+}
+
+.q-emc2__formula {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.6vw, 3.35rem);
+  line-height: 1;
+  color: #fff6f7;
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 0.55),
+    0 0 26px rgba(229, 9, 37, 0.72),
+    0 0 48px rgba(229, 9, 37, 0.35);
+  transition: transform 0.35s var(--ease-expo), text-shadow 0.3s ease;
+}
+
+.q-emc2--sm .q-emc2__formula {
+  font-size: clamp(1.35rem, 2.1vw, 1.95rem);
+  opacity: 0.72;
+}
+
+.q-emc2__pow {
+  font-size: 0.54em;
+  font-style: normal;
+  font-weight: 700;
+  color: #ff1e3c;
+  vertical-align: super;
+  margin-left: 2px;
+  text-shadow: 0 0 14px rgba(229, 9, 37, 0.95);
+}
+
+.q-emc2__arc {
+  width: 108%;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #e50925 32%, #ff6b7f 55%, transparent);
+  box-shadow: 0 0 14px rgba(229, 9, 37, 0.9);
+  transform: rotate(-1.5deg);
+}
+
+.q-emc2:hover .q-emc2__formula {
+  transform: scale(1.08);
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.85),
+    0 0 36px rgba(229, 9, 37, 0.95);
+}
+
+/* 3D Glowing Metallic </> Code Tag */
+.q-code {
+  animation: qFloatSlow 6.4s ease-in-out infinite reverse;
+}
+
+.q-code__svg {
+  width: clamp(72px, 6.8vw, 102px);
+  height: auto;
+  filter:
+    drop-shadow(0 0 14px rgba(229, 9, 37, 0.85))
+    drop-shadow(0 8px 20px rgba(0, 0, 0, 0.75));
+  transition: transform 0.55s var(--ease-expo), filter 0.3s ease;
+}
+
+.q-code--sm .q-code__svg {
+  width: clamp(50px, 4.5vw, 66px);
+  opacity: 0.75;
+}
+
+.q-code:hover .q-code__svg {
+  transform: scale(1.12) rotate(5deg);
+  filter: drop-shadow(0 0 24px rgba(255, 30, 60, 0.98));
+}
+
+.q-code.is-spinning .q-code__svg {
+  transform: rotateY(360deg) scale(1.18);
+}
+
+/* Glowing Atomic Electron Orbit */
+.q-atom {
+  width: 118px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  animation: qFloatSlow 8.2s ease-in-out infinite;
+}
+
+.q-atom--sm {
+  width: 84px;
+  height: 54px;
+  opacity: 0.78;
+}
+
+.q-atom__ring {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(229, 9, 37, 0.78);
+  box-shadow:
+    0 0 16px rgba(229, 9, 37, 0.65),
+    inset 0 0 10px rgba(229, 9, 37, 0.25);
+  transform: rotate(24deg) scaleY(0.56);
+}
+
+.q-atom__ring--2 {
+  border-color: rgba(255, 90, 112, 0.32);
+  transform: rotate(-28deg) scaleY(0.5);
+}
+
+.q-atom__electron {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 10px #ffffff,
+    0 0 22px #ff1e3c,
+    0 0 36px rgba(229, 9, 37, 0.95);
+  transform-origin: 0 34px;
+  animation: qElectronOrbit 3.8s linear infinite;
+}
+
+.q-atom.is-turbo .q-atom__electron {
+  animation-duration: 0.75s;
+}
+
+.q-atom__core {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e50925;
+  box-shadow: 0 0 16px rgba(229, 9, 37, 0.95);
+}
+
+@keyframes qElectronOrbit {
+  from { transform: rotate(0deg) translateX(46px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(46px) rotate(-360deg); }
+}
+
+@keyframes qFloatSlow {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+
+/* Exact Positions Matching Kian's Reference Hero + Empty Section Spaces */
+.q-pos--hero-emc2 {
+  top: 23%;
+  left: 11%;
+}
+
+.q-pos--hero-code {
+  top: 19%;
+  right: 12%;
+}
+
+.q-pos--hero-atom {
+  bottom: 13%;
+  left: 9%;
+}
+
+.q-pos--sec-left {
+  top: 34px;
+  left: 4%;
+}
+
+.q-pos--sec-right {
+  bottom: 34px;
+  right: 4%;
+}
+
+.q-pos--contact-emc2 {
+  top: 32px;
+  left: 6%;
+}
+
+.q-pos--contact-code {
+  bottom: 38px;
+  right: 6%;
+}
+
+/* Interactive Quantum Burst Particle & Shockwave */
+.q-burst-particle {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ff3b56;
+  text-shadow: 0 0 12px rgba(229, 9, 37, 0.95);
+  animation: qBurstFly 0.95s var(--ease-expo) forwards;
+}
+
+@keyframes qBurstFly {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.15); }
+}
+
+.q-shockwave {
+  position: fixed;
+  z-index: 9998;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(229, 9, 37, 0.9);
+  box-shadow: 0 0 22px rgba(229, 9, 37, 0.85);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: qShockExpand 0.72s var(--ease-expo) forwards;
+}
+
+@keyframes qShockExpand {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.2); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(6.2); }
+}
+
+@media (max-width: 960px) {
+  .q-pos--hero-emc2 {
+    top: 16%;
+    left: 4%;
+  }
+  .q-pos--hero-emc2 .q-emc2__formula {
+    font-size: 1.45rem;
+  }
+  .q-pos--hero-code {
+    top: 15%;
+    right: 4%;
+  }
+  .q-pos--hero-code .q-code__svg {
+    width: 52px;
+  }
+  .q-pos--hero-atom {
+    display: none;
+  }
+  .quantum-layer--section {
+    display: none;
+  }
+}
+
 .projects-grid.is-awaiting-chest .project-card,
 .coverflow-stage.is-awaiting-chest .cf-card {
   opacity: 0 !important;

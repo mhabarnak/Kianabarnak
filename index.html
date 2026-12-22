@@ -26,7 +26,8 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=32" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' rx='14' fill='%2308080a'/%3E%3Cpath d='M12 10h13v22l12-12h15v10h-9v6h-6v6h-6v5h10l9 9v-8c0-10 7-17 18-17h18c9 0 15 6 15 16v17H86v-3c-4 3-9 4-15 4H50L33 48v16H12V10zm63 32c-4 0-7 2-7 5s3 5 7 5h11V42H75z' fill='%23ff0b32'/%3E%3Crect x='95' y='54' width='16' height='8' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=33" />
 </head>
 <body class="is-loading">
   <!-- GPU-Accelerated Top Scroll Progress Beam -->
@@ -71,7 +72,11 @@
   <div class="preloader" id="preloader" role="status" aria-label="Loading Kianabarnak Portfolio">
     <div class="preloader__inner">
       <div class="preloader__brand" aria-hidden="true">
-        <span class="preloader__word" id="preloaderFullName">Kianabarnak</span><span class="preloader__dot">.</span>
+        <svg class="ka-logo ka-logo--preloader" viewBox="0 0 132 68" fill="none">
+          <path class="ka-logo__glyph" d="M8 6h16v25l14-14h18v12H45v7h-7v7h-7v6h12l10 10v-9c0-12 8-20 21-20h20c11 0 18 7 18 19v18H95v-4c-4 3-10 5-17 5H53L34 49v18H8V6zm71 38c-5 0-8 2.5-8 6s3 6 8 6h14V44H79z" fill="#FF0A32"/>
+          <rect class="ka-logo__cursor" x="108" y="55" width="20" height="10" rx="1.5" fill="#FFFFFF"/>
+        </svg>
+        <span class="preloader__word" id="preloaderFullName">Kianabarnak</span>
       </div>
       <div class="preloader__track">
         <div class="preloader__bar" id="preloaderBar"></div>
@@ -86,9 +91,10 @@
   <!-- Luxury Floating Navigation Bar -->
   <header class="navbar" id="navbar">
     <div class="navbar__inner container">
-      <a href="#home" class="brand-mark" aria-label="Kianabarnak Home">
-        <svg class="brand-mark__tri" viewBox="0 0 24 22" fill="none" aria-hidden="true">
-          <path d="M12 2L22 20H2L12 2Z" stroke="#E50925" stroke-width="2.2" fill="rgba(229,9,37,0.18)" />
+      <a href="#home" class="brand-mark brand-mark--ka" id="brandKaLogo" aria-label="Kianabarnak Home">
+        <svg class="ka-logo ka-logo--nav" viewBox="0 0 132 68" fill="none" aria-hidden="true">
+          <path class="ka-logo__glyph" d="M8 6h16v25l14-14h18v12H45v7h-7v7h-7v6h12l10 10v-9c0-12 8-20 21-20h20c11 0 18 7 18 19v18H95v-4c-4 3-10 5-17 5H53L34 49v18H8V6zm71 38c-5 0-8 2.5-8 6s3 6 8 6h14V44H79z" fill="#FF0A32"/>
+          <rect class="ka-logo__cursor" x="108" y="55" width="20" height="10" rx="1.5" fill="#FFFFFF"/>
         </svg>
         <span class="brand-mark__text">Kianabarnak</span>
       </a>
@@ -141,9 +147,12 @@
     <div class="mobile-drawer__backdrop" id="mobileBackdrop"></div>
     <div class="mobile-drawer__panel" role="dialog" aria-label="Mobile Navigation Menu">
       <div class="mobile-drawer__header">
-        <a href="#home" class="brand-mark mobile-drawer__brand">
-          <span class="brand-mark__badge" aria-hidden="true"></span>
-          <span class="brand-mark__text">Kianabarnak</span><span class="accent-dot">.</span>
+        <a href="#home" class="brand-mark brand-mark--ka mobile-drawer__brand">
+          <svg class="ka-logo ka-logo--nav" viewBox="0 0 132 68" fill="none" aria-hidden="true">
+            <path class="ka-logo__glyph" d="M8 6h16v25l14-14h18v12H45v7h-7v7h-7v6h12l10 10v-9c0-12 8-20 21-20h20c11 0 18 7 18 19v18H95v-4c-4 3-10 5-17 5H53L34 49v18H8V6zm71 38c-5 0-8 2.5-8 6s3 6 8 6h14V44H79z" fill="#FF0A32"/>
+            <rect class="ka-logo__cursor" x="108" y="55" width="20" height="10" rx="1.5" fill="#FFFFFF"/>
+          </svg>
+          <span class="brand-mark__text">Kianabarnak</span>
         </a>
         <button type="button" class="mobile-drawer__close" id="mobileCloseBtn" aria-label="Close Menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -216,6 +225,37 @@
           <div class="eye-iris"><div class="eye-pupil"><span class="eye-glint eye-glint--main"></span><span class="eye-glint eye-glint--sub"></span></div></div>
           <div class="eye-lid"></div>
         </div>
+      </div>
+
+      <!-- Interactive Floating E=mc², </> Code Tag & Atomic Orbit Playground (Hero) -->
+      <div class="quantum-layer quantum-layer--hero">
+        <button type="button" class="q-item q-emc2 q-pos--hero-emc2" data-quantum="emc2" aria-label="Interactive E equals mc squared">
+          <span class="q-emc2__formula" dir="ltr">
+            <span class="q-emc2__base">E = mc</span><sup class="q-emc2__pow">2</sup>
+          </span>
+          <span class="q-emc2__arc" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="q-item q-code q-pos--hero-code" data-quantum="code" aria-label="Interactive code tag" dir="ltr">
+          <svg class="q-code__svg" viewBox="0 0 116 66" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="codeRed3d" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff6b7f"/>
+                <stop offset="48%" stop-color="#e50925"/>
+                <stop offset="100%" stop-color="#6b0312"/>
+              </linearGradient>
+            </defs>
+            <path d="M36 14 L12 33 L36 52" stroke="url(#codeRed3d)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M66 10 L50 56" stroke="url(#codeRed3d)" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M80 14 L104 33 L80 52" stroke="url(#codeRed3d)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button type="button" class="q-item q-atom q-pos--hero-atom" data-quantum="atom" aria-label="Interactive atomic orbit">
+          <span class="q-atom__ring q-atom__ring--1" aria-hidden="true"><span class="q-atom__electron"></span></span>
+          <span class="q-atom__ring q-atom__ring--2" aria-hidden="true"></span>
+          <span class="q-atom__core" aria-hidden="true"></span>
+        </button>
       </div>
 
       <!-- Top Editorial Meta Strip (matching reference) -->
@@ -543,11 +583,6 @@
           </p>
         </div>
 
-        <!-- 3-Card 3D Perspective Floating Showcase (Video-inspired) -->
-        <div class="triptych-stage reveal-up" id="triptychStage" aria-label="Featured 3D Showcase">
-          <!-- Populated from config.js (top 3 showcase cards in 3D perspective) -->
-        </div>
-
         <div class="filter-bar reveal-up" id="projectFilters" role="tablist" aria-label="Project Categories">
           <!-- Populated from config.js -->
         </div>
@@ -677,6 +712,17 @@
          SECTION 4: SKILLS & EXPERTISE (with floating 3D crimson eyes)
     ============================================================ -->
     <section class="section skills" id="skills">
+      <!-- Floating Interactive E=mc² & Atomic Orbit in Skills empty space -->
+      <div class="quantum-layer quantum-layer--section">
+        <button type="button" class="q-item q-emc2 q-emc2--sm q-pos--sec-left" data-quantum="emc2" aria-label="Interactive E equals mc squared">
+          <span class="q-emc2__formula" dir="ltr"><span class="q-emc2__base">E = mc</span><sup class="q-emc2__pow">2</sup></span>
+          <span class="q-emc2__arc" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="q-item q-atom q-atom--sm q-pos--sec-right" data-quantum="atom" aria-label="Interactive atomic orbit">
+          <span class="q-atom__ring q-atom__ring--1" aria-hidden="true"><span class="q-atom__electron"></span></span>
+          <span class="q-atom__core" aria-hidden="true"></span>
+        </button>
+      </div>
       <!-- Floating 3D Crimson Eyes organically around Skills (auto-blinking, tracks cursor) -->
       <div class="skills-eyes-layer" aria-hidden="true">
         <div class="eye-orb eye-orb--float eye-orb--lg">
@@ -752,6 +798,20 @@
          SECTION 6: CONTACT
     ============================================================ -->
     <section class="section contact" id="contact">
+      <!-- Floating Interactive E=mc² & </> in Contact empty space -->
+      <div class="quantum-layer quantum-layer--section">
+        <button type="button" class="q-item q-emc2 q-emc2--sm q-pos--contact-emc2" data-quantum="emc2" aria-label="Interactive E equals mc squared">
+          <span class="q-emc2__formula" dir="ltr"><span class="q-emc2__base">E = mc</span><sup class="q-emc2__pow">2</sup></span>
+          <span class="q-emc2__arc" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="q-item q-code q-code--sm q-pos--contact-code" data-quantum="code" aria-label="Interactive code tag" dir="ltr">
+          <svg class="q-code__svg" viewBox="0 0 116 66" fill="none" aria-hidden="true">
+            <path d="M36 14 L12 33 L36 52" stroke="#e50925" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M66 10 L50 56" stroke="#ff5268" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M80 14 L104 33 L80 52" stroke="#e50925" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
       <div class="contact__glow" aria-hidden="true"></div>
       <div class="container">
         <div class="section-header reveal-up">
@@ -885,8 +945,12 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <a href="#home" class="brand-mark">
-          <span class="brand-mark__text">Kianabarnak</span><span class="accent-dot">.</span>
+        <a href="#home" class="brand-mark brand-mark--ka">
+          <svg class="ka-logo ka-logo--footer" viewBox="0 0 132 68" fill="none" aria-hidden="true">
+            <path class="ka-logo__glyph" d="M8 6h16v25l14-14h18v12H45v7h-7v7h-7v6h12l10 10v-9c0-12 8-20 21-20h20c11 0 18 7 18 19v18H95v-4c-4 3-10 5-17 5H53L34 49v18H8V6zm71 38c-5 0-8 2.5-8 6s3 6 8 6h14V44H79z" fill="#FF0A32"/>
+            <rect class="ka-logo__cursor" x="108" y="55" width="20" height="10" rx="1.5" fill="#FFFFFF"/>
+          </svg>
+          <span class="brand-mark__text">Kianabarnak</span>
         </a>
         <p class="footer__tagline" data-i18n="footer.tagline">Kianabarnak — برنامه‌نویس و سازنده کامل وب‌سایت</p>
       </div>
@@ -986,7 +1050,7 @@
   <!-- GSAP & ScrollTrigger (with graceful native fallback in app.js if offline) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="config.js?v=32" defer></script>
-  <script src="app.js?v=32" defer></script>
+  <script src="config.js?v=33" defer></script>
+  <script src="app.js?v=33" defer></script>
 </body>
 </html>
