@@ -18,12 +18,10 @@ initDesktopMotion();
 initHero3D();
 initPortrait3DStage();
 initCrimsonEyes();
-window.KianLibrary.init({
+window.KianShowcase.init({
   getContent: () => CFG.content[currentLang],
   openProject: openProjectModal,
   burst: spawnQuantumBurst,
-  logo: "assets/images/logo-ka-mark.png",
-  lite: isLowEndDevice || isTouchDevice,
 });
 window.KianLab.init({ getContent: () => CFG.content[currentLang], burst: spawnQuantumBurst });
 initNotificationsPanel();

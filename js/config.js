@@ -112,7 +112,6 @@ window.KIAN_CONFIG = {
         items: [
           {
             id: "proj-euroturk",
-            spineColor: "#1d2f66",
             num: "01",
             category: "web",
             categoryLabel: "Web Development",
@@ -131,7 +130,6 @@ window.KIAN_CONFIG = {
           },
           {
             id: "proj-forsat",
-            spineColor: "#0f4a4d",
             num: "02",
             category: "web",
             categoryLabel: "Web Development",
@@ -150,7 +148,6 @@ window.KIAN_CONFIG = {
           },
           {
             id: "proj-jarahabzar",
-            spineColor: "#3c6b1c",
             num: "03",
             category: "ecommerce",
             categoryLabel: "E-Commerce & Web",
@@ -169,24 +166,13 @@ window.KIAN_CONFIG = {
           },
         ],
       },
-      library: {
-        heading: "The Project Library",
-        hint: "Turn the pages by dragging, or pull a book from the shelf.",
-        coverTitle: "Project Library",
-        chapter: "Chapter",
-        numerals: ["one", "two", "three", "four", "five", "six", "seven", "eight"],
-        digits: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
-        visit: "Visit live site",
-        prev: "Previous page",
-        nextPage: "Next page",
-        replay: "Lock the book and open it again",
-        next: {
-          chapter: "Next chapter",
-          title: "Your website",
-          note: "This page is still empty",
-          body: "The next page of this book has not been written yet. Tell me your idea and we will write it together.",
-          cta: "Start your website",
-        },
+      showcase: {
+        heading: "Websites I've Built",
+        hint: "Drag the row, or click a site to bring it forward.",
+        prev: "Site on the left",
+        next: "Site on the right",
+        unlock: "Unlock the projects",
+        visit: "Visit live site ↗",
       },
       lab: {
         headline: "My Mini Lab",
@@ -256,7 +242,7 @@ window.KIAN_CONFIG = {
             period: "2026 // LIVE WORK",
             role: "Three Real Websites Online",
             org: "EuroTurk Capital, Forsat Istanbul, Jarah Abzar Gharb",
-            desc: "Two real estate and residency platforms and one medical equipment store, each designed, coded and launched end to end. All three are open in the project library above.",
+            desc: "Two real estate and residency platforms and one medical equipment store, each designed, coded and launched end to end. All three are in the project slider above.",
             editable: false,
           },
           {
@@ -384,7 +370,6 @@ window.KIAN_CONFIG = {
         items: [
           {
             id: "proj-euroturk",
-            spineColor: "#1d2f66",
             num: "01",
             category: "web",
             categoryLabel: "طراحی و توسعه وب‌سایت",
@@ -403,7 +388,6 @@ window.KIAN_CONFIG = {
           },
           {
             id: "proj-forsat",
-            spineColor: "#0f4a4d",
             num: "02",
             category: "web",
             categoryLabel: "طراحی و توسعه وب‌سایت",
@@ -422,7 +406,6 @@ window.KIAN_CONFIG = {
           },
           {
             id: "proj-jarahabzar",
-            spineColor: "#3c6b1c",
             num: "03",
             category: "ecommerce",
             categoryLabel: "فروشگاه اینترنتی و وب",
@@ -441,24 +424,13 @@ window.KIAN_CONFIG = {
           },
         ],
       },
-      library: {
-        heading: "کتابخانهٔ پروژه‌ها",
-        hint: "صفحه‌ها را با کشیدن ورق بزنید، یا یک کتاب از قفسه بردارید.",
-        coverTitle: "کتاب پروژه‌ها",
-        chapter: "فصل",
-        numerals: ["اول", "دوم", "سوم", "چهارم", "پنجم", "ششم", "هفتم", "هشتم"],
-        digits: ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"],
-        visit: "مشاهده سایت زنده",
-        prev: "صفحه قبل",
-        nextPage: "صفحه بعد",
-        replay: "کتاب را قفل کن و دوباره باز کن",
-        next: {
-          chapter: "فصل بعدی",
-          title: "سایت شما",
-          note: "این صفحه هنوز خالی است",
-          body: "صفحهٔ بعدی این کتاب هنوز نوشته نشده. ایده‌تان را بگویید تا با هم بنویسیمش.",
-          cta: "سفارش سایت",
-        },
+      showcase: {
+        heading: "وب‌سایت‌هایی که ساخته‌ام",
+        hint: "ردیف را بکشید یا روی هر سایت کلیک کنید تا جلو بیاید.",
+        prev: "سایت سمت چپ",
+        next: "سایت سمت راست",
+        unlock: "باز کردن قفل پروژه‌ها",
+        visit: "مشاهده سایت زنده ↗",
       },
       lab: {
         headline: "آزمایشگاه کوچک من",
@@ -528,7 +500,7 @@ window.KIAN_CONFIG = {
             period: "۲۰۲۶ // کارهای آنلاین",
             role: "سه وب‌سایت واقعی و آنلاین",
             org: "EuroTurk Capital، فرصت استانبول، جراح ابزار غرب",
-            desc: "دو پلتفرم املاک و اقامت و یک فروشگاه تجهیزات پزشکی، که طراحی، کدنویسی و اجرای هر سه را کامل خودم انجام داده‌ام. هر سه را در کتابخانهٔ پروژه‌ها می‌بینید.",
+            desc: "دو پلتفرم املاک و اقامت و یک فروشگاه تجهیزات پزشکی، که طراحی، کدنویسی و اجرای هر سه را کامل خودم انجام داده‌ام. هر سه را در اسلاید پروژه‌ها می‌بینید.",
             editable: false,
           },
           {
@@ -586,20 +558,20 @@ window.KIAN_CONFIG = {
       tag: { fa: "جدید", en: "NEW" },
       date: { fa: "آخرین آپدیت", en: "Latest Release" },
       title: {
-        fa: "کتابخانهٔ پروژه‌ها و آزمایشگاه کوچک",
-        en: "The Project Library & Mini Lab",
+        fa: "اسلاید سه‌بعدی پروژه‌ها و آزمایشگاه کوچک",
+        en: "3D Project Slider & Mini Lab",
       },
       summary: {
-        fa: "پروژه‌ها حالا در یک کتاب سه‌بعدی قفل‌دار ورق می‌خورند و سه آزمایش فیزیک تعاملی به سایت اضافه شده است.",
-        en: "Projects now live in a locked 3D book you can page through, and three interactive physics experiments have joined the site.",
+        fa: "پروژه‌ها حالا در یک ردیف سه‌بعدی نرم و بی‌پایان دیده می‌شوند و سه آزمایش فیزیک تعاملی به سایت اضافه شده است.",
+        en: "Projects now glide past in a smooth, endless 3D row, and three interactive physics experiments have joined the site.",
       },
       highlights: {
         fa: [
-          "کتاب پروژه‌ها با ورق خوردن نرم، کشیدن با موس یا انگشت و قفسهٔ کتاب",
+          "اسلاید پروژه‌ها با حرکت نرم و کشیدن با موس یا انگشت، پشت قفل </>",
           "گهوارهٔ نیوتن، گربهٔ شرودینگر و سیاه‌چاله‌ای که کلمه‌ها را می‌بلعد",
         ],
         en: [
-          "A project book with soft page turns, mouse or finger dragging, and a bookshelf",
+          "A project slider with soft motion and mouse or finger dragging, behind the </> padlock",
           "Newton's cradle, Schrödinger's cat and a black hole that swallows words",
         ],
       },

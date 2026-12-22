@@ -21,7 +21,7 @@
   <!-- Vazirmatn & JetBrains Mono are served from this site; Satoshi & General Sans (Fontshare)
        load without blocking the page, so it opens even where outside servers are unreachable -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/vazirmatn-arabic.woff2" crossorigin />
-  <link rel="stylesheet" href="css/fonts.css?v=57" />
+  <link rel="stylesheet" href="css/fonts.css?v=58" />
   <link
     href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=general-sans@400,500,600,700&display=swap"
     rel="stylesheet"
@@ -30,9 +30,9 @@
   />
 
   <link rel="icon" type="image/png" href="assets/images/logo-ka-mark.png" />
-  <link rel="stylesheet" href="css/styles.css?v=57" />
-  <link rel="stylesheet" href="css/library.css?v=57" />
-  <link rel="stylesheet" href="css/lab.css?v=57" />
+  <link rel="stylesheet" href="css/styles.css?v=58" />
+  <link rel="stylesheet" href="css/showcase.css?v=58" />
+  <link rel="stylesheet" href="css/lab.css?v=58" />
   <noscript><style>.preloader { display: none !important; } html { overflow-y: auto !important; }</style></noscript>
 </head>
 <body class="is-loading">
@@ -411,17 +411,22 @@
       </div>
     </section>
 
-    <!-- Project library: locked 3D book + bookshelf (built by library.js, text in config.js) -->
-    <section class="featured-slider-band library" id="projectLibrary" aria-labelledby="libraryHeading">
-      <div class="container">
-        <div class="library__head">
-          <h2 class="library__title" id="libraryHeading">کتابخانهٔ پروژه‌ها</h2>
-          <p class="library__hint" id="libraryHint"></p>
-        </div>
+    <!-- Project showcase: tilted 3D screenshots behind a padlock (showcase.js, text in config.js) -->
+    <section class="showcase" id="projectShowcase" aria-labelledby="showcaseHeading">
+      <div class="container showcase__head">
+        <h2 class="showcase__title" id="showcaseHeading">وب‌سایت‌هایی که ساخته‌ام</h2>
+        <p class="showcase__hint" id="showcaseHint"></p>
+      </div>
 
-        <div class="library__theatre">
-          <div class="book" id="projectBook"></div>
-          <div class="lock-stage" id="projectLock">
+      <div class="showcase__viewport">
+        <div class="showcase__stage" id="showcaseStage" aria-hidden="true" dir="ltr"></div>
+        <button type="button" class="showcase__arrow showcase__arrow--left" id="showcasePrev">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="showcase__arrow showcase__arrow--right" id="showcaseNext">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lock-stage" id="projectLock">
             <button type="button" class="lock-box" id="projectLockBtn" aria-label="باز کردن قفل پروژه‌ها">
               <svg class="lock-svg" viewBox="0 -38 210 268" fill="none" aria-hidden="true">
                 <defs>
@@ -522,18 +527,17 @@
               <span class="lock-terminal__cursor" aria-hidden="true"></span>
             </div>
           </div>
-        </div>
+      </div>
 
-        <div class="library__controls">
-          <button type="button" class="library__btn" id="bookPrev"></button>
-          <span class="library__folio" id="bookFolio" aria-live="polite"></span>
-          <button type="button" class="library__btn" id="bookNext"></button>
-          <button type="button" class="library__btn library__replay" id="bookReplay">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+      <div class="container showcase__foot">
+        <div id="showcaseCaption">
+          <h3 class="showcase__name" id="showcaseName"></h3>
+          <p class="showcase__line" id="showcaseLine"></p>
         </div>
-
-        <div class="shelf" id="projectShelf"></div>
+        <div class="showcase__links">
+          <a class="showcase__live" id="showcaseLive" target="_blank" rel="noopener noreferrer"></a>
+          <button type="button" class="showcase__details" id="showcaseDetails"></button>
+        </div>
       </div>
     </section>
 
@@ -1055,27 +1059,27 @@
   </script>
 
   <!-- Plain scripts sharing one scope, so the site also opens straight from disk. Order matters. -->
-  <script src="js/config.js?v=57" defer></script>
-  <script src="js/environment.js?v=57" defer></script>
-  <script src="js/icons.js?v=57" defer></script>
-  <script src="js/language.js?v=57" defer></script>
-  <script src="js/library.js?v=57" defer></script>
-  <script src="js/lab.js?v=57" defer></script>
-  <script src="js/sections.js?v=57" defer></script>
-  <script src="js/skills-timeline.js?v=57" defer></script>
-  <script src="js/project-modal.js?v=57" defer></script>
-  <script src="js/navigation.js?v=57" defer></script>
-  <script src="js/contact.js?v=57" defer></script>
-  <script src="js/likes.js?v=57" defer></script>
-  <script src="js/cursor.js?v=57" defer></script>
-  <script src="js/entrance.js?v=57" defer></script>
-  <script src="js/tilt.js?v=57" defer></script>
-  <script src="js/background.js?v=57" defer></script>
-  <script src="js/code-terminal.js?v=57" defer></script>
-  <script src="js/eyes.js?v=57" defer></script>
-  <script src="js/protection.js?v=57" defer></script>
-  <script src="js/playground.js?v=57" defer></script>
-  <script src="js/notifications.js?v=57" defer></script>
-  <script src="js/main.js?v=57" defer></script>
+  <script src="js/config.js?v=58" defer></script>
+  <script src="js/environment.js?v=58" defer></script>
+  <script src="js/icons.js?v=58" defer></script>
+  <script src="js/language.js?v=58" defer></script>
+  <script src="js/showcase.js?v=58" defer></script>
+  <script src="js/lab.js?v=58" defer></script>
+  <script src="js/sections.js?v=58" defer></script>
+  <script src="js/skills-timeline.js?v=58" defer></script>
+  <script src="js/project-modal.js?v=58" defer></script>
+  <script src="js/navigation.js?v=58" defer></script>
+  <script src="js/contact.js?v=58" defer></script>
+  <script src="js/likes.js?v=58" defer></script>
+  <script src="js/cursor.js?v=58" defer></script>
+  <script src="js/entrance.js?v=58" defer></script>
+  <script src="js/tilt.js?v=58" defer></script>
+  <script src="js/background.js?v=58" defer></script>
+  <script src="js/code-terminal.js?v=58" defer></script>
+  <script src="js/eyes.js?v=58" defer></script>
+  <script src="js/protection.js?v=58" defer></script>
+  <script src="js/playground.js?v=58" defer></script>
+  <script src="js/notifications.js?v=58" defer></script>
+  <script src="js/main.js?v=58" defer></script>
 </body>
 </html>
