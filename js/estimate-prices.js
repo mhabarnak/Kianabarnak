@@ -197,31 +197,54 @@ window.KIAN_ESTIMATE = {
 
   // --------------------------------------------------------------------- طراحی
   // pct: چند درصد قیمت پایه | max: سقف مبلغ (میلیون تومان)
+  // حال‌وهواها: برای کسی که هنوز نمی‌داند چه سبکی می‌خواهد
+  moods: [
+    { id: "calm", fa: "آرام و ساده", en: "Calm & simple" },
+    { id: "formal", fa: "رسمی و قابل اعتماد", en: "Formal & trusted" },
+    { id: "happy", fa: "شاد و صمیمی", en: "Happy & friendly" },
+    { id: "loud", fa: "پرانرژی و چشمگیر", en: "Bold & loud" },
+    { id: "modern", fa: "مدرن و امروزی", en: "Modern" },
+    { id: "special", fa: "خاص و گران‌قیمت", en: "Special & premium" },
+  ],
+
+  // moods: حال‌وهواهایی که سبک در آن‌ها دیده می‌شود | font: فونت سبک
   // id هر سبک باید در SAMPLE_STYLES داخل samples/data.js هم باشد
   designs: [
     { id: "standard", pct: 0, max: 0, days: 0,
+      moods: ["calm", "formal"], font: { fa: "وزیرمتن، ساده و خوانا", en: "Vazirmatn, plain and readable" },
       fa: ["مرتب و استاندارد", "چیدمان آشنا و خوانا، با رنگ و لوگوی خودت"], en: ["Clean & standard", "A familiar, readable layout with your colours"] },
     { id: "minimal", pct: 0.08, max: 4, days: 1, // تخمینی
+      moods: ["calm"], font: { fa: "وزیرمتن نازک", en: "Vazirmatn Light" },
       fa: ["مینیمال", "خلوت، با فاصله زیاد و تمرکز روی محتوا"], en: ["Minimal", "Quiet, spacious and focused on content"] },
     { id: "bold", pct: 0.12, max: 6, days: 2, // تخمینی
+      moods: ["loud"], font: { fa: "روبیک خیلی ضخیم", en: "Rubik Black" },
       fa: ["پررنگ", "تیتر خیلی بزرگ روی رنگ برند"], en: ["Bold colour", "Huge headlines on your brand colour"] },
     { id: "pastel", pct: 0.12, max: 6, days: 2, // تخمینی
+      moods: ["happy"], font: { fa: "لمونادا، گرد و نرم", en: "Lemonada, soft and round" },
       fa: ["شاد و رنگی", "شکل‌های نرم و رنگ‌های گرم، مناسب کودک و خوراکی"], en: ["Playful", "Soft shapes and warm colours"] },
     { id: "magazine", pct: 0.15, max: 7, days: 3, // تخمینی
+      moods: ["formal", "calm"], font: { fa: "مرکزی، شبیه روزنامه", en: "Markazi, like a newspaper" },
       fa: ["مجله‌ای", "ستون‌بندی روزنامه‌ای با تیترهای کلاسیک"], en: ["Editorial", "Newspaper columns and classic headlines"] },
     { id: "glass", pct: 0.15, max: 7, days: 3, // تخمینی
+      moods: ["modern"], font: { fa: "وزیرمتن", en: "Vazirmatn" },
       fa: ["شیشه‌ای", "لایه‌های شفاف روی نورهای رنگی"], en: ["Glass", "See-through layers over coloured light"] },
     { id: "brutal", pct: 0.15, max: 7, days: 3, // تخمینی
+      moods: ["loud", "happy"], font: { fa: "لاله‌زار، درشت و بامزه", en: "Lalezar, big and fun" },
       fa: ["کارتونی و جسور", "خط‌های ضخیم، سایه سخت و رنگ تند"], en: ["Neo-brutal", "Thick lines, hard shadows and loud colour"] },
     { id: "tech", pct: 0.18, max: 8, days: 3, // تخمینی
+      moods: ["modern"], font: { fa: "وزیرمتن روی زمینه تیره", en: "Vazirmatn on dark" },
       fa: ["فناورانه", "تیره و شبکه‌ای، برای محصول دیجیتال"], en: ["Tech", "Dark and grid based, for digital products"] },
     { id: "persian", pct: 0.2, max: 9, days: 4, // تخمینی
+      moods: ["special", "formal"], font: { fa: "مرکزی، نزدیک به نسخ", en: "Markazi, close to Naskh" },
       fa: ["ایرانی", "طاق، کاشی و رنگ فیروزه‌ای"], en: ["Persian", "Arches, tilework and turquoise"] },
     { id: "luxury", pct: 0.22, max: 10, days: 4, // تخمینی
+      moods: ["special"], font: { fa: "مرکزی طلایی", en: "Markazi in gold" },
       fa: ["لوکس و تیره", "زمینه تیره با طلایی، برای برند خاص"], en: ["Dark luxury", "Dark with gold, for premium brands"] },
     { id: "custom", pct: 0.45, max: 20, days: 7,
+      moods: ["special", "loud"], font: { fa: "هر فونتی که به برندت بیاید", en: "Any font that suits your brand" },
       fa: ["اختصاصی", "از صفر برای برند خودت، بدون قالب آماده"], en: ["Fully custom", "Designed from scratch for your brand"] },
     { id: "cinema", pct: 0.75, max: 38, days: 14, // تخمینی
+      moods: ["modern", "special"], font: { fa: "وزیرمتن خیلی ضخیم", en: "Vazirmatn Black" },
       fa: ["سینمایی و سه‌بعدی", "صحنه‌ها با اسکرول جلو می‌روند"], en: ["Cinematic 3D", "Scenes that move as you scroll"] },
   ],
 
@@ -379,11 +402,15 @@ window.KIAN_ESTIMATE = {
       index: "05",
       label: "برآورد قیمت",
       headline: "سایتت چقدر خرج دارد؟",
-      sub: "نوع و سبک سایت را انتخاب کن، نمونه آماده‌اش را باز کن و همان لحظه ببین هزینه چقدر می‌شود.",
+      sub: "نوع سایت و سبکی را که دوست داری انتخاب کن و همان لحظه ببین هزینه از چقدر شروع می‌شود.",
       stepType: "چه سایتی می‌خواهی؟",
       stepStyle: "چه ظاهری داشته باشد؟",
-      styleHint: "هر عکس یک سایت نمونه است. بازش کن و داخلش بگرد.",
-      open: "دیدن نمونه",
+      styleHint: "هنوز چیزی در ذهنت نیست؟ بگو سایتت چه حسی داشته باشد تا سبک‌های نزدیک به آن را ببینی.",
+      styleNote: "این‌ها سایت کامل نیستند و فقط فونت، رنگ و حال‌وهوای هر سبک را نشان می‌دهند. سایت خودت با محتوای خودت و خیلی کامل‌تر ساخته می‌شود.",
+      anyMood: "همه سبک‌ها",
+      font: "فونت",
+      startsAt: "شروع از {n} میلیون",
+      open: "دیدن این سبک",
       openFull: "باز کردن در صفحه جدا",
       desktop: "دسکتاپ",
       phone: "گوشی",
@@ -391,7 +418,7 @@ window.KIAN_ESTIMATE = {
       choose: "همین سبک را می‌خواهم",
       next: "سبک بعدی",
       prev: "سبک قبلی",
-      sampleNote: "نام‌ها و قیمت‌های داخل نمونه ساختگی‌اند.",
+      sampleNote: "این سایت کامل نیست؛ فقط فونت، رنگ و حال‌وهوای سبک را نشان می‌دهد.",
       stepAddons: "چه امکاناتی داشته باشد؟",
       stepTime: "زمان و صرفه‌جویی",
       all: "همه",
@@ -423,18 +450,22 @@ window.KIAN_ESTIMATE = {
       note: "این عدد برآورد است، نه قیمت قطعی. دامنه و هاست جداست و معمولاً سالی ۲ تا ۱۵ میلیون تومان می‌شود. قیمت‌ها: {date}",
       msgIntro: "سلام، این برآورد را در سایت ساختم و می‌خواهم درباره‌اش صحبت کنیم:",
       filled: "خلاصه در فرم سفارش نوشته شد.",
-      preview: "پیش‌نمایش سایتی که داری می‌سازی",
+      preview: "پیش‌نمایش سبک",
     },
     en: {
       nav: "Estimate",
       index: "05",
       label: "PRICE ESTIMATE",
       headline: "What will your site cost?",
-      sub: "Pick a type and a style, open the ready-made sample and watch the cost change as you go.",
+      sub: "Pick a type of site and a style you like, and see right away where the cost starts.",
       stepType: "What kind of site do you need?",
       stepStyle: "How should it look?",
-      styleHint: "Every picture is a sample site. Open it and look around. The samples are in Persian.",
-      open: "Open the sample",
+      styleHint: "Nothing in mind yet? Say how the site should feel and see the styles that come close.",
+      styleNote: "These are not complete sites. They only show the fonts, colours and feel of each style. Yours is built with your own content and goes much further. The previews are in Persian.",
+      anyMood: "All styles",
+      font: "Font",
+      startsAt: "Starts at {n} M",
+      open: "See this style",
       openFull: "Open in a new tab",
       desktop: "Desktop",
       phone: "Phone",
@@ -442,7 +473,7 @@ window.KIAN_ESTIMATE = {
       choose: "I want this style",
       next: "Next style",
       prev: "Previous style",
-      sampleNote: "Names and prices inside the sample are made up.",
+      sampleNote: "Not a complete site. It only shows the fonts, colours and feel of the style.",
       stepAddons: "What should it be able to do?",
       stepTime: "Timing and savings",
       all: "All",
@@ -474,7 +505,7 @@ window.KIAN_ESTIMATE = {
       note: "This is an estimate, not a final price. Domain and hosting are separate, usually 2 to 15 million Toman a year. Prices: {date}",
       msgIntro: "Hi, I put this estimate together on your site and would like to talk about it:",
       filled: "The summary is now in the order form.",
-      preview: "Preview of the site you are putting together",
+      preview: "Style preview",
     },
   },
 };

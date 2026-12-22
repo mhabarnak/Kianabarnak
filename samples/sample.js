@@ -22,8 +22,10 @@
     `<img class="${cls}" src="${src(img)}" width="640" height="640" alt=""${lazy ? ' loading="lazy"' : ""} />`;
   const isPrice = (value) => /٬/.test(value) && !value.startsWith("از");
 
-  document.title = `${name} | نمونه سایت`;
+  document.title = `${name} | پیش‌نمایش سبک`;
   document.body.className = `s-${style} k-${kind}`;
+  // دستگاه کم‌حافظه: لایه‌های مات کنار می‌روند، ظاهر کلی همان می‌ماند
+  if ((navigator.deviceMemory || 8) <= 2) document.body.classList.add("lite");
   document.body.style.setProperty("--a", accent);
   document.body.style.setProperty("--t", tint);
 
@@ -119,11 +121,11 @@
       <div><h2>پیام بده</h2><p>این فرم نمونه است و چیزی از آن ارسال نمی‌شود.</p></div>
       <form><label>نام<input name="n" autocomplete="off" /></label><label>پیام<textarea name="m" rows="3"></textarea></label><button class="btn">فرستادن</button></form>
     </section>
-    <footer class="foot wrap"><b>${name}</b><span>این سایت یک نمونه است. نام‌ها، قیمت‌ها و متن‌ها ساختگی‌اند.</span></footer>`;
+    <footer class="foot wrap"><b>${name}</b><span>این یک سایت کامل نیست و فقط سبک طراحی را نشان می‌دهد. نام‌ها، قیمت‌ها و متن‌ها ساختگی‌اند.</span></footer>`;
 
   site.innerHTML = `<div id="top">${header}${HERO[style]()}</div>${main}
     ${parts.has("chat") || parts.has("ai") ? `<button type="button" class="bubble" data-say="سلام! اینجا گفتگو با مشتری باز می‌شود">${icon("chat")}${parts.has("ai") ? "<span>دستیار هوشمند</span>" : ""}</button>` : ""}
-    ${embedded ? "" : '<a class="back" href="../#estimate">نمونه ساختگی · برگشت به برآورد قیمت</a>'}
+    ${embedded ? "" : '<a class="back" href="../#estimate">فقط نمونه سبک، نه سایت کامل · برگشت</a>'}
     <div class="toast" role="status"></div>`;
 
   // ---------------------------------------------------------------- رفتارها

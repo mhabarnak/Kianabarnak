@@ -570,23 +570,23 @@ window.KIAN_CONFIG = {
       tag: { fa: "جدید", en: "NEW" },
       date: { fa: "آخرین آپدیت", en: "Latest Release" },
       title: {
-        fa: "نمونه‌سایت‌های واقعی در برآورد قیمت",
-        en: "Real Sample Sites in the Estimate",
+        fa: "پیش‌نمایش سبک‌ها در برآورد قیمت",
+        en: "Style Previews in the Estimate",
       },
       summary: {
-        fa: "هر نوع سایت را با هر سبک طراحی باز کنید، داخلش بگردید و بعد انتخاب کنید. قیمت‌ها هم پایین‌تر آمده‌اند.",
-        en: "Open any type of site in any design style, look around, then choose. Prices are lower too.",
+        fa: "ببینید هر سبک طراحی چه حال‌وهوایی دارد و بعد انتخاب کنید. قیمت‌ها هم پایین‌تر آمده‌اند.",
+        en: "See how each design style feels, then choose. Prices are lower too.",
       },
       highlights: {
         fa: [
-          "۴۸ نوع سایت در ۹ دسته، هر کدام با نمونه خودش",
+          "۴۸ نوع سایت در ۹ دسته",
           "۱۲ سبک طراحی، از مرتب و استاندارد تا سینمایی",
-          "نمایش نمونه در اندازه دسکتاپ و گوشی",
+          "پیدا کردن سبک از روی حسی که می‌خواهید",
         ],
         en: [
-          "48 types of site in 9 categories, each with its own sample",
+          "48 types of site in 9 categories",
           "12 design styles, from clean and standard to cinematic",
-          "Samples can be viewed at desktop and phone size",
+          "Find a style by the feeling you want",
         ],
       },
     },
