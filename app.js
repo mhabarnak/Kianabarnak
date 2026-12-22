@@ -647,8 +647,8 @@
       }
     }
 
-    // 2. LOWER PROJECTS GRID TREASURE CHEST (Scroll-Scrubbed One-by-One)
-    const projSec = document.getElementById("projects");
+    // 2. LOWER PROJECTS GRID TREASURE CHEST (Identical Sticky Scroll-Scrubbed One-by-One)
+    const projRunway = document.getElementById("projectsChestRunway");
     const projStage = document.getElementById("projectsChestStage");
     const projBtn = document.getElementById("projectsChestBtn");
     const projGrid = document.getElementById("projectsGrid");
@@ -661,7 +661,7 @@
 
     function applyProjectsChestFrame(p) {
       if (!projStage || !projGrid) return;
-      const lidOpen = easeOutCubic(clamp01((p - 0.06) / 0.24));
+      const lidOpen = easeOutCubic(clamp01((p - 0.08) / 0.22));
       projStage.style.setProperty("--chest-open", lidOpen.toFixed(4));
       projStage.classList.toggle("is-open", lidOpen > 0.15);
 
@@ -679,21 +679,23 @@
         projectsChestOpened = false;
         projGrid.classList.remove("is-awaiting-chest");
         cards.forEach((card, i) => {
-          const start = 0.24 + (i * 0.68) / n;
-          const span = 0.68 / n + 0.06;
+          const start = 0.28 + (i * 0.64) / n;
+          const span = 0.64 / n + 0.06;
           const localRaw = clamp01((p - start) / span);
           const t = easeOutCubic(localRaw);
 
-          const startY = -160 - i * 35;
-          const arcY = Math.sin(localRaw * Math.PI) * -55;
+          const colOffset = (i - (n - 1) / 2) * (window.innerWidth > 960 ? 220 : 0);
+          const curX = -colOffset * (1 - t);
+          const startY = -210;
+          const arcY = Math.sin(localRaw * Math.PI) * -75;
           const curY = startY * (1 - t) + arcY;
-          const curSc = 0.18 + 0.82 * t;
-          const curRot = (i - 1) * 8 * (1 - t);
+          const curSc = 0.14 + 0.86 * t;
+          const curRot = (i - 1) * 10 * (1 - t);
           const curOp = localRaw <= 0.01 ? 0 : Math.min(1, localRaw * 2.2);
 
           card.style.opacity = curOp.toFixed(3);
           card.style.pointerEvents = localRaw > 0.85 ? "auto" : "none";
-          card.style.transform = `translate3d(0px, ${curY.toFixed(1)}px, 0) scale(${curSc.toFixed(3)}) rotate(${curRot.toFixed(1)}deg)`;
+          card.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) scale(${curSc.toFixed(3)}) rotate(${curRot.toFixed(1)}deg)`;
         });
       } else if (!projectsChestOpened) {
         projectsChestOpened = true;
@@ -704,7 +706,7 @@
         });
       }
 
-      const revealedCount = cards.filter((_, i) => p >= 0.24 + ((i + 0.6) * 0.68) / n).length;
+      const revealedCount = cards.filter((_, i) => p >= 0.28 + ((i + 0.6) * 0.64) / n).length;
       if (projCaption) {
         if (revealedCount === 0) {
           projCaption.textContent = currentLang === "fa"
@@ -728,14 +730,17 @@
       if (band && !cfManualReplay) {
         const rect = band.getBoundingClientRect();
         const scrollable = Math.max(1, band.offsetHeight - vh);
-        // Starts at 0 when band top hits sticky line, reaches 1 at bottom of runway
         cfTargetP = clamp01((-rect.top + vh * 0.14) / scrollable);
       }
 
-      if (projSec && !projManualReplay) {
-        const rect = projSec.getBoundingClientRect();
-        // Starts closed when #projects enters lower viewport, opens slowly as user scrolls through it
-        projTargetP = clamp01((vh * 0.58 - rect.top) / (vh * 0.92));
+      if (projRunway && !projManualReplay) {
+        const rect = projRunway.getBoundingClientRect();
+        if (window.innerWidth > 960) {
+          const scrollable = Math.max(1, projRunway.offsetHeight - vh);
+          projTargetP = clamp01((-rect.top + vh * 0.14) / scrollable);
+        } else {
+          projTargetP = clamp01((vh * 0.65 - rect.top) / (vh * 0.85));
+        }
       }
     }
 
