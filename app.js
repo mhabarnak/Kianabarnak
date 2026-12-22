@@ -21,14 +21,21 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouchDevice = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  const isAndroid = /Android/i.test(navigator.userAgent || "");
   const isLowEndDevice =
     (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4) ||
-    (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4) ||
+    (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= (isAndroid || isTouchDevice ? 8 : 4)) ||
+    isAndroid ||
     Boolean(navigator.connection && navigator.connection.saveData);
 
   if (isLowEndDevice || isTouchDevice) {
     document.body.classList.add("perf-lite");
+    document.documentElement.classList.add("perf-lite");
   }
+
+  document.addEventListener("visibilitychange", () => {
+    document.documentElement.classList.toggle("tab-hidden", document.hidden);
+  });
 
   let currentLang = localStorage.getItem("kianabarnak_lang") || CFG.defaultLang || "fa";
   if (!CFG.content[currentLang]) currentLang = "fa";
@@ -663,109 +670,8 @@
       }
     }
 
-    // 2. LOWER PROJECTS GRID TREASURE CHEST (Identical Sticky Scroll-Scrubbed One-by-One)
-    const projRunway = document.getElementById("projectsChestRunway");
-    const projStage = document.getElementById("projectsChestStage");
-    const projBtn = document.getElementById("projectsChestBtn");
-    const projGrid = document.getElementById("projectsGrid");
-    const projCaption = document.getElementById("projectsChestCaption");
-    const projLockCode = document.getElementById("projectsLockCode");
-    const PROJ_CMD = 'openVault("Kianabarnak")';
-
-    let projTargetP = 0;
-    let projSmoothP = 0;
-    let projSparked = false;
-    let projManualReplay = false;
-    let projLockedOpen = false;
-
-    function applyProjectsChestFrame(p) {
-      if (!projStage || !projGrid) return;
-      if (projLockCode) {
-        const typedLen = p <= 0.01 ? 0 : Math.min(PROJ_CMD.length, Math.ceil(clamp01(p / 0.22) * PROJ_CMD.length));
-        projLockCode.textContent = typedLen === 0 ? "locked" : PROJ_CMD.slice(0, typedLen);
-      }
-      const lidOpen = easeOutCubic(clamp01((p - 0.14) / 0.18));
-      projStage.style.setProperty("--chest-open", lidOpen.toFixed(4));
-      projStage.classList.toggle("is-open", lidOpen > 0.15);
-
-      if (lidOpen > 0.55 && !projSparked) {
-        projSparked = true;
-        spawnChestSparks("chestSparks");
-      } else if (lidOpen < 0.15) {
-        projSparked = false;
-      }
-
-      const cards = Array.from(projGrid.querySelectorAll(".project-card"));
-      const n = cards.length || 1;
-
-      if (p < 0.985) {
-        projectsChestOpened = false;
-        projGrid.classList.remove("is-awaiting-chest");
-        cards.forEach((card, i) => {
-          const start = 0.28 + (i * 0.64) / n;
-          const span = 0.64 / n + 0.06;
-          const localRaw = clamp01((p - start) / span);
-          const t = easeOutCubic(localRaw);
-
-          const colOffset = (i - (n - 1) / 2) * (window.innerWidth > 960 ? 240 : 0);
-          const curX = -colOffset * (1 - t);
-          const startY = -235;
-          const arcY = Math.sin(localRaw * Math.PI) * -95;
-          const curY = startY * (1 - t) + arcY;
-          const curSc = 0.12 + 0.88 * t;
-          const curRot = (i - 1) * 12 * (1 - t);
-          const curOp = localRaw <= 0.01 ? 0 : Math.min(1, localRaw * 2.1);
-
-          card.style.transition = "none";
-          card.style.animation = "none";
-          card.style.visibility = localRaw <= 0.01 ? "hidden" : "visible";
-          card.style.opacity = curOp.toFixed(3);
-          card.style.pointerEvents = localRaw > 0.85 ? "auto" : "none";
-          card.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) scale(${curSc.toFixed(3)}) rotate(${curRot.toFixed(1)}deg)`;
-        });
-      } else if (!projectsChestOpened) {
-        projectsChestOpened = true;
-        projLockedOpen = true;
-        projStage.style.setProperty("--chest-open", "1");
-        projStage.classList.add("is-open");
-        if (projLockCode) projLockCode.textContent = PROJ_CMD;
-        cards.forEach((card) => {
-          card.style.transition = "";
-          card.style.animation = "";
-          card.style.visibility = "visible";
-          card.style.opacity = "";
-          card.style.transform = "";
-          card.style.pointerEvents = "";
-        });
-        // Zero-jump instant release of sticky hold so scrolling never holds again!
-        if (projRunway && !projRunway.classList.contains("is-unlocked-free")) {
-          const sticky = projRunway.querySelector(".projects-chest-sticky");
-          const beforeTop = sticky ? sticky.getBoundingClientRect().top : 0;
-          projRunway.classList.add("is-unlocked-free");
-          if (sticky) {
-            const afterTop = sticky.getBoundingClientRect().top;
-            window.scrollBy(0, afterTop - beforeTop);
-          }
-        }
-      }
-
-      const revealedCount = cards.filter((_, i) => p >= 0.28 + ((i + 0.6) * 0.64) / n).length;
-      if (projCaption) {
-        if (revealedCount === 0) {
-          projCaption.textContent = currentLang === "fa"
-            ? "برای باز شدن قفل نمونه‌کارها به پایین اسکرول کنید ↓"
-            : "Scroll down to unlock portfolio ↓";
-        } else if (revealedCount < n) {
-          projCaption.textContent = currentLang === "fa"
-            ? `قفل باز شد! ادامه اسکرول... (${revealedCount} از ${n} پروژه) ↓`
-            : `Unlocked! Keep scrolling... (${revealedCount} of ${n}) ↓`;
-        } else {
-          projCaption.textContent = currentLang === "fa"
-            ? "همه پروژه‌ها باز شدند — برای بازپخش روی قفل کلیک کنید ↻"
-            : "All projects unlocked — click lock to replay ↻";
-        }
-      }
-    }
+    // On-demand RAF loop (runs ONLY while scrolling/unlocking Lock #1 -> 0% idle CPU!)
+    let chestRafId = 0;
 
     function computeScrollTargets() {
       const vh = window.innerHeight || 800;
@@ -779,96 +685,68 @@
           const snapped = computed >= 0.88 ? 1 : computed;
           if (snapped > cfTargetP) cfTargetP = snapped;
         } else if (!band.classList.contains("is-unlocked-free") && rect.bottom < -120) {
-          // Collapse runway ONLY when completely off-screen above viewport -> 0.00px visible jump!
           const oldH = band.offsetHeight;
           band.classList.add("is-unlocked-free");
           const newH = band.offsetHeight;
           if (oldH > newH) window.scrollBy(0, -(oldH - newH));
         }
       }
-
-      if (projRunway && !projManualReplay && !projLockedOpen) {
-        const rect = projRunway.getBoundingClientRect();
-        const scrollable = Math.max(1, projRunway.offsetHeight - vh);
-        const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
-        // Once user scrolls >= 88% through runway, smoothly auto-complete to 1.0 (never stops halfway!)
-        const snapped = computed >= 0.88 ? 1 : computed;
-        if (snapped > projTargetP) projTargetP = snapped;
-      }
     }
 
-    // Click on chest plays a slow, graceful 3.2-second full unboxing demo
-    function runSlowReplay(which) {
-      const duration = 3200;
+    function runSlowReplay() {
+      const duration = 2800;
       const startTs = performance.now();
-      if (which === "cf") {
-        cfManualReplay = true;
-        cfLockedOpen = false;
-        coverflowChestReady = false;
-        cfSparked = false;
-        cfSmoothP = 0;
-      } else {
-        projManualReplay = true;
-        projLockedOpen = false;
-        projectsChestOpened = false;
-        projSparked = false;
-        projSmoothP = 0;
-      }
+      cfManualReplay = true;
+      cfLockedOpen = false;
+      coverflowChestReady = false;
+      cfSparked = false;
+      cfSmoothP = 0;
       function step(now) {
         const p = clamp01((now - startTs) / duration);
-        if (which === "cf") {
-          cfTargetP = p;
-          cfSmoothP = p;
-          applyCoverflowChestFrame(p);
-          if (p < 1) requestAnimationFrame(step);
-          else cfManualReplay = false;
-        } else {
-          projTargetP = p;
-          projSmoothP = p;
-          applyProjectsChestFrame(p);
-          if (p < 1) requestAnimationFrame(step);
-          else projManualReplay = false;
-        }
+        cfTargetP = p;
+        cfSmoothP = p;
+        applyCoverflowChestFrame(p);
+        if (p < 1) requestAnimationFrame(step);
+        else cfManualReplay = false;
       }
       requestAnimationFrame(step);
     }
 
-    cfBtn?.addEventListener("click", () => runSlowReplay("cf"));
-    projBtn?.addEventListener("click", () => runSlowReplay("proj"));
+    cfBtn?.addEventListener("click", () => runSlowReplay());
 
     if (prefersReducedMotion) {
       applyCoverflowChestFrame(1);
-      applyProjectsChestFrame(1);
       return;
     }
 
-    // Responsive silky damped loop (lerp 0.14 => smooth, never sluggish!)
     function tickChests() {
+      chestRafId = 0;
       computeScrollTargets();
-
       if (!cfManualReplay) {
         const diffCf = cfTargetP - cfSmoothP;
         if (Math.abs(diffCf) > 0.001) {
           cfSmoothP += diffCf * 0.14;
           applyCoverflowChestFrame(cfSmoothP);
+          chestRafId = requestAnimationFrame(tickChests);
+        } else if (cfTargetP >= 1 && !cfLockedOpen) {
+          cfSmoothP = 1;
+          applyCoverflowChestFrame(1);
         }
       }
-
-      if (!projManualReplay) {
-        const diffPr = projTargetP - projSmoothP;
-        if (Math.abs(diffPr) > 0.001) {
-          projSmoothP += diffPr * 0.14;
-          applyProjectsChestFrame(projSmoothP);
-        }
-      }
-
-      requestAnimationFrame(tickChests);
     }
+
+    function wakeChestLoop() {
+      computeScrollTargets();
+      if (!chestRafId && !cfManualReplay && Math.abs(cfTargetP - cfSmoothP) > 0.001) {
+        chestRafId = requestAnimationFrame(tickChests);
+      }
+    }
+
+    window.addEventListener("scroll", wakeChestLoop, { passive: true });
+    window.addEventListener("resize", wakeChestLoop, { passive: true });
 
     // Initial closed state before scrolling!
     applyCoverflowChestFrame(0);
-    applyProjectsChestFrame(0);
-    requestAnimationFrame(tickChests);
   }
 
   const SKILL_ICONS = {
@@ -1757,7 +1635,7 @@
   function initHero3D() {
     const canvas = document.getElementById("bg3dCanvas");
     if (!canvas || prefersReducedMotion || (navigator.connection && navigator.connection.saveData)) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
     if (!ctx) return;
 
     let w = 0;
@@ -1775,7 +1653,7 @@
 
     function resize() {
       const mobile = isMobileView();
-      const dpr = Math.min(window.devicePixelRatio || 1, mobile || isLowEndDevice ? 1 : 1.35);
+      const dpr = isLowEndDevice ? 0.75 : Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.25);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = Math.round(w * dpr);
@@ -1797,7 +1675,7 @@
     }
 
     // Subtle floating luminous crimson/white embers rising in 3D depth (ultra-lightweight)
-    const emberCount = isMobileView() || isLowEndDevice ? 26 : 48;
+    const emberCount = isLowEndDevice ? 16 : isMobileView() ? 22 : 40;
     const embers = Array.from({ length: emberCount }, () => ({
       x: Math.random(),
       y: Math.random(),
@@ -1812,7 +1690,7 @@
       if (document.hidden || w <= 0) return;
 
       const mobile = isMobileView();
-      const minInterval = mobile || isLowEndDevice ? 33 : 16; // 30fps on phones/weak CPUs, 60fps on desktop
+      const minInterval = isLowEndDevice ? 42 : mobile ? 33 : 16; // 24fps on low-RAM Android, 30fps on phones, 60fps desktop
       if (now - lastFrameTime < minInterval) return;
       lastFrameTime = now;
 
@@ -1922,6 +1800,26 @@
     let targetY = 0;
     let curX = 0;
     let curY = 0;
+    let rafId = 0;
+
+    function tick() {
+      rafId = 0;
+      if (document.hidden || window.innerWidth <= 960) return;
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
+      const tx = (-curX * 18).toFixed(2);
+      const ty = (-curY * 12).toFixed(2);
+      const ry = (curX * 5.5).toFixed(2);
+      const rx = (-curY * 3.8).toFixed(2);
+      portrait3D.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateY(${ry}deg) rotateX(${rx}deg)`;
+      if (Math.abs(targetX - curX) > 0.0006 || Math.abs(targetY - curY) > 0.0006) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function wake() {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
 
     window.addEventListener(
       "pointermove",
@@ -1929,6 +1827,7 @@
         if (window.innerWidth <= 960) return;
         targetX = e.clientX / Math.max(1, window.innerWidth) - 0.5;
         targetY = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+        wake();
       },
       { passive: true }
     );
@@ -1936,20 +1835,8 @@
     window.addEventListener("pointerleave", () => {
       targetX = 0;
       targetY = 0;
+      wake();
     });
-
-    function tick() {
-      requestAnimationFrame(tick);
-      if (document.hidden || window.innerWidth <= 960) return;
-      curX += (targetX - curX) * 0.06;
-      curY += (targetY - curY) * 0.06;
-      const tx = (-curX * 18).toFixed(2);
-      const ty = (-curY * 12).toFixed(2);
-      const ry = (curX * 5.5).toFixed(2);
-      const rx = (-curY * 3.8).toFixed(2);
-      portrait3D.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateY(${ry}deg) rotateX(${rx}deg)`;
-    }
-    requestAnimationFrame(tick);
   }
 
   // --------------------------------------------------------------------------

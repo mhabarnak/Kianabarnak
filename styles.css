@@ -7329,6 +7329,46 @@ html[lang="fa"] .hero__headline {
 /* ============================================================================
    V26 CONTENT PROTECTION (ANTI-COPY, ANTI-DRAG, PRINT BLOCK & BLUR SHIELD)
    ============================================================================ */
+/* ============================================================================
+   LOW-RAM / ANDROID 4GB-8GB GPU & MEMORY OPTIMIZATION (ZERO VISUAL LOSS)
+   ============================================================================ */
+html.tab-hidden *,
+html.tab-hidden *::before,
+html.tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+body.perf-lite .film-grain {
+  display: none !important;
+}
+
+body.perf-lite .section {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(8, 8, 10, 0.9) !important;
+}
+
+body.perf-lite .navbar.is-scrolled {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+body.perf-lite .notif-panel {
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  background: rgba(10, 10, 14, 0.97) !important;
+}
+
+body.perf-lite .lock-box {
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.85)) !important;
+}
+
+body.perf-lite .cf-card,
+body.perf-lite .project-card,
+body.perf-lite .skill-bento-card {
+  will-change: auto;
+}
+
 body {
   -webkit-user-select: none;
   user-select: none;
