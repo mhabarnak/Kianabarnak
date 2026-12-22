@@ -1378,29 +1378,61 @@
         },
       });
 
-      // Step 1: Unified "Kianabarnak." glides in cleanly
-      tl.to(".preloader__word, .preloader__dot", {
-        y: 0,
+      // Beat 1: SOLO ka_ logo emerges from crimson darkness
+      tl.to(".preloader__glow", {
         opacity: 1,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: "expo.out",
+        scale: 1,
+        duration: 0.85,
+        ease: "power2.out",
       })
-        // Step 2: Progress sweeps to 100
+        .to(
+          ".preloader__logo-stage",
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 0.72,
+            ease: "expo.out",
+          },
+          "<0.05"
+        )
+        // Beat 2: "kianabarnak" glides smoothly underneath the ka_ logo
+        .to(
+          ".preloader__word",
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: "expo.out",
+          },
+          "-=0.22"
+        )
+        // Beat 3: Bold glowing "خوش آمدید" rises cleanly underneath
+        .to(
+          ".preloader__welcome",
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.58,
+            ease: "expo.out",
+          },
+          "-=0.28"
+        )
+        // Beat 4: Crimson laser progress bar sweeps smoothly to 100%
         .to(
           preloaderBar,
           {
             width: "100%",
-            duration: 0.72,
+            duration: 0.95,
             ease: "power2.inOut",
           },
-          "-=0.2"
+          "-=0.25"
         )
         .to(
           counter,
           {
             val: 100,
-            duration: 0.72,
+            duration: 0.95,
             ease: "power2.inOut",
             onUpdate: () => {
               if (preloaderPercent) {
@@ -1410,16 +1442,17 @@
           },
           "<"
         )
-        // Step 3: Preloader lifts away smoothly
+        // Beat 5: Preloader lifts away smoothly like a cinema curtain
         .to(".preloader__inner", {
           opacity: 0,
-          y: -14,
-          duration: 0.35,
+          y: -18,
+          scale: 1.03,
+          duration: 0.4,
           ease: "power2.in",
         })
         .to(preloader, {
           opacity: 0,
-          duration: 0.45,
+          duration: 0.48,
           ease: "power2.out",
           onComplete: () => preloader?.classList.add("is-done"),
         })
@@ -1489,22 +1522,30 @@
         );
     } else {
       // Graceful native fallback if GSAP CDN is offline
-      const words = document.querySelectorAll(".preloader__word, .preloader__dot");
-      words.forEach((el) => {
-        el.style.transition = "transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease";
-        el.style.transform = "translateY(0)";
-        el.style.opacity = "1";
+      const seq = [
+        { sel: ".preloader__logo-stage", delay: 0 },
+        { sel: ".preloader__word", delay: 320 },
+        { sel: ".preloader__welcome", delay: 620 },
+      ];
+      seq.forEach(({ sel, delay }) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        setTimeout(() => {
+          el.style.transition = "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease";
+          el.style.transform = "translateY(0) scale(1)";
+          el.style.opacity = "1";
+        }, delay);
       });
       if (preloaderBar) {
-        preloaderBar.style.transition = "width 0.75s ease";
-        requestAnimationFrame(() => (preloaderBar.style.width = "100%"));
+        preloaderBar.style.transition = "width 1.1s ease";
+        setTimeout(() => (preloaderBar.style.width = "100%"), 300);
       }
       if (preloaderPercent) preloaderPercent.textContent = "100";
       setTimeout(() => {
         preloader?.classList.add("is-done");
         document.body.classList.remove("is-loading");
         initNativeScrollReveals();
-      }, 1050);
+      }, 1550);
     }
   }
 
