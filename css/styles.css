@@ -706,7 +706,7 @@ html[dir="rtl"] .link-editorial:hover .arrow-icon {
 .hero__left,
 .hero__right {
   will-change: transform;
-  transform-style: preserve-3d;
+  isolation: isolate;
 }
 
 @keyframes ambientDriftA {
@@ -1039,8 +1039,8 @@ html[lang="fa"] .about__headline {
   border-radius: 14px;
   border: 1px solid var(--border);
   overflow: hidden;
+  isolation: isolate;
   cursor: pointer;
-  transform-style: preserve-3d;
   transition:
     border-color 0.45s var(--ease-expo),
     transform 0.55s var(--ease-expo),
@@ -1958,8 +1958,8 @@ html[lang="fa"] .contact__headline {
    3D TILT + GLARE
    ============================================================================ */
 .tilt-3d {
-  transform-style: preserve-3d;
   will-change: transform;
+  isolation: isolate;
   transition:
     transform 0.45s var(--ease-expo),
     border-color 0.45s ease,
@@ -2710,8 +2710,8 @@ html[lang="fa"] .hero__headline {
 }
 
 .wide-portrait-3d {
-  transform-style: preserve-3d;
   will-change: transform;
+  isolation: isolate;
 }
 
 .wide-portrait-fade {
@@ -2887,7 +2887,7 @@ body.perf-lite .contact {
     0 0 48px rgba(229, 9, 37, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
   overflow: hidden;
-  transform-style: preserve-3d;
+  isolation: isolate;
 }
 
 .code-stage-card__glow {
@@ -5384,22 +5384,77 @@ img {
 }
 
 /* ============================================================================
-   VERY LOW MEMORY (1-2 GB devices, body.perf-min set by js/environment.js)
+   PRE-RENDERED GLOWS (html.perf-lite)
+   Large live blurs cost about 80 MB. Weak devices get the same glows as small
+   pictures, rendered once from the exact CSS they replace.
+   ============================================================================ */
+.perf-lite .side-glow,
+.perf-lite .contact__glow {
+  border-radius: 0;
+  filter: none;
+  background: no-repeat center / 100% 100%;
+}
+
+.perf-lite .side-glow {
+  width: calc(48vw + 600px);
+  height: calc(78vh + 600px);
+}
+
+.perf-lite .side-glow--left {
+  left: calc(-20vw - 300px);
+  top: calc(26vh - 300px);
+  background-image: url("../assets/images/glow/left.webp");
+}
+
+.perf-lite .side-glow--right {
+  right: calc(-20vw - 300px);
+  top: calc(22vh - 300px);
+  background-image: url("../assets/images/glow/right.webp");
+}
+
+.perf-lite .contact__glow {
+  width: 1140px;
+  height: 1140px;
+  right: -430px;
+  bottom: -510px;
+  background-image: url("../assets/images/glow/contact.webp");
+}
+
+.perf-lite .wide-portrait-img {
+  filter: none;
+}
+
+/* Red halo around the portrait; --ph is the drawn height of the picture itself */
+.perf-lite .wide-portrait-3d::before {
+  --ph: min(90vh, 900px, 94vw * 0.5632, 878.6px);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: calc(var(--ph) * -0.2171);
+  width: calc(var(--ph) * 2.2099);
+  height: calc(var(--ph) * 1.4342);
+  margin-left: calc(var(--ph) * -1.1049);
+  background: url("../assets/images/glow/portrait.webp") no-repeat center / 100% 100%;
+}
+
+/* ============================================================================
+   VERY LOW MEMORY (1-2 GB devices, .perf-min set by index.html)
    Same layout, colors and motion; only blur-behind layers and GPU layers
    reserved in advance are dropped, because each one costs a full-size bitmap
    ============================================================================ */
-body.perf-min *,
-body.perf-min *::before,
-body.perf-min *::after {
+.perf-min *,
+.perf-min *::before,
+.perf-min *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   will-change: auto !important;
 }
 
-body.perf-min .navbar.is-scrolled {
+.perf-min .navbar.is-scrolled {
   background: rgba(8, 8, 10, 0.96) !important;
 }
 
-body.perf-min .mobile-dock {
+.perf-min .mobile-dock {
   background: rgba(12, 12, 15, 0.97) !important;
 }
