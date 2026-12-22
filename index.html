@@ -27,7 +27,7 @@
   />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' rx='14' fill='%2308080a'/%3E%3Cpath d='M12 10h13v22l12-12h15v10h-9v6h-6v6h-6v5h10l9 9v-8c0-10 7-17 18-17h18c9 0 15 6 15 16v17H86v-3c-4 3-9 4-15 4H50L33 48v16H12V10zm63 32c-4 0-7 2-7 5s3 5 7 5h11V42H75z' fill='%23ff0b32'/%3E%3Crect x='95' y='54' width='16' height='8' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="styles.css?v=36" />
 </head>
 <body class="is-loading">
   <!-- GPU-Accelerated Top Scroll Progress Beam -->
@@ -368,6 +368,14 @@
               <span class="chest-lid-wrap" aria-hidden="true">
                 <svg class="chest-svg chest-svg--lid" viewBox="0 0 240 92" fill="none">
                   <defs>
+                    <filter id="forgedGrain" x="-5%" y="-5%" width="110%" height="110%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="7" result="noise"/>
+                      <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+                      <feComponentTransfer in="mono" result="soft">
+                        <feFuncA type="linear" slope="0.14"/>
+                      </feComponentTransfer>
+                      <feBlend in="SourceGraphic" in2="soft" mode="overlay"/>
+                    </filter>
                     <linearGradient id="royalWoodLid" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stop-color="#35262b" />
                       <stop offset="32%" stop-color="#1e1519" />
@@ -392,8 +400,8 @@
                       <stop offset="100%" stop-color="rgba(255,255,255,0)" />
                     </radialGradient>
                   </defs>
-                  <!-- Main Arched Dome Shell -->
-                  <path d="M24 84 L16 56 C18 22 52 8 120 8 C188 8 222 22 224 56 L216 84 Z" fill="url(#royalWoodLid)" stroke="#3e3a46" stroke-width="1.6"/>
+                  <!-- Main Arched Dome Shell (Textured) -->
+                  <path filter="url(#forgedGrain)" d="M24 84 L16 56 C18 22 52 8 120 8 C188 8 222 22 224 56 L216 84 Z" fill="url(#royalWoodLid)" stroke="#4c4756" stroke-width="1.8"/>
                   <!-- Horizontal Plank Grooves -->
                   <path d="M22 36 Q120 26 218 36" stroke="rgba(0,0,0,0.65)" stroke-width="2"/>
                   <path d="M22 38 Q120 28 218 38" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
@@ -449,8 +457,8 @@
                   <!-- Side Forged Carrying Rings -->
                   <ellipse cx="14" cy="44" rx="8" ry="13" stroke="#646478" stroke-width="3.6" fill="none"/>
                   <ellipse cx="226" cy="44" rx="8" ry="13" stroke="#646478" stroke-width="3.6" fill="none"/>
-                  <!-- Perspective Trapezoid Body -->
-                  <path d="M18 4 L222 4 L212 84 C211 88 207 90 202 90 L38 90 C33 90 29 88 28 84 Z" fill="url(#royalWoodBase)" stroke="#3b3744" stroke-width="1.6"/>
+                  <!-- Perspective Trapezoid Body (Textured) -->
+                  <path filter="url(#forgedGrain)" d="M18 4 L222 4 L212 84 C211 88 207 90 202 90 L38 90 C33 90 29 88 28 84 Z" fill="url(#royalWoodBase)" stroke="#484354" stroke-width="1.8"/>
                   <!-- Subtle Recessed Panels -->
                   <path d="M22 30 L218 30" stroke="rgba(0,0,0,0.7)" stroke-width="2"/>
                   <path d="M25 58 L215 58" stroke="rgba(0,0,0,0.75)" stroke-width="2"/>
@@ -685,10 +693,12 @@
                     <!-- Armored Base Skids -->
                     <polygon points="44,84 206,84 198,92 52,92" fill="#2e3242" stroke="#090a0e" stroke-width="1"/>
                     <!-- Rotating Circular Arc-Core Lock -->
-                    <circle cx="125" cy="40" r="25" fill="#181a24" stroke="#636982" stroke-width="2.2"/>
-                    <circle cx="125" cy="40" r="19" fill="#0b0c12" stroke="#e50925" stroke-width="1.8" stroke-dasharray="14 6"/>
-                    <circle cx="125" cy="40" r="12" fill="url(#coreGlow)"/>
-                    <polygon points="125,33 132,45 118,45" fill="#0b0c12" stroke="#ffffff" stroke-width="0.9"/>
+                    <g class="vault-core-lock">
+                      <circle cx="125" cy="40" r="25" fill="#181a24" stroke="#757d99" stroke-width="2.2"/>
+                      <circle class="vault-core-ring" cx="125" cy="40" r="19" fill="#0b0c12" stroke="#e50925" stroke-width="2" stroke-dasharray="14 6"/>
+                      <circle cx="125" cy="40" r="12" fill="url(#coreGlow)"/>
+                      <polygon points="125,33 132,45 118,45" fill="#0b0c12" stroke="#ffffff" stroke-width="0.9"/>
+                    </g>
                     <!-- Hex Corner Rivets -->
                     <g fill="#a4aac4" stroke="#0d0e14" stroke-width="0.9">
                       <circle cx="35" cy="20" r="2.5"/><circle cx="37" cy="70" r="2.5"/>
@@ -1050,7 +1060,7 @@
   <!-- GSAP & ScrollTrigger (with graceful native fallback in app.js if offline) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="config.js?v=35" defer></script>
-  <script src="app.js?v=35" defer></script>
+  <script src="config.js?v=36" defer></script>
+  <script src="app.js?v=36" defer></script>
 </body>
 </html>

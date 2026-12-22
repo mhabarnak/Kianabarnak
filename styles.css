@@ -5252,15 +5252,27 @@ html[lang="fa"] .hero__headline {
 
 .chest-box {
   position: relative;
-  width: 214px;
-  height: 148px;
+  width: 224px;
+  height: 154px;
   padding: 0;
   border: none;
   background: transparent;
   cursor: pointer;
   transform-style: preserve-3d;
-  transition: transform 0.35s var(--ease-expo);
-  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.85));
+  transition: transform 0.35s var(--ease-expo), filter 0.35s ease;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 calc(8px + var(--chest-open, 0) * 26px) rgba(229, 9, 37, calc(0.24 + var(--chest-open, 0) * 0.55)));
+  animation: chestIdleBreathe 4.2s ease-in-out infinite;
+}
+
+@keyframes chestIdleBreathe {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -5px; }
+}
+
+.vault-core-ring {
+  transform-origin: 125px 40px;
+  transform: rotate(calc(var(--chest-open, 0) * 220deg));
+  transition: stroke 0.3s ease;
 }
 
 .chest-box:hover {
@@ -5418,7 +5430,7 @@ html[lang="fa"] .hero__headline {
   pointer-events: auto;
   border: none;
   background: transparent;
-  padding: 6px 10px;
+  padding: 14px 18px;
   cursor: grab;
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -5444,12 +5456,22 @@ html[lang="fa"] .hero__headline {
   touch-action: none;
 }
 
+.eye-orb:hover {
+  filter: drop-shadow(0 0 22px rgba(229, 9, 37, 0.85));
+  transform: scale(1.1);
+}
+
 .eye-orb:active {
   cursor: grabbing;
 }
 
 .eye-orb.is-playful {
-  animation: eyePlayfulWiggle 0.55s var(--ease-expo);
+  animation: eyePlayfulWiggle 0.62s var(--ease-expo);
+  filter: drop-shadow(0 0 32px rgba(255, 30, 60, 0.98));
+}
+
+.eye-orb.is-playful .eye-pupil {
+  transform: scale(1.32);
 }
 
 @keyframes eyePlayfulWiggle {
@@ -5622,44 +5644,40 @@ html[lang="fa"] .hero__headline {
   50%      { translate: 0 -10px; }
 }
 
-/* Exact Corner Positions (never overlapping text) */
+/* Exact Original Positions Matching Kian's Reference Hero + Empty Section Spaces */
 .q-pos--hero-emc2 {
-  top: 14%;
-  left: 4.5%;
-}
-
-.q-pos--hero-emc2 .q-emc2__formula {
-  font-size: clamp(1.75rem, 2.7vw, 2.55rem);
+  top: 23%;
+  left: 11%;
 }
 
 .q-pos--hero-code {
-  top: 15%;
-  right: 5%;
+  top: 19%;
+  right: 12%;
 }
 
 .q-pos--hero-atom {
-  bottom: 11%;
-  left: 4.5%;
+  bottom: 13%;
+  left: 9%;
 }
 
 .q-pos--sec-left {
-  top: 26px;
-  left: 3%;
+  top: 34px;
+  left: 4%;
 }
 
 .q-pos--sec-right {
-  bottom: 26px;
-  right: 3%;
+  bottom: 34px;
+  right: 4%;
 }
 
 .q-pos--contact-emc2 {
-  top: 24px;
-  left: 3.5%;
+  top: 32px;
+  left: 6%;
 }
 
 .q-pos--contact-code {
-  bottom: 28px;
-  right: 4%;
+  bottom: 38px;
+  right: 6%;
 }
 
 /* Interactive Quantum Burst Particle & Shockwave */

@@ -2268,9 +2268,11 @@
 
       eye.addEventListener("pointermove", (e) => {
         if (!dragging) return;
-        curX = Math.max(-110, Math.min(110, e.clientX - startX));
-        curY = Math.max(-90, Math.min(90, e.clientY - startY));
-        eye.style.transform = `translate3d(${curX}px, ${curY}px, 0) scale(1.12)`;
+        curX = Math.max(-160, Math.min(160, e.clientX - startX));
+        curY = Math.max(-130, Math.min(130, e.clientY - startY));
+        const stretch = 1 + Math.min(0.28, Math.hypot(curX, curY) / 380);
+        const tilt = Math.max(-18, Math.min(18, curX * 0.14));
+        eye.style.transform = `translate3d(${curX}px, ${curY}px, 0) rotate(${tilt.toFixed(1)}deg) scale(${stretch.toFixed(2)})`;
       });
 
       function releaseEye(e) {
@@ -2278,19 +2280,19 @@
         dragging = false;
         curX = 0;
         curY = 0;
-        eye.style.transition = "transform 0.68s cubic-bezier(0.22, 1.45, 0.36, 1)";
+        eye.style.transition = "transform 0.78s cubic-bezier(0.22, 1.55, 0.36, 1)";
         eye.style.transform = "";
 
-        // Startled double-blink + wiggle + crimson spark burst!
+        // Excited double-blink + elastic squash wiggle + crimson spark burst!
         eye.classList.remove("is-playful", "is-blinking");
         void eye.offsetWidth;
         eye.classList.add("is-playful", "is-blinking");
-        setTimeout(() => eye.classList.remove("is-blinking"), 170);
-        setTimeout(() => eye.classList.add("is-blinking"), 240);
-        setTimeout(() => eye.classList.remove("is-blinking", "is-playful"), 560);
+        setTimeout(() => eye.classList.remove("is-blinking"), 150);
+        setTimeout(() => eye.classList.add("is-blinking"), 220);
+        setTimeout(() => eye.classList.remove("is-blinking", "is-playful"), 620);
 
         const rect = eye.getBoundingClientRect();
-        spawnQuantumBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ["✦", "E=mc²", "▲", "●"]);
+        spawnQuantumBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ["✦", "E=mc²", "ka_", "▲", "⚡"]);
 
         try {
           if (e.pointerId != null) eye.releasePointerCapture(e.pointerId);
