@@ -16,6 +16,9 @@
 
   // عکس و نشانی نمونه‌سایت‌ها (پوشه samples)
   const shot = (type, design) => `assets/samples/shots/${type}-${design}.webp`;
+  const smallShot = (type, design) => `assets/samples/shots/sm/${type}-${design}.webp`;
+  // عرض واقعی کارت‌ها در estimate.css؛ مرورگر با آن بین عکس ۳۲۰ و ۶۴۰ انتخاب می‌کند
+  const CARD_SIZES = "(max-width: 640px) calc(50vw - 30px), (max-width: 960px) calc(33vw - 30px), (max-width: 1120px) 26vw, 240px";
   const sampleUrl = (design) => {
     const type = byId(DATA.types, state.type);
     const parts = DATA.addons.filter((a) => a.part && isOn(a.id, type)).map((a) => a.part);
@@ -195,7 +198,7 @@
     $$(".est-type").forEach((b) => {
       b.hidden = typeFilter !== "all" && b.dataset.cat !== typeFilter;
       press(b, b.dataset.type === state.type);
-      if (!b.hidden) setImage(b.querySelector("img"), shot(b.dataset.type, state.design));
+      if (!b.hidden) setCardImage(b.querySelector("img"), b.dataset.type, state.design);
     });
     $("#estTypeDesc").textContent = desc(type);
 
@@ -213,7 +216,7 @@
     $$("[data-card]").forEach((card) => {
       card.hidden = mood !== "all" && !byId(DATA.designs, card.dataset.card).moods.includes(mood);
       press(card.querySelector("[data-design]"), card.dataset.card === state.design);
-      if (!card.hidden) setImage(card.querySelector("img"), shot(state.type, card.dataset.card));
+      if (!card.hidden) setCardImage(card.querySelector("img"), state.type, card.dataset.card);
     });
     DATA.designs.forEach((d) => {
       $(`[data-design-price="${d.id}"]`).textContent = startsAt(d, type);
@@ -268,6 +271,14 @@
   // فقط وقتی نشانی واقعاً عوض شده دوباره بارگذاری شود
   function setImage(img, url) {
     if (img.getAttribute("src") !== url) img.src = url;
+  }
+
+  function setCardImage(img, type, design) {
+    const url = shot(type, design);
+    if (img.getAttribute("src") === url) return;
+    img.sizes = CARD_SIZES; // پیش از src، تا عکس بزرگ بیهوده بارگذاری نشود
+    img.srcset = `${smallShot(type, design)} 320w, ${url} 640w`;
+    img.src = url;
   }
 
   function showTotal(value) {
