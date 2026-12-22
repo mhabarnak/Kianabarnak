@@ -31,7 +31,7 @@
   />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' rx='14' fill='%2308080a'/%3E%3Cpath d='M12 10h13v22l12-12h15v10h-9v6h-6v6h-6v5h10l9 9v-8c0-10 7-17 18-17h18c9 0 15 6 15 16v17H86v-3c-4 3-9 4-15 4H50L33 48v16H12V10zm63 32c-4 0-7 2-7 5s3 5 7 5h11V42H75z' fill='%23ff0b32'/%3E%3Crect x='95' y='54' width='16' height='8' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=47" />
+  <link rel="stylesheet" href="styles.css?v=48" />
 </head>
 <body class="is-loading">
   <!-- GPU-Accelerated Top Scroll Progress Beam -->
@@ -618,79 +618,8 @@
           <!-- Populated from config.js -->
         </div>
 
-        <!-- Sticky Scroll-Driven Treasure Chest Runway (Identical to Top Showcase) -->
-        <div class="projects-chest-runway" id="projectsChestRunway">
-          <div class="projects-chest-sticky">
-            <!-- 3D Cyber-Terminal Code Padlock & Live Scroll-Typed openVault("Kianabarnak") -->
-            <div class="chest-stage lock-stage lock-stage--cyber" id="projectsChestStage">
-              <div class="lock-code-bg lock-code-bg--left" aria-hidden="true" dir="ltr">const access = { owner: "Kian", key: "ka_" };<br/>verifySignature(access);</div>
-              <div class="lock-code-bg lock-code-bg--right" aria-hidden="true" dir="ltr">openVault("Kianabarnak")<br/>  .then(renderPortfolio);</div>
-              <div class="chest-sparks" id="chestSparks" aria-hidden="true"></div>
-              <button
-                type="button"
-                class="lock-box lock-box--cyber"
-                id="projectsChestBtn"
-                aria-label="باز کردن قفل نمونه‌کارها"
-                title="اسکرول کنید یا کلیک کنید تا قفل باز شود"
-              >
-                <span class="lock-rings" aria-hidden="true">
-                  <span class="lock-ring lock-ring--1"></span>
-                  <span class="lock-ring lock-ring--2"></span>
-                </span>
-                <span class="lock-shard lock-shard--1" aria-hidden="true"></span>
-                <span class="lock-shard lock-shard--2" aria-hidden="true"></span>
-                <svg class="lock-svg" viewBox="0 -38 210 268" fill="none" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="shackleDark" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stop-color="#222530"/>
-                      <stop offset="25%" stop-color="#a8b1c9"/>
-                      <stop offset="48%" stop-color="#ffffff"/>
-                      <stop offset="72%" stop-color="#4c5266"/>
-                      <stop offset="100%" stop-color="#15171f"/>
-                    </linearGradient>
-                    <linearGradient id="cyberHexBody" x1="0.1" y1="0" x2="0.9" y2="1">
-                      <stop offset="0%" stop-color="#3f4559"/>
-                      <stop offset="44%" stop-color="#171a24"/>
-                      <stop offset="100%" stop-color="#07080d"/>
-                    </linearGradient>
-                    <linearGradient id="cyberSide" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#242836"/>
-                      <stop offset="100%" stop-color="#06070a"/>
-                    </linearGradient>
-                  </defs>
-                  <!-- Animated Chrome Shackle -->
-                  <g class="lock-shackle">
-                    <path d="M62 106 V62 C62 30 80 14 105 14 C130 14 148 30 148 62 V106" stroke="url(#shackleDark)" stroke-width="22" stroke-linecap="round" fill="none"/>
-                    <path d="M62 106 V62 C62 30 80 14 105 14 C130 14 148 30 148 62 V106" stroke="rgba(255,255,255,0.55)" stroke-width="3" stroke-linecap="round" fill="none"/>
-                  </g>
-                  <!-- 3D Extruded Chamfered Octagonal Cyber Padlock Body -->
-                  <g class="lock-body">
-                    <polygon points="154,94 176,112 176,192 154,212 56,212 44,202 146,202 164,186 164,112" fill="url(#cyberSide)" stroke="rgba(229,9,37,0.45)" stroke-width="1.2"/>
-                    <polygon points="48,92 150,92 168,110 168,186 150,204 48,204 30,186 30,110" fill="url(#cyberHexBody)" stroke="#e50925" stroke-width="2.4"/>
-                    <polygon points="54,100 144,100 160,116 160,180 144,196 54,196 38,180 38,116" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
-                    <!-- Rotating Glowing Cyber Iris Ring + </> Core -->
-                    <circle class="vault-core-ring" cx="99" cy="148" r="38" fill="rgba(229,9,37,0.1)" stroke="#e50925" stroke-width="2.4" stroke-dasharray="18 8"/>
-                    <circle cx="99" cy="148" r="28" fill="#090a10" stroke="rgba(255,255,255,0.14)" stroke-width="1.1"/>
-                    <g class="lock-emblem">
-                      <path d="M84 136 L68 148 L84 160" stroke="#ff2a48" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                      <path d="M104 132 L94 164" stroke="#ff8fa0" stroke-width="5.5" stroke-linecap="round"/>
-                      <path d="M114 136 L130 148 L114 160" stroke="#ff2a48" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                    </g>
-                  </g>
-                </svg>
-              </button>
-              <div class="lock-terminal" dir="ltr">
-                <span class="lock-terminal__prompt">&gt;</span>
-                <span class="lock-terminal__code" id="projectsLockCode"></span>
-                <span class="lock-terminal__cursor" aria-hidden="true"></span>
-              </div>
-              <span class="chest-caption" id="projectsChestCaption">برای باز شدن قفل نمونه‌کارها به پایین اسکرول کنید ↓</span>
-            </div>
-
-            <div class="projects-grid projects-grid--theatre is-awaiting-chest" id="projectsGrid">
-              <!-- Populated from config.js -->
-            </div>
-          </div>
+        <div class="projects-grid projects-grid--theatre" id="projectsGrid">
+          <!-- Populated from config.js -->
         </div>
       </div>
     </section>
@@ -1047,7 +976,7 @@
   <!-- GSAP & ScrollTrigger (with graceful native fallback in app.js if offline) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="config.js?v=47" defer></script>
-  <script src="app.js?v=47" defer></script>
+  <script src="config.js?v=48" defer></script>
+  <script src="app.js?v=48" defer></script>
 </body>
 </html>

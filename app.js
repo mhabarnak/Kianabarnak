@@ -596,9 +596,9 @@
         coverflowChestReady = false;
         cfTrack.classList.remove("is-awaiting-chest");
         cards.forEach((card, i) => {
-          // Each card emerges in its own slow scroll window!
-          const start = 0.28 + (i * 0.64) / n;
-          const span = 0.64 / n + 0.06;
+          // Finish all 3 cards cleanly by p = 0.94 so final settle has 0px jump!
+          const start = 0.26 + (i * 0.54) / n;
+          const span = 0.54 / n + 0.08;
           const localRaw = clamp01((p - start) / span);
           const t = easeOutCubic(localRaw);
 
@@ -613,7 +613,7 @@
           const endSc = Math.max(0.76, 1.05 - abs * 0.14);
           const endOp = abs > 2.2 ? 0 : Math.max(0.42, 1 - abs * 0.28);
 
-          // Emerge smoothly from inside the chest mouth above the stage
+          // Emerge smoothly from behind the unlocked padlock
           const startY = isMobile ? -195 : -235;
           const arcLift = Math.sin(localRaw * Math.PI) * -75;
           const curTx = endTx * t;
@@ -641,16 +641,6 @@
           c.style.visibility = "visible";
         });
         updateCoverflowLayout(0);
-        // Zero-jump instant release of sticky hold so scrolling never holds again!
-        if (band && !band.classList.contains("is-unlocked-free")) {
-          const sticky = band.querySelector(".chest-theatre-sticky");
-          const beforeTop = sticky ? sticky.getBoundingClientRect().top : 0;
-          band.classList.add("is-unlocked-free");
-          if (sticky) {
-            const afterTop = sticky.getBoundingClientRect().top;
-            window.scrollBy(0, afterTop - beforeTop);
-          }
-        }
       }
 
       const revealedCount = cards.filter((_, i) => p >= 0.28 + ((i + 0.6) * 0.64) / n).length;
@@ -781,13 +771,20 @@
       const vh = window.innerHeight || 800;
       const stickyLine = 74;
 
-      if (band && !cfManualReplay && !cfLockedOpen) {
+      if (band && !cfManualReplay) {
         const rect = band.getBoundingClientRect();
-        const scrollable = Math.max(1, band.offsetHeight - vh);
-        const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
-        // Once user scrolls >= 88% through runway, smoothly auto-complete to 1.0 (never stops halfway!)
-        const snapped = computed >= 0.88 ? 1 : computed;
-        if (snapped > cfTargetP) cfTargetP = snapped;
+        if (!cfLockedOpen) {
+          const scrollable = Math.max(1, band.offsetHeight - vh);
+          const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
+          const snapped = computed >= 0.88 ? 1 : computed;
+          if (snapped > cfTargetP) cfTargetP = snapped;
+        } else if (!band.classList.contains("is-unlocked-free") && rect.bottom < -120) {
+          // Collapse runway ONLY when completely off-screen above viewport -> 0.00px visible jump!
+          const oldH = band.offsetHeight;
+          band.classList.add("is-unlocked-free");
+          const newH = band.offsetHeight;
+          if (oldH > newH) window.scrollBy(0, -(oldH - newH));
+        }
       }
 
       if (projRunway && !projManualReplay && !projLockedOpen) {
