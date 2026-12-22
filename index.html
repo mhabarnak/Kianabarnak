@@ -14,7 +14,8 @@
     window.scrollTo(0, 0);
   </script>
 
-  <!-- Preload transparent portrait cutout for instant LCP -->
+  <!-- Preload transparent portrait cutout & brand logo for instant LCP -->
+  <link rel="preload" as="image" href="logo-ka-full.png" fetchpriority="high" />
   <link rel="preload" as="image" href="portrait-cutout.png" fetchpriority="high" />
 
   <!-- Premium Typography: Satoshi & General Sans (Fontshare) + Vazirmatn & JetBrains Mono (Google Fonts) -->
@@ -30,8 +31,8 @@
     rel="stylesheet"
   />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' rx='14' fill='%2308080a'/%3E%3Cpath d='M12 10h13v22l12-12h15v10h-9v6h-6v6h-6v5h10l9 9v-8c0-10 7-17 18-17h18c9 0 15 6 15 16v17H86v-3c-4 3-9 4-15 4H50L33 48v16H12V10zm63 32c-4 0-7 2-7 5s3 5 7 5h11V42H75z' fill='%23ff0b32'/%3E%3Crect x='95' y='54' width='16' height='8' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=53" />
+  <link rel="icon" type="image/png" href="logo-ka-mark.png" />
+  <link rel="stylesheet" href="styles.css?v=54" />
 </head>
 <body class="is-loading">
   <!-- GPU-Accelerated Top Scroll Progress Beam -->
@@ -72,18 +73,20 @@
     </div>
   </div>
 
-  <!-- Cinematic 3-Beat ka_ -> Kianabarnak -> خوش آمدید Preloader -->
+  <!-- Cinematic Startup Preloader with Kian's Official k/a_ <KianAbarnak /> Logo -->
   <div class="preloader" id="preloader" role="status" aria-label="Loading Kianabarnak Portfolio">
     <div class="preloader__glow" aria-hidden="true"></div>
     <div class="preloader__inner">
-      <div class="preloader__logo-stage" aria-hidden="true">
-        <svg class="ka-logo ka-logo--preloader" viewBox="0 0 132 68" fill="none">
-          <path class="ka-logo__glyph" d="M8 6h16v25l14-14h18v12H45v7h-7v7h-7v6h12l10 10v-9c0-12 8-20 21-20h20c11 0 18 7 18 19v18H95v-4c-4 3-10 5-17 5H53L34 49v18H8V6zm71 38c-5 0-8 2.5-8 6s3 6 8 6h14V44H79z" fill="#FF0A32"/>
-          <rect class="ka-logo__cursor" x="108" y="55" width="20" height="10" rx="1.5" fill="#FFFFFF"/>
-        </svg>
-      </div>
-      <div class="preloader__brand" aria-hidden="true">
-        <span class="preloader__word" id="preloaderFullName">kianabarnak</span>
+      <div class="preloader__logo-stage">
+        <img
+          src="logo-ka-full.png"
+          alt="k/a_ KianAbarnak"
+          class="ka-logo-img ka-logo-img--preloader"
+          width="560"
+          height="362"
+          decoding="async"
+          fetchpriority="high"
+        />
       </div>
       <p class="preloader__welcome" id="preloaderStatus" data-i18n="preloader.status">خوش آمدید</p>
       <div class="preloader__track">
@@ -99,10 +102,7 @@
   <header class="navbar" id="navbar">
     <div class="navbar__inner container">
       <a href="#home" class="brand-mark brand-mark--ka" id="brandKaLogo" aria-label="Kianabarnak Home">
-        <svg class="ka-logo ka-logo--nav" viewBox="0 0 132 68" fill="none" aria-hidden="true">
-          <path class="ka-logo__glyph" d="M8 6h16v25l14-14h18v12H45v7h-7v7h-7v6h12l10 10v-9c0-12 8-20 21-20h20c11 0 18 7 18 19v18H95v-4c-4 3-10 5-17 5H53L34 49v18H8V6zm71 38c-5 0-8 2.5-8 6s3 6 8 6h14V44H79z" fill="#FF0A32"/>
-          <rect class="ka-logo__cursor" x="108" y="55" width="20" height="10" rx="1.5" fill="#FFFFFF"/>
-        </svg>
+        <img src="logo-ka-mark.png" alt="k/a_" class="ka-logo-img ka-logo-img--nav" width="320" height="170" decoding="async" />
         <span class="brand-mark__text">Kianabarnak</span>
       </a>
 
@@ -194,10 +194,7 @@
     <div class="mobile-drawer__panel" role="dialog" aria-label="Mobile Navigation Menu">
       <div class="mobile-drawer__header">
         <a href="#home" class="brand-mark brand-mark--ka mobile-drawer__brand">
-          <svg class="ka-logo ka-logo--nav" viewBox="0 0 132 68" fill="none" aria-hidden="true">
-            <path class="ka-logo__glyph" d="M8 6h16v25l14-14h18v12H45v7h-7v7h-7v6h12l10 10v-9c0-12 8-20 21-20h20c11 0 18 7 18 19v18H95v-4c-4 3-10 5-17 5H53L34 49v18H8V6zm71 38c-5 0-8 2.5-8 6s3 6 8 6h14V44H79z" fill="#FF0A32"/>
-            <rect class="ka-logo__cursor" x="108" y="55" width="20" height="10" rx="1.5" fill="#FFFFFF"/>
-          </svg>
+          <img src="logo-ka-mark.png" alt="k/a_" class="ka-logo-img ka-logo-img--nav" width="320" height="170" decoding="async" />
           <span class="brand-mark__text">Kianabarnak</span>
         </a>
         <button type="button" class="mobile-drawer__close" id="mobileCloseBtn" aria-label="Close Menu">
@@ -894,10 +891,7 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <a href="#home" class="brand-mark brand-mark--ka">
-          <svg class="ka-logo ka-logo--footer" viewBox="0 0 132 68" fill="none" aria-hidden="true">
-            <path class="ka-logo__glyph" d="M8 6h16v25l14-14h18v12H45v7h-7v7h-7v6h12l10 10v-9c0-12 8-20 21-20h20c11 0 18 7 18 19v18H95v-4c-4 3-10 5-17 5H53L34 49v18H8V6zm71 38c-5 0-8 2.5-8 6s3 6 8 6h14V44H79z" fill="#FF0A32"/>
-            <rect class="ka-logo__cursor" x="108" y="55" width="20" height="10" rx="1.5" fill="#FFFFFF"/>
-          </svg>
+          <img src="logo-ka-mark.png" alt="k/a_" class="ka-logo-img ka-logo-img--footer" width="320" height="170" decoding="async" loading="lazy" />
           <span class="brand-mark__text">Kianabarnak</span>
         </a>
         <p class="footer__tagline" data-i18n="footer.tagline">Kianabarnak — برنامه‌نویس و سازنده کامل وب‌سایت</p>
@@ -1008,7 +1002,7 @@
   <!-- GSAP & ScrollTrigger (with graceful native fallback in app.js if offline) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="config.js?v=53" defer></script>
-  <script src="app.js?v=53" defer></script>
+  <script src="config.js?v=54" defer></script>
+  <script src="app.js?v=54" defer></script>
 </body>
 </html>

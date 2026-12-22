@@ -5991,6 +5991,43 @@ html[lang="fa"] .hero__headline {
   gap: 10px;
 }
 
+.ka-logo-img {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.35s var(--ease-expo), filter 0.35s ease;
+}
+
+.ka-logo-img--nav {
+  height: 28px;
+  width: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 10, 50, 0.45));
+}
+
+.ka-logo-img--footer {
+  height: 34px;
+  width: auto;
+  filter: drop-shadow(0 0 12px rgba(255, 10, 50, 0.48));
+}
+
+.ka-logo-img--preloader {
+  width: clamp(230px, 34vw, 350px);
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 0 34px rgba(255, 10, 50, 0.58));
+}
+
+.brand-mark--ka:hover .ka-logo-img {
+  transform: scale(1.1) rotate(-2deg);
+  filter: drop-shadow(0 0 16px rgba(255, 10, 50, 0.85));
+}
+
+.brand-mark--ka.is-popped .ka-logo-img {
+  transform: scale(1.22) rotate(3deg);
+  filter: drop-shadow(0 0 26px rgba(255, 10, 50, 0.98));
+}
+
 .ka-logo {
   display: block;
   overflow: visible;
@@ -6024,12 +6061,86 @@ html[lang="fa"] .hero__headline {
   65%, 100% { opacity: 0.15; }
 }
 
-.brand-mark--ka:hover .ka-logo {
+.brand-mark--ka:hover .ka-logo-img {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.35s var(--ease-expo), filter 0.35s ease;
+}
+
+.ka-logo-img--nav {
+  height: 28px;
+  width: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 10, 50, 0.45));
+}
+
+.ka-logo-img--footer {
+  height: 34px;
+  width: auto;
+  filter: drop-shadow(0 0 12px rgba(255, 10, 50, 0.48));
+}
+
+.ka-logo-img--preloader {
+  width: clamp(230px, 34vw, 350px);
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 0 34px rgba(255, 10, 50, 0.58));
+}
+
+.brand-mark--ka:hover .ka-logo-img {
+  transform: scale(1.1) rotate(-2deg);
+  filter: drop-shadow(0 0 16px rgba(255, 10, 50, 0.85));
+}
+
+.brand-mark--ka.is-popped .ka-logo-img {
+  transform: scale(1.22) rotate(3deg);
+  filter: drop-shadow(0 0 26px rgba(255, 10, 50, 0.98));
+}
+
+.ka-logo {
   transform: scale(1.1) rotate(-2deg);
   filter: drop-shadow(0 0 14px rgba(255, 10, 50, 0.75));
 }
 
-.brand-mark--ka.is-popped .ka-logo {
+.brand-mark--ka.is-popped .ka-logo-img {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.35s var(--ease-expo), filter 0.35s ease;
+}
+
+.ka-logo-img--nav {
+  height: 28px;
+  width: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 10, 50, 0.45));
+}
+
+.ka-logo-img--footer {
+  height: 34px;
+  width: auto;
+  filter: drop-shadow(0 0 12px rgba(255, 10, 50, 0.48));
+}
+
+.ka-logo-img--preloader {
+  width: clamp(230px, 34vw, 350px);
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 0 34px rgba(255, 10, 50, 0.58));
+}
+
+.brand-mark--ka:hover .ka-logo-img {
+  transform: scale(1.1) rotate(-2deg);
+  filter: drop-shadow(0 0 16px rgba(255, 10, 50, 0.85));
+}
+
+.brand-mark--ka.is-popped .ka-logo-img {
+  transform: scale(1.22) rotate(3deg);
+  filter: drop-shadow(0 0 26px rgba(255, 10, 50, 0.98));
+}
+
+.ka-logo {
   transform: scale(1.22) rotate(3deg);
   filter: drop-shadow(0 0 24px rgba(255, 10, 50, 0.95));
 }

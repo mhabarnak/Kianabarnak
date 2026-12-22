@@ -603,9 +603,10 @@
         coverflowChestReady = false;
         cfTrack.classList.remove("is-awaiting-chest");
         cards.forEach((card, i) => {
-          // Finish all 3 cards cleanly by p = 0.94 so final settle has 0px jump!
-          const start = 0.26 + (i * 0.54) / n;
-          const span = 0.54 / n + 0.08;
+          // Strict non-overlapping one-by-one reveal windows:
+          // Card 0: 0.36->0.56 | Card 1: 0.56->0.76 | Card 2: 0.76->0.96
+          const start = 0.36 + (i * 0.6) / n;
+          const span = 0.6 / n;
           const localRaw = clamp01((p - start) / span);
           const t = easeOutCubic(localRaw);
 
@@ -620,22 +621,23 @@
           const endSc = Math.max(0.76, 1.05 - abs * 0.14);
           const endOp = abs > 2.2 ? 0 : Math.max(0.42, 1 - abs * 0.28);
 
-          // Emerge smoothly from behind the unlocked padlock
-          const startY = isMobile ? -195 : -235;
-          const arcLift = Math.sin(localRaw * Math.PI) * -75;
+          // Graceful 3D cinema arc emerging from the unlocked padlock
+          const startY = isMobile ? -155 : -190;
+          const arcLift = Math.sin(localRaw * Math.PI) * -42;
           const curTx = endTx * t;
           const curTy = startY * (1 - t) + arcLift;
-          const curTz = endTz * t;
-          const curRy = endRy * t;
-          const curSc = 0.14 + (endSc - 0.14) * t;
-          const curOp = localRaw <= 0.01 ? 0 : Math.min(endOp, localRaw * 2.2 * endOp);
+          const curTz = -220 * (1 - t) + endTz * t;
+          const curRy = (i - 1) * 26 * (1 - t) + endRy * t;
+          const curRx = 18 * (1 - t);
+          const curSc = 0.24 + (endSc - 0.24) * t;
+          const curOp = localRaw <= 0.01 ? 0 : Math.min(endOp, easeOutCubic(Math.min(1, localRaw * 1.65)) * endOp);
 
           card.style.transition = "none";
           card.style.zIndex = String(20 - Math.round(abs));
           card.style.visibility = localRaw <= 0.01 ? "hidden" : "visible";
           card.style.opacity = curOp.toFixed(3);
           card.style.pointerEvents = localRaw > 0.85 ? "auto" : "none";
-          card.style.transform = `translate(-50%, -50%) translate3d(${curTx.toFixed(1)}px, ${curTy.toFixed(1)}px, ${curTz.toFixed(1)}px) rotateY(${curRy.toFixed(1)}deg) scale(${curSc.toFixed(3)})`;
+          card.style.transform = `translate(-50%, -50%) translate3d(${curTx.toFixed(1)}px, ${curTy.toFixed(1)}px, ${curTz.toFixed(1)}px) rotateX(${curRx.toFixed(1)}deg) rotateY(${curRy.toFixed(1)}deg) scale(${curSc.toFixed(3)})`;
         });
       } else if (!coverflowChestReady) {
         coverflowChestReady = true;
@@ -718,7 +720,9 @@
       if (!cfManualReplay) {
         const diffCf = cfTargetP - cfSmoothP;
         if (Math.abs(diffCf) > 0.001) {
-          cfSmoothP += diffCf * 0.14;
+          // Rate-limited cinema pace: even fast scroll reveals lock -> card 1 -> card 2 -> card 3 smoothly one by one!
+          const step = Math.sign(diffCf) * Math.min(Math.abs(diffCf) * 0.085, 0.0135);
+          cfSmoothP = clamp01(cfSmoothP + step);
           applyCoverflowChestFrame(cfSmoothP);
           chestRafId = requestAnimationFrame(tickChests);
         } else if (cfTargetP >= 1 && !cfLockedOpen) {
