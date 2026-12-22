@@ -25,6 +25,7 @@
   // ------------------------------------------------------------------- وضعیت
   let lang = "fa";
   let typeFilter = byId(DATA.types, DATA.defaults.type).cat;
+  let mood = "all";
   let groupTab = DATA.groups[0].id;
   let state = freshState();
   let shownTotal = 0;
@@ -57,6 +58,11 @@
   // ------------------------------------------------------------------- محاسبه
   function designCost(design, type) {
     return round1(Math.min(type.price * design.pct, design.max));
+  }
+
+  // کمترین قیمت این نوع سایت با این سبک، بدون امکانات اضافه
+  function startsAt(design, type) {
+    return fill(T().startsAt, { n: num(type.price + designCost(design, type)) });
   }
 
   function calculate() {
@@ -117,6 +123,10 @@
       )
       .join("");
 
+    $("#estMoods").innerHTML = [{ id: "all", fa: DATA.text.fa.anyMood, en: DATA.text.en.anyMood }, ...DATA.moods]
+      .map((m) => `<button type="button" class="est-mood" data-mood="${m.id}">${m[lang]}</button>`)
+      .join("");
+
     $("#estDesigns").innerHTML = DATA.designs
       .map(
         (d) => `
@@ -125,6 +135,7 @@
             <img width="640" height="400" alt="" loading="lazy" decoding="async" />
             <span class="est-design__name">${name(d)}</span>
             <span class="est-design__desc">${desc(d)}</span>
+            <span class="est-design__font">${t.font}: ${d.font[lang]}</span>
             <span class="est-design__price" data-design-price="${d.id}"></span>
           </button>
           <button type="button" class="est-design__open" data-open="${d.id}" aria-label="${t.open}: ${name(d)}">${t.open}</button>
@@ -184,7 +195,7 @@
     $$(".est-type").forEach((b) => {
       b.hidden = typeFilter !== "all" && b.dataset.cat !== typeFilter;
       press(b, b.dataset.type === state.type);
-      setImage(b.querySelector("img"), shot(b.dataset.type, state.design));
+      if (!b.hidden) setImage(b.querySelector("img"), shot(b.dataset.type, state.design));
     });
     $("#estTypeDesc").textContent = desc(type);
 
@@ -198,13 +209,14 @@
     $("#estPagesLess").disabled = state.pages <= type.pages;
     $("#estPagesMore").disabled = state.pages >= DATA.maxPages;
 
+    $$("[data-mood]").forEach((b) => press(b, b.dataset.mood === mood));
     $$("[data-card]").forEach((card) => {
+      card.hidden = mood !== "all" && !byId(DATA.designs, card.dataset.card).moods.includes(mood);
       press(card.querySelector("[data-design]"), card.dataset.card === state.design);
-      setImage(card.querySelector("img"), shot(state.type, card.dataset.card));
+      if (!card.hidden) setImage(card.querySelector("img"), shot(state.type, card.dataset.card));
     });
     DATA.designs.forEach((d) => {
-      const cost = designCost(d, type);
-      $(`[data-design-price="${d.id}"]`).innerHTML = cost ? signed(cost) : t.included;
+      $(`[data-design-price="${d.id}"]`).textContent = startsAt(d, type);
     });
 
     $$("#estGroupTabs .est-tab").forEach((b) => {
@@ -367,6 +379,7 @@
       state.type = d.type;
       setPages(byId(DATA.types, d.type).pages + extra);
     } else if (d.design) state.design = d.design;
+    else if (d.mood) mood = d.mood;
     else if (d.group) groupTab = d.group;
     else if (d.addon) toggle(state.addons, d.addon);
     else if (d.speed) state.speed = d.speed;
@@ -378,6 +391,7 @@
     else if (b.id === "estReset") {
       state = freshState();
       typeFilter = byId(DATA.types, state.type).cat;
+      mood = "all";
       groupTab = DATA.groups[0].id;
     } else return;
     update(true);
@@ -400,13 +414,12 @@
     viewing = design;
     const type = byId(DATA.types, state.type);
     const style = byId(DATA.designs, design);
-    const cost = designCost(style, type);
     const frame = document.createElement("iframe"); // قاب تازه، تا دکمه برگشت مرورگر به هم نریزد
     frame.src = sampleUrl(design);
     frame.title = `${T().open}: ${name(style)}`;
     stage.replaceChildren(frame);
     document.getElementById("estViewName").textContent = `${name(type)} · ${name(style)}`;
-    document.getElementById("estViewPrice").innerHTML = cost ? signed(cost) : T().included;
+    document.getElementById("estViewPrice").textContent = startsAt(style, type);
     document.getElementById("estViewLink").href = sampleUrl(design);
   }
 
