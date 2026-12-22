@@ -18,7 +18,12 @@ initDesktopMotion();
 initHero3D();
 initPortrait3DStage();
 initCrimsonEyes();
-initProjectsChestObserver();
+window.KianShowcase.init({
+  getContent: () => CFG.content[currentLang],
+  openProject: openProjectModal,
+  burst: spawnQuantumBurst,
+});
+window.KianLab.init({ getContent: () => CFG.content[currentLang], burst: spawnQuantumBurst });
 initNotificationsPanel();
 initQuantumPlayground();
 document.querySelectorAll(".code-stage-card, .manifesto-block").forEach((el) => bindTilt(el, 7));

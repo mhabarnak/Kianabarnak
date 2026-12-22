@@ -1,6 +1,30 @@
 // Draggable formula, code tag, atom and eyes.
 "use strict";
 
+function spawnQuantumBurst(cx, cy, symbols) {
+  if (prefersReducedMotion) return;
+  const ring = document.createElement("span");
+  ring.className = "q-shockwave";
+  ring.style.left = `${cx}px`;
+  ring.style.top = `${cy}px`;
+  document.body.appendChild(ring);
+  setTimeout(() => ring.remove(), 760);
+
+  for (let i = 0; i < 8; i++) {
+    const p = document.createElement("span");
+    p.className = "q-burst-particle";
+    p.textContent = symbols[i % symbols.length];
+    const ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.35;
+    const dist = 48 + Math.random() * 58;
+    p.style.left = `${cx}px`;
+    p.style.top = `${cy}px`;
+    p.style.setProperty("--bx", `${(Math.cos(ang) * dist).toFixed(0)}px`);
+    p.style.setProperty("--by", `${(Math.sin(ang) * dist).toFixed(0)}px`);
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 980);
+  }
+}
+
 // --------------------------------------------------------------------------
 // Interactive KA_ Logo + Playable E=mc², </> & Atomic Orbit Physics
 // --------------------------------------------------------------------------
@@ -14,30 +38,6 @@ function initQuantumPlayground() {
       setTimeout(() => logo.classList.remove("is-popped"), 420);
     });
   });
-
-  function spawnQuantumBurst(cx, cy, symbols) {
-    if (prefersReducedMotion) return;
-    const ring = document.createElement("span");
-    ring.className = "q-shockwave";
-    ring.style.left = `${cx}px`;
-    ring.style.top = `${cy}px`;
-    document.body.appendChild(ring);
-    setTimeout(() => ring.remove(), 760);
-
-    for (let i = 0; i < 8; i++) {
-      const p = document.createElement("span");
-      p.className = "q-burst-particle";
-      p.textContent = symbols[i % symbols.length];
-      const ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.35;
-      const dist = 48 + Math.random() * 58;
-      p.style.left = `${cx}px`;
-      p.style.top = `${cy}px`;
-      p.style.setProperty("--bx", `${(Math.cos(ang) * dist).toFixed(0)}px`);
-      p.style.setProperty("--by", `${(Math.sin(ang) * dist).toFixed(0)}px`);
-      document.body.appendChild(p);
-      setTimeout(() => p.remove(), 980);
-    }
-  }
 
   const emc2States = [
     { base: "E = mc", pow: "2" },

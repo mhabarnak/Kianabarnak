@@ -15,7 +15,8 @@ js/
   config.js             All text, links, projects and changelog (edit content here)
   environment.js        Device detection, safe storage, shared state
   language.js           Renders text for the selected language
-  coverflow.js, lock.js 3D project slider and the padlock that reveals it
+  showcase.js           3D project slider and the padlock that reveals it (css/showcase.css)
+  lab.js                Newton's cradle, Schrödinger's cat, black hole (css/lab.css)
   sections.js, skills-timeline.js, project-modal.js, contact.js, likes.js, notifications.js
   navigation.js         Menu, scroll state, active links, language button
   entrance.js           Preloader and entrance animation

@@ -22,6 +22,7 @@ window.KIAN_CONFIG = {
     email: "mh.abarnak@gmail.com",
     locationEn: "Available Worldwide",
     locationFa: "آماده همکاری بین‌المللی",
+    telegram: "Emc2_17", // Telegram username without @. Empty = no Telegram button.
     socials: [
       { name: "Instagram", handle: "@kianabarnak", url: "https://instagram.com/kianabarnak" },
       { name: "GitHub", handle: "@mhabarnak", url: "https://github.com/mhabarnak" },
@@ -165,6 +166,27 @@ window.KIAN_CONFIG = {
           },
         ],
       },
+      showcase: {
+        heading: "Websites I've Built",
+        hint: "Drag the row, or click a site to bring it forward.",
+        prev: "Site on the left",
+        next: "Site on the right",
+        unlock: "Unlock the projects",
+        visit: "Visit live site ↗",
+      },
+      lab: {
+        headline: "My Mini Lab",
+        sub: "Three physics experiments built with code. Drag them, open them, feed them.",
+        cradle: { title: "Newton's cradle", note: "Pull one ball back and let it go." },
+        cat: {
+          title: "Schrödinger's cat",
+          note: "Is it awake or asleep? Nobody knows until you open the box.",
+          unknown: "awake + asleep",
+          awake: "Awake!",
+          asleep: "Asleep",
+        },
+        hole: { title: "Black hole", note: "Click it and watch it swallow this section's words." },
+      },
       skills: {
         index: "03",
         label: "SKILLS & EXPERTISE",
@@ -205,7 +227,7 @@ window.KIAN_CONFIG = {
         index: "04",
         label: "EXPERIENCE & VISION",
         headline: "Trajectory & Goals",
-        sub: "A transparent view of my direction — no inflated claims. Add your own roles, milestones, or education directly in config.js.",
+        sub: "Where I am now, what is already online, and where I am heading.",
         goalManifesto:
           "My goal is to advance deeply in programming and information technology, sharpen my technical expertise, and build professional digital products that unite compelling design with rock-solid engineering — creating real value for people and businesses while expanding my work internationally.",
         timeline: [
@@ -217,11 +239,11 @@ window.KIAN_CONFIG = {
             editable: false,
           },
           {
-            period: "MILESTONE // EDITABLE",
-            role: "Add Your Project, Role or Education",
-            org: "Editable Placeholder — Update in config.js",
-            desc: "Use this slot to add a real freelance collaboration, university milestone, certification, or notable product launch as your journey grows.",
-            editable: true,
+            period: "2026 // LIVE WORK",
+            role: "Three Real Websites Online",
+            org: "EuroTurk Capital, Forsat Istanbul, Jarah Abzar Gharb",
+            desc: "Two real estate and residency platforms and one medical equipment store, each designed, coded and launched end to end. All three are in the project slider above.",
+            editable: false,
           },
           {
             period: "HORIZON // VISION",
@@ -239,6 +261,7 @@ window.KIAN_CONFIG = {
         headlineBottom: "something great",
         sub: "For collaborations, professional inquiries, project proposals, or exchanging ideas — reach out directly.",
         emailLabel: "DIRECT EMAIL",
+        telegramBtn: "Message on Telegram",
         copyBtn: "Copy",
         copiedBtn: "Copied",
         socialLabel: "SOCIAL CHANNELS",
@@ -401,6 +424,27 @@ window.KIAN_CONFIG = {
           },
         ],
       },
+      showcase: {
+        heading: "وب‌سایت‌هایی که ساخته‌ام",
+        hint: "ردیف را بکشید یا روی هر سایت کلیک کنید تا جلو بیاید.",
+        prev: "سایت سمت چپ",
+        next: "سایت سمت راست",
+        unlock: "باز کردن قفل پروژه‌ها",
+        visit: "مشاهده سایت زنده ↗",
+      },
+      lab: {
+        headline: "آزمایشگاه کوچک من",
+        sub: "سه آزمایش فیزیک که با کد ساخته شده‌اند. بکشید، باز کنید و امتحان کنید.",
+        cradle: { title: "گهوارهٔ نیوتن", note: "یکی از گوی‌ها را عقب بکشید و رها کنید." },
+        cat: {
+          title: "گربهٔ شرودینگر",
+          note: "بیدار است یا خواب؟ تا در جعبه را باز نکنید معلوم نمی‌شود.",
+          unknown: "هم بیدار، هم خواب",
+          awake: "بیدار است!",
+          asleep: "خواب است",
+        },
+        hole: { title: "سیاه‌چاله", note: "رویش کلیک کنید تا کلمه‌های این بخش را ببلعد." },
+      },
       skills: {
         index: "03",
         label: "زمینه‌های فعالیت",
@@ -441,7 +485,7 @@ window.KIAN_CONFIG = {
         index: "04",
         label: "اهداف و مسیر من",
         headline: "چشم‌انداز و مسیر رشد",
-        sub: "مسیر واقعی بدون آمار و سوابق ساختگی؛ هر زمان می‌توانید تجربه‌ها و افتخارات جدید را در config.js اضافه کنید.",
+        sub: "الان کجا هستم، چه چیزهایی آنلاین شده و به کدام سمت می‌روم.",
         goalManifesto:
           "هدف من پیشرفت در دنیای برنامه‌نویسی و فناوری اطلاعات، توسعه مهارت‌های تخصصی و ساخت پروژه‌های دیجیتال حرفه‌ای است. دوست دارم در آینده پروژه‌هایی خلق کنم که علاوه بر طراحی جذاب، از نظر فنی قدرتمند باشند و بتوانند برای افراد و کسب‌وکارها ارزش واقعی ایجاد کنند؛ و فعالیت حرفه‌ای خود را در فضای بین‌المللی گسترش دهم.",
         timeline: [
@@ -453,11 +497,11 @@ window.KIAN_CONFIG = {
             editable: false,
           },
           {
-            period: "جایگاه قابل ویرایش",
-            role: "افزودن تجربه، تحصیلات یا همکاری",
-            org: "قابل تغییر در فایل config.js",
-            desc: "این بخش برای ثبت سوابق کاری، پروژه‌های فریلنسری، دوره‌های تخصصی یا دستاوردهای واقعی شما آماده شده است.",
-            editable: true,
+            period: "۲۰۲۶ // کارهای آنلاین",
+            role: "سه وب‌سایت واقعی و آنلاین",
+            org: "EuroTurk Capital، فرصت استانبول، جراح ابزار غرب",
+            desc: "دو پلتفرم املاک و اقامت و یک فروشگاه تجهیزات پزشکی، که طراحی، کدنویسی و اجرای هر سه را کامل خودم انجام داده‌ام. هر سه را در اسلاید پروژه‌ها می‌بینید.",
+            editable: false,
           },
           {
             period: "آینده // چشم‌انداز",
@@ -475,6 +519,7 @@ window.KIAN_CONFIG = {
         headlineBottom: "فوق‌العاده بسازیم",
         sub: "برای همکاری، ارتباط کاری، پیشنهاد پروژه یا تبادل ایده می‌توانی از راه‌های ارتباطی زیر با من در تماس باشی.",
         emailLabel: "ایمیل مستقیم",
+        telegramBtn: "پیام در تلگرام",
         copyBtn: "کپی",
         copiedBtn: "کپی شد",
         socialLabel: "شبکه‌های ارتباطی",
@@ -508,10 +553,34 @@ window.KIAN_CONFIG = {
   // ==========================================================================
   updates: [
     {
-      id: "upd-52",
-      version: "v5.2",
+      id: "upd-60",
+      version: "v6.0",
       tag: { fa: "جدید", en: "NEW" },
       date: { fa: "آخرین آپدیت", en: "Latest Release" },
+      title: {
+        fa: "اسلاید سه‌بعدی پروژه‌ها و آزمایشگاه کوچک",
+        en: "3D Project Slider & Mini Lab",
+      },
+      summary: {
+        fa: "پروژه‌ها حالا در یک ردیف سه‌بعدی نرم و بی‌پایان دیده می‌شوند و سه آزمایش فیزیک تعاملی به سایت اضافه شده است.",
+        en: "Projects now glide past in a smooth, endless 3D row, and three interactive physics experiments have joined the site.",
+      },
+      highlights: {
+        fa: [
+          "اسلاید پروژه‌ها با حرکت نرم و کشیدن با موس یا انگشت، پشت قفل </>",
+          "گهوارهٔ نیوتن، گربهٔ شرودینگر و سیاه‌چاله‌ای که کلمه‌ها را می‌بلعد",
+        ],
+        en: [
+          "A project slider with soft motion and mouse or finger dragging, behind the </> padlock",
+          "Newton's cradle, Schrödinger's cat and a black hole that swallows words",
+        ],
+      },
+    },
+    {
+      id: "upd-52",
+      version: "v5.2",
+      tag: { fa: "امکانات", en: "FEATURES" },
+      date: { fa: "آپدیت قبلی", en: "Previous" },
       title: {
         fa: "بهینه‌سازی عمیق سرعت، رفع کامل پرش اسکرول و ارتقای گرافیک قفل",
         en: "Deep Speed Optimization, Zero-Jump Scroll & Upgraded 3D Lock",

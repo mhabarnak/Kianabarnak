@@ -29,7 +29,6 @@ function runCinematicEntrance() {
     gsap.set("#heroPortraitImg", { opacity: 0, scale: 1.05 });
     gsap.set(".hero-reveal-line", { yPercent: 112 });
     gsap.set(".hero-reveal", { opacity: 0, y: 18 });
-    gsap.set(".hero-slider", { opacity: 0, y: 22 });
     gsap.set(".navbar", { opacity: 0, y: -14 });
 
     const counter = { val: 0 };
@@ -171,16 +170,6 @@ function runCinematicEntrance() {
           ease: "expo.out",
         },
         "-=0.65"
-      )
-      .to(
-        ".hero-slider",
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "expo.out",
-        },
-        "-=0.55"
       );
   } else {
     // Rock-solid native 3-beat preloader (used on mobile & offline — guaranteed 00% -> 100% never freezes!)
