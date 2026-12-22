@@ -1,5 +1,5 @@
 /**
- * بخش «برآورد قیمت». قیمت‌ها و متن‌ها در prices.js هستند؛ این فایل فقط رفتار است.
+ * بخش «برآورد قیمت». قیمت‌ها و متن‌ها در estimate-prices.js هستند؛ این فایل فقط رفتار است.
  * بدون کتابخانه و بدون حلقه دائمی، تا روی سیستم‌های ضعیف هم سبک بماند.
  */
 (function () {
@@ -224,7 +224,7 @@
       badge.hidden = !count;
       badge.textContent = num(count);
     });
-    $$(".est-panel").forEach((p) => (p.hidden = p.dataset.panel !== groupTab));
+    $$("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== groupTab));
 
     $$("[data-addon]").forEach((b) => {
       const id = b.dataset.addon;
@@ -397,18 +397,14 @@
     update(false);
   });
 
-  // وقتی قد این بخش عوض شود، بقیه سایت باید جای بخش‌ها را دوباره اندازه بگیرد
-  if ("ResizeObserver" in window) {
-    let height = 0;
-    let timer = 0;
-    new ResizeObserver(([entry]) => {
-      const next = Math.round(entry.contentRect.height);
-      if (height && Math.abs(next - height) > 4) {
-        clearTimeout(timer);
-        timer = setTimeout(() => window.dispatchEvent(new Event("resize")), 200);
-      }
-      height = next;
-    }).observe($(".est"));
+  // در موبایل، نوار قیمت و منوی پایین سایت روی هم نیفتند
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      ([entry]) => document.body.classList.toggle("in-estimate", entry.isIntersecting),
+      { rootMargin: "-40% 0px -40% 0px" }
+    ).observe(root);
+  } else {
+    document.body.classList.add("in-estimate");
   }
 
   // دکمه فا/EN سایت، زبان صفحه را عوض می‌کند

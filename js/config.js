@@ -4,7 +4,7 @@
  * ============================================================================
  * Edit all personal info, text, links, timeline items, and projects right here.
  * Both English ('en') and Persian ('fa') are supported out of the box.
- * Default language: 'en' (switchable anytime via the navbar toggle).
+ * Default language: 'fa' (switchable anytime via the navbar toggle).
  * ============================================================================
  */
 
@@ -14,8 +14,8 @@ window.KIAN_CONFIG = {
   brand: {
     wordmark: "Kianabarnak",
     fullName: "Kianabarnak",
-    portraitHero: "portrait-cutout.png",
-    portraitAbout: "portrait-cutout.png",
+    portraitHero: "assets/images/portrait-cutout.png",
+    portraitAbout: "assets/images/portrait-cutout.png",
   },
 
   contactInfo: {
@@ -119,7 +119,7 @@ window.KIAN_CONFIG = {
             status: "Live Production Website",
             isReal: true,
             year: "2026",
-            image: "project-euroturk.jpg",
+            image: "assets/images/project-euroturk.jpg",
             visualStyle: "editorial-web",
             tags: ["Full Website", "Bilingual FA/EN", "Comparison & Calculator", "AI Assistant"],
             description:
@@ -137,7 +137,7 @@ window.KIAN_CONFIG = {
             status: "Live Production Website",
             isReal: true,
             year: "2026",
-            image: "project-forsat.jpg",
+            image: "assets/images/project-forsat.jpg",
             visualStyle: "editorial-web",
             tags: ["Full Website", "Real Estate", "Citizenship Calculator", "Responsive UI"],
             description:
@@ -155,7 +155,7 @@ window.KIAN_CONFIG = {
             status: "Live Production Website",
             isReal: true,
             year: "2026",
-            image: "project-jarahabzar.jpg",
+            image: "assets/images/project-jarahabzar.jpg",
             visualStyle: "editorial-ui",
             tags: ["E-Commerce Store", "Medical Equipment", "Product Catalog", "Responsive UX"],
             description:
@@ -355,7 +355,7 @@ window.KIAN_CONFIG = {
             status: "پروژه واقعی · آنلاین",
             isReal: true,
             year: "2026",
-            image: "project-euroturk.jpg",
+            image: "assets/images/project-euroturk.jpg",
             visualStyle: "editorial-web",
             tags: ["پیاده‌سازی کامل سایت", "دوزبانه FA/EN", "مقایسه و ماشین‌حساب", "دستیار هوشمند AI"],
             description:
@@ -373,7 +373,7 @@ window.KIAN_CONFIG = {
             status: "پروژه واقعی · آنلاین",
             isReal: true,
             year: "2026",
-            image: "project-forsat.jpg",
+            image: "assets/images/project-forsat.jpg",
             visualStyle: "editorial-web",
             tags: ["پیاده‌سازی کامل سایت", "املاک استانبول", "ماشین‌حساب شهروندی", "طراحی واکنش‌گرا"],
             description:
@@ -391,7 +391,7 @@ window.KIAN_CONFIG = {
             status: "پروژه واقعی · آنلاین",
             isReal: true,
             year: "2026",
-            image: "project-jarahabzar.jpg",
+            image: "assets/images/project-jarahabzar.jpg",
             visualStyle: "editorial-ui",
             tags: ["فروشگاه اینترنتی", "تجهیزات پزشکی", "دسته‌بندی محصولات", "تجربه کاربری روان"],
             description:
@@ -507,6 +507,32 @@ window.KIAN_CONFIG = {
   // Every time you add a new item with a new `id`, the bell automatically lights up!
   // ==========================================================================
   updates: [
+    {
+      id: "upd-57",
+      version: "v5.7",
+      tag: { fa: "جدید", en: "NEW" },
+      date: { fa: "دی ۱۴۰۵", en: "December 2026" },
+      title: {
+        fa: "برآورد آنلاین قیمت سایت",
+        en: "Online Website Price Estimate",
+      },
+      summary: {
+        fa: "نوع سایت و امکانات را انتخاب کنید و همان لحظه ببینید ساخت آن حدوداً چقدر هزینه و زمان می‌برد.",
+        en: "Pick a type of site and its features, and see roughly what it costs and how long it takes.",
+      },
+      highlights: {
+        fa: [
+          "۱۹ نوع سایت در ۶ دسته و ۳۷ امکان قابل انتخاب",
+          "پیش‌نمایش زنده سایتی که می‌سازید",
+          "فرستادن خلاصه انتخاب‌ها به فرم سفارش",
+        ],
+        en: [
+          "19 types of site in 6 categories and 37 optional features",
+          "A live preview of the site you are putting together",
+          "Send your choices straight to the order form",
+        ],
+      },
+    },
     {
       id: "upd-52",
       version: "v5.2",

@@ -15,25 +15,24 @@
   </script>
 
   <!-- Preload transparent portrait cutout & brand logo for instant LCP -->
-  <link rel="preload" as="image" href="logo-ka-full.png" fetchpriority="high" />
-  <link rel="preload" as="image" href="portrait-cutout.png" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/logo-ka-full.png" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/images/portrait-cutout.webp" fetchpriority="high" />
 
-  <!-- Premium Typography: Satoshi & General Sans (Fontshare) + Vazirmatn & JetBrains Mono (Google Fonts) -->
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Vazirmatn & JetBrains Mono are served from this site; Satoshi & General Sans (Fontshare)
+       load without blocking the page, so it opens even where outside servers are unreachable -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/vazirmatn-arabic.woff2" crossorigin />
+  <link rel="stylesheet" href="css/fonts.css?v=56" />
   <link
     href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=general-sans@400,500,600,700&display=swap"
     rel="stylesheet"
-  />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
 
-  <link rel="icon" type="image/png" href="logo-ka-mark.png" />
-  <link rel="stylesheet" href="styles.css?v=55" />
-  <link rel="stylesheet" href="estimate/estimate.css?v=1" />
+  <link rel="icon" type="image/png" href="assets/images/logo-ka-mark.png" />
+  <link rel="stylesheet" href="css/styles.css?v=56" />
+  <link rel="stylesheet" href="css/estimate.css?v=57" />
+  <noscript><style>.preloader { display: none !important; } html { overflow-y: auto !important; }</style></noscript>
 </head>
 <body class="is-loading">
   <!-- GPU-Accelerated Top Scroll Progress Beam -->
@@ -60,16 +59,19 @@
     <div class="side-glow side-glow--left"></div>
     <div class="side-glow side-glow--right"></div>
     <div class="wide-portrait-3d" id="widePortrait3D">
-      <img
-        src="portrait-cutout.png"
-        alt="Kianabarnak — Website Developer Portrait"
-        class="wide-portrait-img"
-        id="heroPortraitImg"
-        width="1360"
-        height="766"
-        decoding="async"
-        fetchpriority="high"
-      />
+      <picture style="display: contents">
+        <source srcset="assets/images/portrait-cutout.webp" type="image/webp" />
+        <img
+          src="assets/images/portrait-cutout.png"
+          alt="Kianabarnak — Website Developer Portrait"
+          class="wide-portrait-img"
+          id="heroPortraitImg"
+          width="1360"
+          height="766"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </picture>
       <div class="wide-portrait-fade"></div>
     </div>
   </div>
@@ -80,7 +82,7 @@
     <div class="preloader__inner">
       <div class="preloader__logo-stage">
         <img
-          src="logo-ka-full.png"
+          src="assets/images/logo-ka-full.png"
           alt="k/a_ KianAbarnak"
           class="ka-logo-img ka-logo-img--preloader"
           width="560"
@@ -103,7 +105,7 @@
   <header class="navbar" id="navbar">
     <div class="navbar__inner container">
       <a href="#home" class="brand-mark brand-mark--ka" id="brandKaLogo" aria-label="Kianabarnak Home">
-        <img src="logo-ka-mark.png" alt="k/a_" class="ka-logo-img ka-logo-img--nav" width="320" height="170" decoding="async" />
+        <img src="assets/images/logo-ka-mark.png" alt="k/a_" class="ka-logo-img ka-logo-img--nav" width="320" height="170" decoding="async" />
         <span class="brand-mark__text">Kianabarnak</span>
       </a>
 
@@ -196,7 +198,7 @@
     <div class="mobile-drawer__panel" role="dialog" aria-label="Mobile Navigation Menu">
       <div class="mobile-drawer__header">
         <a href="#home" class="brand-mark brand-mark--ka mobile-drawer__brand">
-          <img src="logo-ka-mark.png" alt="k/a_" class="ka-logo-img ka-logo-img--nav" width="320" height="170" decoding="async" />
+          <img src="assets/images/logo-ka-mark.png" alt="k/a_" class="ka-logo-img ka-logo-img--nav" width="320" height="170" decoding="async" />
           <span class="brand-mark__text">Kianabarnak</span>
         </a>
         <button type="button" class="mobile-drawer__close" id="mobileCloseBtn" aria-label="Close Menu">
@@ -342,15 +344,18 @@
 
       <!-- Mobile Wide Portrait Frame (true transparent cutout over unified 3D background!) -->
       <div class="hero__mobile-wide-portrait" aria-hidden="true">
-        <img
-          src="portrait-cutout.png"
-          alt="Kianabarnak"
-          class="hero__mobile-wide-img"
-          width="1360"
-          height="766"
-          decoding="async"
-          fetchpriority="high"
-        />
+        <picture style="display: contents">
+          <source srcset="assets/images/portrait-cutout.webp" type="image/webp" />
+          <img
+            src="assets/images/portrait-cutout.png"
+            alt="Kianabarnak"
+            class="hero__mobile-wide-img"
+            width="1360"
+            height="766"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
         <div class="hero__mobile-wide-fade"></div>
       </div>
 
@@ -747,7 +752,7 @@
     </section>
 
     <!-- ============================================================
-         SECTION 6: PRICE ESTIMATE (prices & texts: estimate/prices.js)
+         SECTION 6: PRICE ESTIMATE (prices & texts: js/estimate-prices.js)
     ============================================================ -->
     <section class="section estimate" id="estimate">
       <div class="container">
@@ -1022,7 +1027,7 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <a href="#home" class="brand-mark brand-mark--ka">
-          <img src="logo-ka-mark.png" alt="k/a_" class="ka-logo-img ka-logo-img--footer" width="320" height="170" decoding="async" loading="lazy" />
+          <img src="assets/images/logo-ka-mark.png" alt="k/a_" class="ka-logo-img ka-logo-img--footer" width="320" height="170" decoding="async" loading="lazy" />
           <span class="brand-mark__text">Kianabarnak</span>
         </a>
         <p class="footer__tagline" data-i18n="footer.tagline">Kianabarnak — برنامه‌نویس و سازنده کامل وب‌سایت</p>
@@ -1130,12 +1135,39 @@
       }
     }, 3200);
   </script>
-  <!-- GSAP & ScrollTrigger (with graceful native fallback in app.js if offline) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="config.js?v=56" defer></script>
-  <script src="estimate/prices.js?v=1" defer></script>
-  <script src="app.js?v=56" defer></script>
-  <script src="estimate/estimate.js?v=1" defer></script>
+  <!-- GSAP drives the desktop entrance only; touch devices use the native path and skip the download -->
+  <script>
+    if (!window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+      ["gsap.min.js", "ScrollTrigger.min.js"].forEach(function (file) {
+        document.write('<script src="js/vendor/' + file + '" defer><\/script>');
+      });
+    }
+  </script>
+
+  <!-- Plain scripts sharing one scope, so the site also opens straight from disk. Order matters. -->
+  <script src="js/config.js?v=57" defer></script>
+  <script src="js/estimate-prices.js?v=57" defer></script>
+  <script src="js/environment.js?v=56" defer></script>
+  <script src="js/icons.js?v=56" defer></script>
+  <script src="js/language.js?v=56" defer></script>
+  <script src="js/coverflow.js?v=56" defer></script>
+  <script src="js/sections.js?v=56" defer></script>
+  <script src="js/lock.js?v=56" defer></script>
+  <script src="js/skills-timeline.js?v=56" defer></script>
+  <script src="js/project-modal.js?v=56" defer></script>
+  <script src="js/navigation.js?v=57" defer></script>
+  <script src="js/contact.js?v=56" defer></script>
+  <script src="js/estimate.js?v=57" defer></script>
+  <script src="js/likes.js?v=56" defer></script>
+  <script src="js/cursor.js?v=56" defer></script>
+  <script src="js/entrance.js?v=56" defer></script>
+  <script src="js/tilt.js?v=56" defer></script>
+  <script src="js/background.js?v=56" defer></script>
+  <script src="js/code-terminal.js?v=56" defer></script>
+  <script src="js/eyes.js?v=56" defer></script>
+  <script src="js/protection.js?v=56" defer></script>
+  <script src="js/playground.js?v=56" defer></script>
+  <script src="js/notifications.js?v=56" defer></script>
+  <script src="js/main.js?v=56" defer></script>
 </body>
 </html>

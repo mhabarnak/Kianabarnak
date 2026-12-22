@@ -268,7 +268,7 @@ window.KIAN_ESTIMATE = {
       included: "داخل قیمت",
       free: "بدون هزینه",
       unit: "میلیون تومان",
-      unitShort: "م",
+      unitShort: "میلیون",
       total: "برآورد هزینه",
       between: "معمولاً بین {a} تا {b} میلیون",
       time: "زمان ساخت",
