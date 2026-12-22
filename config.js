@@ -233,7 +233,7 @@ window.KIAN_CONFIG = {
         ],
       },
       contact: {
-        index: "05",
+        index: "06",
         label: "CONTACT",
         headlineTop: "Let's build",
         headlineBottom: "something great",
@@ -469,7 +469,7 @@ window.KIAN_CONFIG = {
         ],
       },
       contact: {
-        index: "05",
+        index: "06",
         label: "ارتباط با من",
         headlineTop: "بیایید چیزی",
         headlineBottom: "فوق‌العاده بسازیم",

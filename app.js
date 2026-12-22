@@ -949,7 +949,7 @@
   const wideStageEl = document.getElementById("widePortraitStage");
   const timelineEl = document.getElementById("timelineContainer");
   const timelineProgressEl = document.getElementById("timelineProgress");
-  const sections = ["home", "about", "projects", "skills", "journey", "contact"]
+  const sections = ["home", "about", "projects", "skills", "journey", "estimate", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
