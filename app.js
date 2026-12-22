@@ -559,6 +559,8 @@
     const cfCaption = document.getElementById("coverflowChestCaption");
     const cfFooterCap = document.getElementById("coverflowCaption");
     const cfDots = document.getElementById("heroSliderDots");
+    const cfLockCode = document.getElementById("coverflowLockCode");
+    const CF_CMD = "unlock(projects)";
 
     let cfTargetP = 0;
     let cfSmoothP = 0;
@@ -568,8 +570,13 @@
 
     function applyCoverflowChestFrame(p) {
       if (!cfStage || !cfTrack) return;
-      // Lid opens smoothly between p = 0.08 -> 0.30
-      const lidOpen = easeOutCubic(clamp01((p - 0.08) / 0.22));
+      // Live character-by-character typing of "unlock(projects)" as user scrolls (p = 0.00 -> 0.22)!
+      if (cfLockCode) {
+        const typedLen = p <= 0.01 ? 0 : Math.min(CF_CMD.length, Math.ceil(clamp01(p / 0.22) * CF_CMD.length));
+        cfLockCode.textContent = typedLen === 0 ? "locked" : CF_CMD.slice(0, typedLen);
+      }
+      // Shackle pops open smoothly once code finishes typing (p = 0.14 -> 0.32)!
+      const lidOpen = easeOutCubic(clamp01((p - 0.14) / 0.18));
       cfStage.style.setProperty("--chest-open", lidOpen.toFixed(4));
       cfStage.classList.toggle("is-open", lidOpen > 0.15);
 
@@ -639,16 +646,16 @@
       if (cfCaption) {
         if (revealedCount === 0) {
           cfCaption.textContent = currentLang === "fa"
-            ? "برای باز شدن صندوقچه به پایین اسکرول کنید ↓"
-            : "Scroll down to open the treasure chest ↓";
+            ? "برای باز شدن قفل پروژه‌ها به پایین اسکرول کنید ↓"
+            : "Scroll down to unlock projects ↓";
         } else if (revealedCount < n) {
           cfCaption.textContent = currentLang === "fa"
-            ? `ادامه اسکرول... (${revealedCount} از ${n} پروژه بیرون آمد) ↓`
-            : `Keep scrolling... (${revealedCount} of ${n} projects revealed) ↓`;
+            ? `قفل باز شد! ادامه اسکرول... (${revealedCount} از ${n} پروژه) ↓`
+            : `Unlocked! Keep scrolling... (${revealedCount} of ${n}) ↓`;
         } else {
           cfCaption.textContent = currentLang === "fa"
-            ? "همه پروژه‌ها چیده شدند — برای بازپخش کلیک کنید ↻"
-            : "All projects revealed — click chest to replay ↻";
+            ? "همه پروژه‌ها باز شدند — برای بازپخش روی قفل کلیک کنید ↻"
+            : "All projects unlocked — click lock to replay ↻";
         }
       }
     }
@@ -659,6 +666,8 @@
     const projBtn = document.getElementById("projectsChestBtn");
     const projGrid = document.getElementById("projectsGrid");
     const projCaption = document.getElementById("projectsChestCaption");
+    const projLockCode = document.getElementById("projectsLockCode");
+    const PROJ_CMD = "deploy(portfolio)";
 
     let projTargetP = 0;
     let projSmoothP = 0;
@@ -668,7 +677,11 @@
 
     function applyProjectsChestFrame(p) {
       if (!projStage || !projGrid) return;
-      const lidOpen = easeOutCubic(clamp01((p - 0.08) / 0.22));
+      if (projLockCode) {
+        const typedLen = p <= 0.01 ? 0 : Math.min(PROJ_CMD.length, Math.ceil(clamp01(p / 0.22) * PROJ_CMD.length));
+        projLockCode.textContent = typedLen === 0 ? "locked" : PROJ_CMD.slice(0, typedLen);
+      }
+      const lidOpen = easeOutCubic(clamp01((p - 0.14) / 0.18));
       projStage.style.setProperty("--chest-open", lidOpen.toFixed(4));
       projStage.classList.toggle("is-open", lidOpen > 0.15);
 
@@ -724,16 +737,16 @@
       if (projCaption) {
         if (revealedCount === 0) {
           projCaption.textContent = currentLang === "fa"
-            ? "برای باز شدن صندوقچه به پایین اسکرول کنید ↓"
-            : "Scroll down to open the treasure chest ↓";
+            ? "برای باز شدن قفل نمونه‌کارها به پایین اسکرول کنید ↓"
+            : "Scroll down to unlock portfolio ↓";
         } else if (revealedCount < n) {
           projCaption.textContent = currentLang === "fa"
-            ? `ادامه اسکرول... (${revealedCount} از ${n} پروژه بیرون آمد) ↓`
-            : `Keep scrolling... (${revealedCount} of ${n} projects revealed) ↓`;
+            ? `قفل باز شد! ادامه اسکرول... (${revealedCount} از ${n} پروژه) ↓`
+            : `Unlocked! Keep scrolling... (${revealedCount} of ${n}) ↓`;
         } else {
           projCaption.textContent = currentLang === "fa"
-            ? "همه پروژه‌ها چیده شدند — برای بازپخش کلیک کنید ↻"
-            : "All projects revealed — click chest to replay ↻";
+            ? "همه پروژه‌ها باز شدند — برای بازپخش روی قفل کلیک کنید ↻"
+            : "All projects unlocked — click lock to replay ↻";
         }
       }
     }

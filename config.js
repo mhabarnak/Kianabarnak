@@ -508,6 +508,32 @@ window.KIAN_CONFIG = {
   // ==========================================================================
   updates: [
     {
+      id: "upd-44",
+      version: "v4.4",
+      tag: { fa: "جدید", en: "NEW" },
+      date: { fa: "آخرین آپدیت", en: "Latest Release" },
+      title: {
+        fa: "قفل کدنویسی سه‌بعدی </> با دستور زنده unlock(projects)",
+        en: "3D </> Developer Padlock with Live unlock(projects)",
+      },
+      summary: {
+        fa: "جایگزینی صندوقچه‌ها با قفل فولادی و سایبری مخصوص برنامه‌نویسان: با اسکرول، دستور unlock(projects) و deploy(portfolio) زنده تایپ می‌شود، قفل باز می‌شود و پروژه‌ها یکی‌یکی رونمایی می‌شوند.",
+        en: "Replaced chests with brushed-steel & cyber </> developer padlocks: scrolling live-types unlock(projects) & deploy(portfolio), pops the chrome shackle open, and launches each project into place.",
+      },
+      highlights: {
+        fa: [
+          "قفل سه‌بعدی کروم و تیتانیوم با نماد حکاکی‌شده نورانی </>",
+          "تایپ زنده دستور unlock(projects) و deploy(portfolio) همگام با اسکرول",
+          "حلقه‌های انرژی قرمز، کدهای معلق پس‌زمینه و توقف چسبنده در دسکتاپ و گوشی",
+        ],
+        en: [
+          "3D chrome-steel padlock with glowing carved </> emblem",
+          "Live scroll-synced terminal typing of unlock(projects) & deploy(portfolio)",
+          "Concentric crimson energy rings & smooth one-way sticky reveal",
+        ],
+      },
+    },
+    {
       id: "upd-39",
       version: "v3.9",
       tag: { fa: "جدید", en: "NEW" },
