@@ -752,14 +752,9 @@
 
       if (projRunway && !projManualReplay && !projLockedOpen) {
         const rect = projRunway.getBoundingClientRect();
-        let computed = 0;
-        if (window.innerWidth > 960) {
-          const scrollable = Math.max(1, projRunway.offsetHeight - vh);
-          computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
-        } else {
-          computed = rect.top > vh * 0.24 ? 0 : clamp01((vh * 0.24 - rect.top) / (vh * 0.85));
-        }
-        // Strictly one-way latch: never closes back up while scrolling!
+        const scrollable = Math.max(1, projRunway.offsetHeight - vh);
+        // Identical sticky docking on BOTH desktop and mobile!
+        const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
         if (computed > projTargetP) projTargetP = computed;
       }
     }
@@ -1368,7 +1363,7 @@
       return;
     }
 
-    if (hasGSAP) {
+    if (hasGSAP && !isTouchDevice) {
       const gsap = window.gsap;
       if (window.ScrollTrigger) {
         gsap.registerPlugin(window.ScrollTrigger);
@@ -1533,11 +1528,19 @@
           "-=0.55"
         );
     } else {
-      // Graceful native fallback if GSAP CDN is offline
+      // Rock-solid native 3-beat preloader (used on mobile & offline — guaranteed 00% -> 100% never freezes!)
+      const glow = document.querySelector(".preloader__glow");
+      if (glow) {
+        glow.style.transition = "opacity 0.7s ease, transform 0.7s ease";
+        requestAnimationFrame(() => {
+          glow.style.opacity = "1";
+          glow.style.transform = "scale(1)";
+        });
+      }
       const seq = [
-        { sel: ".preloader__logo-stage", delay: 0 },
-        { sel: ".preloader__word", delay: 320 },
-        { sel: ".preloader__welcome", delay: 620 },
+        { sel: ".preloader__logo-stage", delay: 40 },
+        { sel: ".preloader__word", delay: 360 },
+        { sel: ".preloader__welcome", delay: 680 },
       ];
       seq.forEach(({ sel, delay }) => {
         const el = document.querySelector(sel);
@@ -1549,15 +1552,23 @@
         }, delay);
       });
       if (preloaderBar) {
-        preloaderBar.style.transition = "width 1.1s ease";
-        setTimeout(() => (preloaderBar.style.width = "100%"), 300);
+        preloaderBar.style.transition = "width 1.15s cubic-bezier(0.22, 1, 0.36, 1)";
+        setTimeout(() => (preloaderBar.style.width = "100%"), 320);
       }
-      if (preloaderPercent) preloaderPercent.textContent = "100";
+      const pctStart = performance.now() + 320;
+      function tickPct(now) {
+        const prog = Math.max(0, Math.min(1, (now - pctStart) / 1150));
+        if (preloaderPercent) {
+          preloaderPercent.textContent = String(Math.round(prog * 100)).padStart(2, "0");
+        }
+        if (prog < 1) requestAnimationFrame(tickPct);
+      }
+      requestAnimationFrame(tickPct);
       setTimeout(() => {
         preloader?.classList.add("is-done");
         document.body.classList.remove("is-loading");
         initNativeScrollReveals();
-      }, 1550);
+      }, 1750);
     }
   }
 
@@ -2361,9 +2372,8 @@
   // --------------------------------------------------------------------------
   // Luxury Notification Bell & Chronological Site Changelog Panel
   // --------------------------------------------------------------------------
-  const NOTIF_SEEN_KEY = "kianabarnak_seen_notif_id";
-
   function renderNotifications() {
+    const NOTIF_SEEN_KEY = "kianabarnak_seen_notif_id";
     const listEl = document.getElementById("notifPanelList");
     const titleEl = document.getElementById("notifPanelTitle");
     const verEl = document.getElementById("notifLatestVer");
@@ -2423,6 +2433,7 @@
   }
 
   function initNotificationsPanel() {
+    const NOTIF_SEEN_KEY = "kianabarnak_seen_notif_id";
     const wrap = document.getElementById("notifWrap");
     const bellBtn = document.getElementById("notifBellBtn");
     const panel = document.getElementById("notifPanel");

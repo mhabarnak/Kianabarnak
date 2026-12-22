@@ -27,7 +27,7 @@
   />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' rx='14' fill='%2308080a'/%3E%3Cpath d='M12 10h13v22l12-12h15v10h-9v6h-6v6h-6v5h10l9 9v-8c0-10 7-17 18-17h18c9 0 15 6 15 16v17H86v-3c-4 3-9 4-15 4H50L33 48v16H12V10zm63 32c-4 0-7 2-7 5s3 5 7 5h11V42H75z' fill='%23ff0b32'/%3E%3Crect x='95' y='54' width='16' height='8' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=40" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 </head>
 <body class="is-loading">
   <!-- GPU-Accelerated Top Scroll Progress Beam -->
@@ -410,26 +410,18 @@
               <span class="chest-lid-wrap" aria-hidden="true">
                 <svg class="chest-svg chest-svg--lid" viewBox="0 0 240 92" fill="none">
                   <defs>
-                    <filter id="forgedGrain" x="-5%" y="-5%" width="110%" height="110%">
-                      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="7" result="noise"/>
-                      <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
-                      <feComponentTransfer in="mono" result="soft">
-                        <feFuncA type="linear" slope="0.14"/>
-                      </feComponentTransfer>
-                      <feBlend in="SourceGraphic" in2="soft" mode="overlay"/>
-                    </filter>
                     <linearGradient id="royalWoodLid" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#35262b" />
-                      <stop offset="32%" stop-color="#1e1519" />
-                      <stop offset="72%" stop-color="#110b0e" />
-                      <stop offset="100%" stop-color="#080507" />
+                      <stop offset="0%" stop-color="#422a24" />
+                      <stop offset="32%" stop-color="#271715" />
+                      <stop offset="72%" stop-color="#140b0b" />
+                      <stop offset="100%" stop-color="#090506" />
                     </linearGradient>
                     <linearGradient id="royalMetal" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stop-color="#1d1d24" />
-                      <stop offset="28%" stop-color="#585868" />
-                      <stop offset="52%" stop-color="#8b8ba0" />
-                      <stop offset="75%" stop-color="#383844" />
-                      <stop offset="100%" stop-color="#14141a" />
+                      <stop offset="0%" stop-color="#3a2a1d" />
+                      <stop offset="28%" stop-color="#9e7a52" />
+                      <stop offset="52%" stop-color="#dfc093" />
+                      <stop offset="76%" stop-color="#6b4e33" />
+                      <stop offset="100%" stop-color="#241911" />
                     </linearGradient>
                     <linearGradient id="royalGoldTrim" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stop-color="#ff6b7f" />
@@ -437,13 +429,13 @@
                       <stop offset="100%" stop-color="#6b0412" />
                     </linearGradient>
                     <radialGradient id="lidSpec" cx="50%" cy="18%" r="55%">
-                      <stop offset="0%" stop-color="rgba(255,255,255,0.28)" />
+                      <stop offset="0%" stop-color="rgba(255,235,205,0.28)" />
                       <stop offset="55%" stop-color="rgba(229,9,37,0.08)" />
                       <stop offset="100%" stop-color="rgba(255,255,255,0)" />
                     </radialGradient>
                   </defs>
-                  <!-- Main Arched Dome Shell (Textured) -->
-                  <path filter="url(#forgedGrain)" d="M24 84 L16 56 C18 22 52 8 120 8 C188 8 222 22 224 56 L216 84 Z" fill="url(#royalWoodLid)" stroke="#4c4756" stroke-width="1.8"/>
+                  <!-- Main Arched Dome Shell (Seamless Transparent Silhouette) -->
+                  <path d="M24 84 L16 56 C18 22 52 8 120 8 C188 8 222 22 224 56 L216 84 Z" fill="url(#royalWoodLid)" stroke="#7a5b3e" stroke-width="1.6"/>
                   <!-- Horizontal Plank Grooves -->
                   <path d="M22 36 Q120 26 218 36" stroke="rgba(0,0,0,0.65)" stroke-width="2"/>
                   <path d="M22 38 Q120 28 218 38" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
@@ -478,16 +470,16 @@
                 <svg class="chest-svg chest-svg--base" viewBox="0 0 240 94" fill="none">
                   <defs>
                     <linearGradient id="royalWoodBase" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#22171c" />
-                      <stop offset="48%" stop-color="#130d10" />
-                      <stop offset="100%" stop-color="#070507" />
+                      <stop offset="0%" stop-color="#2c1a17" />
+                      <stop offset="48%" stop-color="#170d0c" />
+                      <stop offset="100%" stop-color="#090506" />
                     </linearGradient>
                     <linearGradient id="royalMetalB" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stop-color="#1a1a22" />
-                      <stop offset="30%" stop-color="#5a5a6c" />
-                      <stop offset="52%" stop-color="#87879c" />
-                      <stop offset="76%" stop-color="#32323e" />
-                      <stop offset="100%" stop-color="#111116" />
+                      <stop offset="0%" stop-color="#36261a" />
+                      <stop offset="30%" stop-color="#9c7750" />
+                      <stop offset="52%" stop-color="#dec092" />
+                      <stop offset="76%" stop-color="#63482f" />
+                      <stop offset="100%" stop-color="#211710" />
                     </linearGradient>
                     <radialGradient id="rubyGem" cx="42%" cy="35%" r="60%">
                       <stop offset="0%" stop-color="#ffb3be" />
@@ -496,11 +488,11 @@
                       <stop offset="100%" stop-color="#3d0009" />
                     </radialGradient>
                   </defs>
-                  <!-- Side Forged Carrying Rings -->
-                  <ellipse cx="14" cy="44" rx="8" ry="13" stroke="#646478" stroke-width="3.6" fill="none"/>
-                  <ellipse cx="226" cy="44" rx="8" ry="13" stroke="#646478" stroke-width="3.6" fill="none"/>
-                  <!-- Perspective Trapezoid Body (Textured) -->
-                  <path filter="url(#forgedGrain)" d="M18 4 L222 4 L212 84 C211 88 207 90 202 90 L38 90 C33 90 29 88 28 84 Z" fill="url(#royalWoodBase)" stroke="#484354" stroke-width="1.8"/>
+                  <!-- Side Forged Bronze Carrying Rings -->
+                  <ellipse cx="14" cy="44" rx="8" ry="13" stroke="#b08b60" stroke-width="3.6" fill="none"/>
+                  <ellipse cx="226" cy="44" rx="8" ry="13" stroke="#b08b60" stroke-width="3.6" fill="none"/>
+                  <!-- Perspective Trapezoid Body (Seamless Transparent Silhouette) -->
+                  <path d="M18 4 L222 4 L212 84 C211 88 207 90 202 90 L38 90 C33 90 29 88 28 84 Z" fill="url(#royalWoodBase)" stroke="#75563b" stroke-width="1.6"/>
                   <!-- Subtle Recessed Panels -->
                   <path d="M22 30 L218 30" stroke="rgba(0,0,0,0.7)" stroke-width="2"/>
                   <path d="M25 58 L215 58" stroke="rgba(0,0,0,0.75)" stroke-width="2"/>
@@ -658,16 +650,21 @@
                 <span class="chest-lid-wrap" aria-hidden="true">
                   <svg class="chest-svg chest-svg--lid" viewBox="0 0 250 86" fill="none">
                     <defs>
+                      <pattern id="carbonWeave" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                        <rect width="8" height="8" fill="#151822"/>
+                        <rect width="4" height="4" fill="#1d2230"/>
+                        <rect x="4" y="4" width="4" height="4" fill="#1d2230"/>
+                      </pattern>
                       <linearGradient id="vaultTiLid" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#3c4050" />
-                        <stop offset="30%" stop-color="#222530" />
-                        <stop offset="72%" stop-color="#12141b" />
-                        <stop offset="100%" stop-color="#090a0e" />
+                        <stop offset="0%" stop-color="#4b5166" />
+                        <stop offset="32%" stop-color="#252938" />
+                        <stop offset="74%" stop-color="#12151f" />
+                        <stop offset="100%" stop-color="#090b10" />
                       </linearGradient>
                       <linearGradient id="vaultPlate" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#555a70" />
-                        <stop offset="50%" stop-color="#262936" />
-                        <stop offset="100%" stop-color="#11131a" />
+                        <stop offset="0%" stop-color="#69718c" />
+                        <stop offset="50%" stop-color="#2b3042" />
+                        <stop offset="100%" stop-color="#12151f" />
                       </linearGradient>
                       <linearGradient id="vaultLaser" x1="0" y1="0" x2="1" y2="0">
                         <stop offset="0%" stop-color="rgba(229,9,37,0)" />
@@ -677,8 +674,9 @@
                         <stop offset="100%" stop-color="rgba(229,9,37,0)" />
                       </linearGradient>
                     </defs>
-                    <!-- Hexagonal Chamfered Upper Armor Shell -->
-                    <polygon points="34,12 216,12 238,44 234,78 16,78 12,44" fill="url(#vaultTiLid)" stroke="#52576b" stroke-width="1.6"/>
+                    <!-- Hexagonal Chamfered Upper Armor Shell (Carbon-Weave + Brushed Steel) -->
+                    <polygon points="34,12 216,12 238,44 234,78 16,78 12,44" fill="url(#carbonWeave)" stroke="#636b85" stroke-width="1.6"/>
+                    <polygon points="34,12 216,12 238,44 234,78 16,78 12,44" fill="url(#vaultTiLid)" opacity="0.62"/>
                     <!-- Top Machined Bevel Facet -->
                     <polygon points="44,15 206,15 220,38 30,38" fill="url(#vaultPlate)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
                     <!-- Center Armored Spine -->
@@ -1099,10 +1097,20 @@
     </div>
   </div>
 
+  <!-- Failsafe Preloader Guard: guarantees preloader NEVER freezes on any mobile browser -->
+  <script>
+    setTimeout(function () {
+      var p = document.getElementById("preloader");
+      if (p && !p.classList.contains("is-done")) {
+        p.classList.add("is-done");
+        document.body.classList.remove("is-loading");
+      }
+    }, 3200);
+  </script>
   <!-- GSAP & ScrollTrigger (with graceful native fallback in app.js if offline) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="config.js?v=40" defer></script>
-  <script src="app.js?v=40" defer></script>
+  <script src="config.js?v=41" defer></script>
+  <script src="app.js?v=41" defer></script>
 </body>
 </html>

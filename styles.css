@@ -6269,19 +6269,32 @@ html[lang="fa"] .hero__headline {
 }
 
 @media (max-width: 960px) {
+  /* Keep Chest #2 Sticky on Mobile too — identical docking & scroll-unboxing to Chest #1! */
   .projects-chest-runway {
-    min-height: auto;
-    overflow: visible;
+    min-height: 210vh;
+    overflow: clip;
   }
 
   .projects-chest-sticky {
-    position: relative;
-    top: 0;
-    min-height: auto;
+    position: sticky;
+    top: 64px;
+    min-height: calc(100vh - 76px);
+    justify-content: flex-start;
+    padding-top: 8px;
   }
 
   .projects-grid--theatre {
     grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .projects-grid--theatre .project-card__visual {
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .projects-grid--theatre .project-card__body {
+    padding: 12px 14px !important;
+    gap: 6px !important;
   }
 }
 
