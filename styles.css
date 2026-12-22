@@ -6589,7 +6589,7 @@ html[lang="fa"] .hero__headline {
    ============================================================================ */
 .featured-slider-band {
   position: relative;
-  min-height: 138vh;
+  min-height: 220vh;
   padding-block: clamp(28px, 3.5vw, 52px);
   overflow-x: clip;
   overflow-y: visible;
@@ -6726,7 +6726,7 @@ html[lang="fa"] .hero__headline {
 
 @media (max-width: 640px) {
   .featured-slider-band {
-    min-height: 145vh;
+    min-height: 210vh;
   }
 
   .chest-theatre-sticky {

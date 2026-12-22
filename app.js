@@ -577,13 +577,13 @@
 
     function applyCoverflowChestFrame(p) {
       if (!cfStage || !cfTrack) return;
-      // Live character-by-character typing of "unlock(projects)" as user scrolls (p = 0.00 -> 0.22)!
+      // Phase 1 (0.00 -> 0.22): Slow letter-by-letter typing of "unlock(projects)" + brief pause!
       if (cfLockCode) {
-        const typedLen = p <= 0.01 ? 0 : Math.min(CF_CMD.length, Math.ceil(clamp01(p / 0.22) * CF_CMD.length));
+        const typedLen = p <= 0.01 ? 0 : Math.min(CF_CMD.length, Math.ceil(clamp01(p / 0.2) * CF_CMD.length));
         cfLockCode.textContent = typedLen === 0 ? "locked" : CF_CMD.slice(0, typedLen);
       }
-      // Shackle pops open smoothly once code finishes typing (p = 0.14 -> 0.32)!
-      const lidOpen = easeOutCubic(clamp01((p - 0.14) / 0.18));
+      // Phase 2 (0.22 -> 0.38): Brief pause after typing, then slow dramatic chrome shackle pop!
+      const lidOpen = easeOutCubic(clamp01((p - 0.22) / 0.16));
       cfStage.style.setProperty("--chest-open", lidOpen.toFixed(4));
       cfStage.classList.toggle("is-open", lidOpen > 0.15);
 
@@ -603,10 +603,10 @@
         coverflowChestReady = false;
         cfTrack.classList.remove("is-awaiting-chest");
         cards.forEach((card, i) => {
-          // Strict non-overlapping one-by-one reveal windows:
-          // Card 0: 0.36->0.56 | Card 1: 0.56->0.76 | Card 2: 0.76->0.96
-          const start = 0.36 + (i * 0.6) / n;
-          const span = 0.6 / n;
+          // Distinct breathing pause after lock opens, then slow one-by-one card windows:
+          // Card 0: 0.42->0.59 | Card 1: 0.60->0.77 | Card 2: 0.78->0.95
+          const start = 0.42 + (i * 0.54) / n;
+          const span = 0.51 / n;
           const localRaw = clamp01((p - start) / span);
           const t = easeOutCubic(localRaw);
 
@@ -683,7 +683,7 @@
         const rect = band.getBoundingClientRect();
         const scrollable = Math.max(1, band.offsetHeight - vh);
         const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
-        const snapped = computed >= 0.85 ? 1 : computed;
+        const snapped = computed >= 0.96 ? 1 : computed;
         if (snapped > cfTargetP) cfTargetP = snapped;
       }
     }
@@ -719,9 +719,9 @@
       computeScrollTargets();
       if (!cfManualReplay) {
         const diffCf = cfTargetP - cfSmoothP;
-        if (Math.abs(diffCf) > 0.001) {
-          // Rate-limited cinema pace: even fast scroll reveals lock -> card 1 -> card 2 -> card 3 smoothly one by one!
-          const step = Math.sign(diffCf) * Math.min(Math.abs(diffCf) * 0.085, 0.0135);
+        if (Math.abs(diffCf) > 0.0008) {
+          // Slow, velvety cinema speed: deliberate pause on lock + unhurried one-by-one card reveals!
+          const step = Math.sign(diffCf) * Math.min(Math.abs(diffCf) * 0.045, 0.0055);
           cfSmoothP = clamp01(cfSmoothP + step);
           applyCoverflowChestFrame(cfSmoothP);
           chestRafId = requestAnimationFrame(tickChests);
