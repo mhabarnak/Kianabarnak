@@ -270,6 +270,7 @@
   function updateCoverflowLayout(dragOffsetPx = 0) {
     const stage = document.getElementById("heroSliderTrack");
     if (!stage || !coverflowItems.length) return;
+    if (!coverflowChestReady && dragOffsetPx === 0) return;
     const cards = stage.querySelectorAll(".cf-card");
     const n = cards.length;
     const isMobile = window.innerWidth <= 640;
@@ -461,8 +462,8 @@
 
     grid.innerHTML = filtered
       .map(
-        (proj, idx) => `
-      <article class="project-card is-entering" style="animation-delay:${(idx * 0.06).toFixed(2)}s" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="${proj.title}">
+        (proj) => `
+      <article class="project-card" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="${proj.title}">
         <div class="project-card__visual">
           <span class="project-card__badge ${proj.isReal ? "project-card__badge--live" : ""}">${proj.isReal ? proj.status : projectsData.placeholderBadge}</span>
           ${renderProjectVisualHtml(proj)}
@@ -686,15 +687,17 @@
           const localRaw = clamp01((p - start) / span);
           const t = easeOutCubic(localRaw);
 
-          const colOffset = (i - (n - 1) / 2) * (window.innerWidth > 960 ? 220 : 0);
+          const colOffset = (i - (n - 1) / 2) * (window.innerWidth > 960 ? 240 : 0);
           const curX = -colOffset * (1 - t);
-          const startY = -210;
-          const arcY = Math.sin(localRaw * Math.PI) * -75;
+          const startY = -235;
+          const arcY = Math.sin(localRaw * Math.PI) * -95;
           const curY = startY * (1 - t) + arcY;
-          const curSc = 0.14 + 0.86 * t;
-          const curRot = (i - 1) * 10 * (1 - t);
-          const curOp = localRaw <= 0.01 ? 0 : Math.min(1, localRaw * 2.2);
+          const curSc = 0.12 + 0.88 * t;
+          const curRot = (i - 1) * 12 * (1 - t);
+          const curOp = localRaw <= 0.01 ? 0 : Math.min(1, localRaw * 2.1);
 
+          card.style.transition = "none";
+          card.style.animation = "none";
           card.style.visibility = localRaw <= 0.01 ? "hidden" : "visible";
           card.style.opacity = curOp.toFixed(3);
           card.style.pointerEvents = localRaw > 0.85 ? "auto" : "none";
@@ -703,6 +706,8 @@
       } else if (!projectsChestOpened) {
         projectsChestOpened = true;
         cards.forEach((card) => {
+          card.style.transition = "";
+          card.style.animation = "";
           card.style.visibility = "visible";
           card.style.opacity = "";
           card.style.transform = "";
