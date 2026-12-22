@@ -1,0 +1,25 @@
+// Starts everything; must load last.
+"use strict";
+
+// --------------------------------------------------------------------------
+// Boot
+// --------------------------------------------------------------------------
+// Always start cleanly at the top on page load / refresh
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
+
+const fullNameEl = document.getElementById("preloaderFullName");
+if (fullNameEl && CFG.brand.fullName) fullNameEl.textContent = CFG.brand.fullName;
+
+renderLanguage(currentLang);
+renderCodeStatic();
+onScroll();
+initDesktopMotion();
+initHero3D();
+initPortrait3DStage();
+initCrimsonEyes();
+initProjectsChestObserver();
+initNotificationsPanel();
+initQuantumPlayground();
+document.querySelectorAll(".code-stage-card, .manifesto-block").forEach((el) => bindTilt(el, 7));
+runCinematicEntrance();
