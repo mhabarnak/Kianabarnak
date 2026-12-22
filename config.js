@@ -501,4 +501,113 @@ window.KIAN_CONFIG = {
       },
     },
   },
+
+  // ==========================================================================
+  // SITE UPDATES & CHANGELOG FEED (Editable — newest item first!)
+  // Every time you add a new item with a new `id`, the bell automatically lights up!
+  // ==========================================================================
+  updates: [
+    {
+      id: "upd-39",
+      version: "v3.9",
+      tag: { fa: "جدید", en: "NEW" },
+      date: { fa: "آخرین آپدیت", en: "Latest Release" },
+      title: {
+        fa: "پنل اعلانات و اطلاع‌رسانی زنده سایت",
+        en: "Live Site Notifications & Changelog Panel",
+      },
+      summary: {
+        fa: "زنگوله اعلانات به هدر سایت اضافه شد تا از این پس همه آپدیت‌ها، قابلیت‌های تازه و پروژه‌های جدید به صورت منظم و پشت سر هم اینجا اطلاع‌رسانی شوند.",
+        en: "Added a luxury notification bell and changelog drawer to the navbar so every new feature, visual upgrade, and project launch is announced chronologically.",
+      },
+      highlights: {
+        fa: [
+          "نمایش نشانگر هوشمند برای آپدیت‌های خوانده‌نشده",
+          "ثبت تاریخچه کامل تغییرات سایت به ترتیب از جدید به قدیم",
+          "مخفی شدن نشانگر پیش‌فرض ویندوز و نمایش کامل نشانگر اختصاصی سایت",
+        ],
+        en: [
+          "Smart unread indicator badge whenever a new update ships",
+          "Chronological history of all site improvements",
+          "Default OS pointer hidden so only the custom luxury cursor appears",
+        ],
+      },
+    },
+    {
+      id: "upd-38",
+      version: "v3.8",
+      tag: { fa: "گرافیک و تعامل", en: "3D & INTERACTION" },
+      date: { fa: "آپدیت اخیر", en: "Recent" },
+      title: {
+        fa: "صندوقچه‌های سه‌بعدی، لوگوی ka_ و دنیای تعاملی E = mc²",
+        en: "3D Treasure Chests, ka_ Brand Logo & E = mc² Playground",
+      },
+      summary: {
+        fa: "دو صندوقچه سه‌بعدی با طراحی کاملاً متفاوت (صندوقچه گنج سلطنتی + گاوصندوق تیتانیومی سایبری) برای رونمایی پروژه‌ها، همراه با لوگوی اختصاصی ka_ و المان‌های بازیگوش E = mc²، </> و چشم‌های هوشمند اضافه شد.",
+        en: "Launched two distinct 3D SVG chests (Royal Obsidian Chest + Armored Cyber Vault) for scroll-driven project reveals, alongside the new interactive ka_ logo and playable E = mc², </>, and tracking eyes.",
+      },
+      highlights: {
+        fa: [
+          "باز شدن آرام صندوقچه با اسکرول و قفل ماندن پس از رونمایی کامل",
+          "المان‌های معلق E = mc²، </>، مدار اتمی و چشم‌های قابل کشیدن و بازی",
+          "چیدمان بهینه‌شده و بدون همپوشانی در نسخه گوشی و دسکتاپ",
+        ],
+        en: [
+          "Smooth one-way scroll-driven unboxing that stays open once revealed",
+          "Draggable elastic E = mc², </>, atomic orbit, and playful eyes",
+          "Clean zero-overlap composition on both mobile and desktop",
+        ],
+      },
+    },
+    {
+      id: "upd-37",
+      version: "v3.7",
+      tag: { fa: "امکانات", en: "FEATURES" },
+      date: { fa: "آپدیت قبلی", en: "Earlier" },
+      title: {
+        fa: "صفحه لودینگ سینمایی ۳ مرحله‌ای و شمارنده جهانی لایک",
+        en: "3-Beat Cinematic Preloader & Global Shared Like Counter",
+      },
+      summary: {
+        fa: "لودینگ ورودی سایت با نمایش مرحله‌ای لوگوی ka_، نام kianabarnak و خوش‌آمدید بازطراحی شد و دکمه قلب فوتر به شمارنده جهانی همه بازدیدکنندگان متصل شد.",
+        en: "Redesigned the entrance preloader into a 3-beat ka_ sequence and upgraded the footer heart button into a live global shared like counter.",
+      },
+      highlights: {
+        fa: [
+          "موشن ۳ مرحله‌ای لوگو، نام برند و خوش‌آمدید با نوار لیزری قرمز",
+          "شمارنده اشتراکی لایک‌ها برای نمایش مجموع واقعی همه بازدیدکننده‌ها",
+        ],
+        en: [
+          "Staged ka_ logo, kianabarnak wordmark, and welcome beam animation",
+          "Shared global heart counter reflecting total likes from all visitors",
+        ],
+      },
+    },
+    {
+      id: "upd-35",
+      version: "v3.5",
+      tag: { fa: "نمونه‌کارها", en: "PORTFOLIO" },
+      date: { fa: "پروژه‌ها", en: "Projects" },
+      title: {
+        fa: "انتشار ۳ پروژه واقعی و زنده در نمایشگر سه‌بعدی",
+        en: "3 Live Real-World Projects in 3D Coverflow Showcase",
+      },
+      summary: {
+        fa: "سه وب‌سایت زنده EuroTurk Capital، فرصت استانبول و جراح ابزار غرب با پیش‌نمایش واقعی و قابلیت درگ نرم در سایت منتشر شدند.",
+        en: "Published EuroTurk Capital, Forsat Istanbul, and Jarah Abzar Gharb with live previews and silky drag-to-browse 3D cards.",
+      },
+      highlights: {
+        fa: [
+          "پلتفرم املاک و اقامت یونان — EuroTurk Capital",
+          "پلتفرم جامع اقامت و املاک ترکیه — فرصت استانبول",
+          "فروشگاه تخصصی تجهیزات — جراح ابزار غرب",
+        ],
+        en: [
+          "Greece Residency & Real Estate — EuroTurk Capital",
+          "Turkey Residency & Property — Forsat Istanbul",
+          "Specialized E-Commerce Store — Jarah Abzar Gharb",
+        ],
+      },
+    },
+  ],
 };
