@@ -14,33 +14,17 @@
   const byId = (list, id) => list.find((x) => x.id === id);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const ICONS = {
-    landing: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M10 17h4"/>',
-    person: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-4 5-6 8-6s6.4 2 8 6"/>',
-    gallery: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
-    building: '<path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/>',
-    tool: '<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5L15 12l-3-3z"/>',
-    home: '<path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/>',
-    cart: '<path d="M3 4h2.5l2 11h10l2-8H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/>',
-    bag: '<path d="M5 8h14l1 13H4zM8.5 8V7a3.5 3.5 0 0 1 7 0v1M9 12h6"/>',
-    download: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
-    market: '<path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-5h4v5"/>',
-    cup: '<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',
-    health: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
-    scissors: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 10M8 16L20 6"/>',
-    plane: '<path d="M3 13l18-9-6 17-4-7zM11 14l10-10"/>',
-    pen: '<path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/>',
-    news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/>',
-    course: '<path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5M22 9v6"/>',
-    pin: '<path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-    panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M12.5 9h5M12.5 13h5"/>',
+  // عکس و نشانی نمونه‌سایت‌ها (پوشه samples)
+  const shot = (type, design) => `assets/samples/shots/${type}-${design}.webp`;
+  const sampleUrl = (design) => {
+    const type = byId(DATA.types, state.type);
+    const parts = DATA.addons.filter((a) => a.part && isOn(a.id, type)).map((a) => a.part);
+    return `samples/index.html?type=${type.id}&style=${design}&parts=${parts.join(",")}`;
   };
-  const svg = (name) =>
-    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
 
   // ------------------------------------------------------------------- وضعیت
   let lang = "fa";
-  let typeFilter = "all";
+  let typeFilter = byId(DATA.types, DATA.defaults.type).cat;
   let groupTab = DATA.groups[0].id;
   let state = freshState();
   let shownTotal = 0;
@@ -118,15 +102,15 @@
   function build() {
     const t = T();
 
-    $("#estTypeTabs").innerHTML = [{ id: "all", fa: DATA.text.fa.all, en: DATA.text.en.all }, ...DATA.categories]
-      .map((c) => `<button type="button" class="est-tab" data-cat="${c.id}">${c[lang]}</button>`)
+    $("#estTypeTabs").innerHTML = [...DATA.categories, { id: "all", fa: DATA.text.fa.all, en: DATA.text.en.all }]
+      .map((c) => `<button type="button" class="est-tab" data-cat="${c.id}">${c[lang]}<small>${num(c.id === "all" ? DATA.types.length : DATA.types.filter((x) => x.cat === c.id).length)}</small></button>`)
       .join("");
 
     $("#estTypes").innerHTML = DATA.types
       .map(
         (type) => `
         <button type="button" class="est-type" data-type="${type.id}" data-cat="${type.cat}">
-          <span class="est-type__icon">${svg(type.icon)}</span>
+          <img class="est-type__pic" width="640" height="400" alt="" loading="lazy" decoding="async" />
           <span class="est-type__name">${name(type)}</span>
           <span class="est-type__price">${t.from} ${num(type.price)} ${t.unitShort}</span>
         </button>`
@@ -136,12 +120,15 @@
     $("#estDesigns").innerHTML = DATA.designs
       .map(
         (d) => `
-        <button type="button" class="est-design est-design--${d.id}" data-design="${d.id}">
-          <span class="est-design__art" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="est-design__name">${name(d)}</span>
-          <span class="est-design__desc">${desc(d)}</span>
-          <span class="est-design__price" data-design-price="${d.id}"></span>
-        </button>`
+        <article class="est-design" data-card="${d.id}">
+          <button type="button" class="est-design__pick" data-design="${d.id}">
+            <img width="640" height="400" alt="" loading="lazy" decoding="async" />
+            <span class="est-design__name">${name(d)}</span>
+            <span class="est-design__desc">${desc(d)}</span>
+            <span class="est-design__price" data-design-price="${d.id}"></span>
+          </button>
+          <button type="button" class="est-design__open" data-open="${d.id}" aria-label="${t.open}: ${name(d)}">${t.open}</button>
+        </article>`
       )
       .join("");
 
@@ -182,7 +169,6 @@
 
     $("#estPages").max = DATA.maxPages;
     $("#estNote").textContent = fill(t.note, { date: DATA.updated[lang] });
-    $("#estMock").setAttribute("aria-label", t.preview);
     update(false);
   }
 
@@ -198,6 +184,7 @@
     $$(".est-type").forEach((b) => {
       b.hidden = typeFilter !== "all" && b.dataset.cat !== typeFilter;
       press(b, b.dataset.type === state.type);
+      setImage(b.querySelector("img"), shot(b.dataset.type, state.design));
     });
     $("#estTypeDesc").textContent = desc(type);
 
@@ -211,7 +198,10 @@
     $("#estPagesLess").disabled = state.pages <= type.pages;
     $("#estPagesMore").disabled = state.pages >= DATA.maxPages;
 
-    $$(".est-design").forEach((b) => press(b, b.dataset.design === state.design));
+    $$("[data-card]").forEach((card) => {
+      press(card.querySelector("[data-design]"), card.dataset.card === state.design);
+      setImage(card.querySelector("img"), shot(state.type, card.dataset.card));
+    });
     DATA.designs.forEach((d) => {
       const cost = designCost(d, type);
       $(`[data-design-price="${d.id}"]`).innerHTML = cost ? signed(cost) : t.included;
@@ -253,7 +243,9 @@
       .join("");
 
     updateTelegramLink();
-    updateMock(type);
+    setImage($("#estFrameImg"), shot(state.type, state.design));
+    $("#estFrameImg").alt = `${t.preview}: ${name(type)}، ${name(result.design)}`;
+    $("#estFrameName").textContent = `${name(type)} · ${name(result.design)}`;
     countTo(result.total, animate);
   }
 
@@ -261,13 +253,9 @@
     return state.addons.has(id) || type.includes.includes(id);
   }
 
-  function updateMock(type) {
-    const mock = $("#estMock");
-    mock.dataset.layout = type.layout;
-    mock.dataset.design = state.design;
-    mock.dataset.stack = state.pages > 20 ? 3 : state.pages > 9 ? 2 : state.pages > 3 ? 1 : 0;
-    const parts = new Set(DATA.addons.filter((a) => a.part && isOn(a.id, type)).map((a) => a.part));
-    $$("[data-part]").forEach((el) => el.classList.toggle("is-on", parts.has(el.dataset.part)));
+  // فقط وقتی نشانی واقعاً عوض شده دوباره بارگذاری شود
+  function setImage(img, url) {
+    if (img.getAttribute("src") !== url) img.src = url;
   }
 
   function showTotal(value) {
@@ -369,6 +357,9 @@
     if (b.id === "estCopy") return copySummary();
     if (b.id === "estSee") return $("#estSummary").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
 
+    if (b.id === "estFrame") return openViewer(state.design);
+    if (d.open) return openViewer(d.open);
+
     if (d.cat && !d.type) typeFilter = d.cat;
     else if (d.type) {
       const before = byId(DATA.types, state.type).pages;
@@ -386,10 +377,61 @@
     else if (b.id === "estSuggest") byId(DATA.types, state.type).suggests.forEach((id) => state.addons.add(id));
     else if (b.id === "estReset") {
       state = freshState();
-      typeFilter = "all";
+      typeFilter = byId(DATA.types, state.type).cat;
       groupTab = DATA.groups[0].id;
     } else return;
     update(true);
+  });
+
+  // --------------------------------------------------------- نمایش نمونه‌سایت
+  const view = document.getElementById("estView");
+  const stage = document.getElementById("estViewStage");
+  let viewing = "";
+
+  function openViewer(design) {
+    if (!view.showModal) return window.open(sampleUrl(design), "_blank", "noopener"); // مرورگر قدیمی
+    showSample(design);
+    setDevice("desktop");
+    document.documentElement.classList.add("est-viewing");
+    view.showModal();
+  }
+
+  function showSample(design) {
+    viewing = design;
+    const type = byId(DATA.types, state.type);
+    const style = byId(DATA.designs, design);
+    const cost = designCost(style, type);
+    const frame = document.createElement("iframe"); // قاب تازه، تا دکمه برگشت مرورگر به هم نریزد
+    frame.src = sampleUrl(design);
+    frame.title = `${T().open}: ${name(style)}`;
+    stage.replaceChildren(frame);
+    document.getElementById("estViewName").textContent = `${name(type)} · ${name(style)}`;
+    document.getElementById("estViewPrice").innerHTML = cost ? signed(cost) : T().included;
+    document.getElementById("estViewLink").href = sampleUrl(design);
+  }
+
+  function setDevice(device) {
+    view.dataset.device = device;
+    view.querySelectorAll('[data-view="desktop"], [data-view="phone"]').forEach((b) => press(b, b.dataset.view === device));
+  }
+
+  view.addEventListener("click", (e) => {
+    const action = e.target.closest("[data-view]")?.dataset.view;
+    if (!action) return;
+    if (action === "close") return view.close();
+    if (action === "desktop" || action === "phone") return setDevice(action);
+    if (action === "choose") {
+      state.design = viewing;
+      update(true);
+      return view.close();
+    }
+    const list = DATA.designs;
+    const at = list.findIndex((x) => x.id === viewing);
+    showSample(list[(at + (action === "next" ? 1 : -1) + list.length) % list.length].id);
+  });
+  view.addEventListener("close", () => {
+    stage.replaceChildren(); // نمونه بسته‌شده حافظه نگه ندارد
+    document.documentElement.classList.remove("est-viewing");
   });
 
   $("#estPages").addEventListener("input", (e) => {

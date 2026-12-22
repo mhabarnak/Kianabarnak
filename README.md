@@ -28,11 +28,17 @@ js/
   protection.js         Copy and right-click protection
   main.js               Starts everything (loaded last)
   vendor/               GSAP 3.12.7
+samples/                Sample sites opened from the price estimate (?type=cafe&style=luxury)
+  data.js               Name, text, colour and pictures of each sample
+  sample.js, sample.css Builds a sample; every design style is one block in the CSS
 backend/
   order-form.gs         Sends the order form to email and Telegram (runs in Google Apps Script)
 assets/
   fonts/                Vazirmatn, JetBrains Mono
   images/               Images used by the site
+  samples/objects/      3D pictures used in the samples
+  samples/shots/        Screenshot of every type in every style, named type-style.webp
+  samples/fonts/        Lalezar, Lemonada, Markazi Text, Rubik (SIL Open Font License)
   images/originals/     Source images, not loaded by the site
 ```
 
@@ -41,4 +47,5 @@ assets/
 - The order form posts to `contactInfo.formEndpoint` in `js/config.js`. Setup steps are at the top of `backend/order-form.gs`. The repository is public, so the bot token stays in the Google account only.
 - The files in `js/` are plain scripts that share one scope and load in the order listed in `index.html`.
 - After changing a CSS or JS file, raise its `?v=` number in `index.html` so visitors get the new version.
+- A new site type needs a row in `js/estimate-prices.js`, a row with the same id in `samples/data.js`, and one 640x400 screenshot per style in `assets/samples/shots/`.
 - To preview, open `index.html` in a browser.
