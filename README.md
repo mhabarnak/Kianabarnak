@@ -28,6 +28,8 @@ js/
   protection.js         Copy and right-click protection
   main.js               Starts everything (loaded last)
   vendor/               GSAP 3.12.7
+backend/
+  order-form.gs         Sends the order form to email and Telegram (runs in Google Apps Script)
 assets/
   fonts/                Vazirmatn, JetBrains Mono
   images/               Images used by the site
@@ -36,6 +38,7 @@ assets/
 
 ## Good to know
 
+- The order form posts to `contactInfo.formEndpoint` in `js/config.js`. Setup steps are at the top of `backend/order-form.gs`. The repository is public, so the bot token stays in the Google account only.
 - The files in `js/` are plain scripts that share one scope and load in the order listed in `index.html`.
 - After changing a CSS or JS file, raise its `?v=` number in `index.html` so visitors get the new version.
 - To preview, open `index.html` in a browser.

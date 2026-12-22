@@ -1568,6 +1568,31 @@ html[lang="fa"] .contact__headline {
   line-height: 1.65;
 }
 
+.form-feedback__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.form-feedback__links[hidden],
+.form-feedback__links .link-editorial[hidden] {
+  display: none;
+}
+
+/* Hidden from people; bots that fill it in are ignored */
+.form-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.contact-form [type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 /* ============================================================================
    SECTION 7: FOOTER
    ============================================================================ */

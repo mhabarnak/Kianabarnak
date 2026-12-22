@@ -23,6 +23,9 @@ window.KIAN_CONFIG = {
     locationEn: "Available Worldwide",
     locationFa: "آماده همکاری بین‌المللی",
     telegram: "Emc2_17", // Telegram username without @. Empty = no Telegram button.
+    // Web app address of backend/order-form.gs. Empty = the form hands the message
+    // to the visitor's own Telegram or email app instead of sending it.
+    formEndpoint: "",
     socials: [
       { name: "Instagram", handle: "@kianabarnak", url: "https://instagram.com/kianabarnak" },
       { name: "GitHub", handle: "@mhabarnak", url: "https://github.com/mhabarnak" },
@@ -273,10 +276,15 @@ window.KIAN_CONFIG = {
           messageLabel: "Project or Idea",
           messagePlaceholder: "Tell me about what you want to build...",
           submitBtn: "Send Message",
-          successTitle: "Message Prepared",
-          successText:
-            "Thank you for reaching out. Since this is a static portfolio, your message has been captured locally — connect Formspree, EmailJS, or your email client to receive submissions live.",
-          openMailClient: "Open in Email App",
+          sending: "Sending…",
+          sentTitle: "Message sent",
+          sentText: "Thank you. I have your message and will reply by email.",
+          readyTitle: "Your message is ready",
+          readyText: "Choose how to send it. The text is already filled in, so you only need to press send.",
+          failedTitle: "We couldn't confirm delivery",
+          failedText: "Your text is still here. Please send it with one of these instead.",
+          openTelegram: "Send on Telegram",
+          openMailClient: "Send by email",
         },
       },
       footer: {
@@ -531,10 +539,15 @@ window.KIAN_CONFIG = {
           messageLabel: "پیام یا پیشنهاد پروژه",
           messagePlaceholder: "در مورد ایده یا پروژه خود بنویسید...",
           submitBtn: "ارسال پیام",
-          successTitle: "پیام آماده ارسال است",
-          successText:
-            "ممنون از پیام شما. چون این نسخه استاتیک است، برای دریافت آنلاین پیام‌ها می‌توانید فرم را به Formspree یا ایمیل شخصی خود متصل کنید.",
-          openMailClient: "ارسال با برنامه ایمیل",
+          sending: "در حال ارسال…",
+          sentTitle: "پیام شما ارسال شد",
+          sentText: "ممنون از پیام شما. پیام به دستم رسید و از طریق ایمیل پاسخ می‌دهم.",
+          readyTitle: "پیام شما آماده است",
+          readyText: "راه ارسال را انتخاب کنید. متن از قبل نوشته شده و فقط باید دکمه ارسال را بزنید.",
+          failedTitle: "ارسال پیام تأیید نشد",
+          failedText: "متن شما همین‌جا محفوظ است. لطفاً آن را از یکی از این راه‌ها بفرستید.",
+          openTelegram: "ارسال در تلگرام",
+          openMailClient: "ارسال با ایمیل",
         },
       },
       footer: {
