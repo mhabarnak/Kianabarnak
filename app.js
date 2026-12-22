@@ -755,20 +755,28 @@
       const vh = window.innerHeight || 800;
       const stickyLine = 74;
 
-      if (band && !cfManualReplay && !cfLockedOpen) {
+      if (band && !cfManualReplay) {
         const rect = band.getBoundingClientRect();
-        const scrollable = Math.max(1, band.offsetHeight - vh);
-        const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
-        // Strictly one-way latch: never closes back up while scrolling!
-        if (computed > cfTargetP) cfTargetP = computed;
+        if (!cfLockedOpen) {
+          const scrollable = Math.max(1, band.offsetHeight - vh);
+          const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
+          if (computed > cfTargetP) cfTargetP = computed;
+        } else if (!band.classList.contains("is-unlocked-free") && (rect.bottom < -40 || rect.top > vh + 40)) {
+          // Once unlocked and scrolled past, release sticky hold cleanly with ZERO jump!
+          band.classList.add("is-unlocked-free");
+        }
       }
 
-      if (projRunway && !projManualReplay && !projLockedOpen) {
+      if (projRunway && !projManualReplay) {
         const rect = projRunway.getBoundingClientRect();
-        const scrollable = Math.max(1, projRunway.offsetHeight - vh);
-        // Identical sticky docking on BOTH desktop and mobile!
-        const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
-        if (computed > projTargetP) projTargetP = computed;
+        if (!projLockedOpen) {
+          const scrollable = Math.max(1, projRunway.offsetHeight - vh);
+          const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
+          if (computed > projTargetP) projTargetP = computed;
+        } else if (!projRunway.classList.contains("is-unlocked-free") && (rect.bottom < -40 || rect.top > vh + 40)) {
+          // Once unlocked and scrolled past, release sticky hold cleanly with ZERO jump!
+          projRunway.classList.add("is-unlocked-free");
+        }
       }
     }
 
