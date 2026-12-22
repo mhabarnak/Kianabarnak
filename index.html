@@ -21,7 +21,7 @@
   <!-- Vazirmatn & JetBrains Mono are served from this site; Satoshi & General Sans (Fontshare)
        load without blocking the page, so it opens even where outside servers are unreachable -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/vazirmatn-arabic.woff2" crossorigin />
-  <link rel="stylesheet" href="css/fonts.css?v=56" />
+  <link rel="stylesheet" href="css/fonts.css?v=57" />
   <link
     href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=general-sans@400,500,600,700&display=swap"
     rel="stylesheet"
@@ -30,7 +30,9 @@
   />
 
   <link rel="icon" type="image/png" href="assets/images/logo-ka-mark.png" />
-  <link rel="stylesheet" href="css/styles.css?v=56" />
+  <link rel="stylesheet" href="css/styles.css?v=57" />
+  <link rel="stylesheet" href="css/library.css?v=57" />
+  <link rel="stylesheet" href="css/lab.css?v=57" />
   <noscript><style>.preloader { display: none !important; } html { overflow-y: auto !important; }</style></noscript>
 </head>
 <body class="is-loading">
@@ -409,38 +411,18 @@
       </div>
     </section>
 
-    <!-- Dedicated Scroll-Driven 3D Treasure Chest & Coverflow Project Showcase -->
-    <section class="featured-slider-band" id="featuredChestBand" aria-label="Featured Projects Coverflow">
-      <div class="chest-theatre-sticky">
-        <div class="container">
-          <div class="coverflow-head">
-            <div>
-              <span class="coverflow-kicker" data-i18n="hero.sliderLabel">نمونه‌کارهای منتخب</span>
-              <h2 class="coverflow-title" id="coverflowHeading">وب‌سایت‌هایی که ساخته‌ام</h2>
-            </div>
-            <p class="coverflow-hint" id="coverflowHint">به پایین اسکرول کنید تا صندوقچه باز شود و پروژه‌ها یکی‌یکی بیرون بیایند.</p>
-          </div>
+    <!-- Project library: locked 3D book + bookshelf (built by library.js, text in config.js) -->
+    <section class="featured-slider-band library" id="projectLibrary" aria-labelledby="libraryHeading">
+      <div class="container">
+        <div class="library__head">
+          <h2 class="library__title" id="libraryHeading">کتابخانهٔ پروژه‌ها</h2>
+          <p class="library__hint" id="libraryHint"></p>
+        </div>
 
-          <!-- 3D Brushed-Steel </> Developer Padlock & Live Scroll-Typed unlock(projects) -->
-          <div class="chest-stage lock-stage" id="coverflowChestStage">
-            <div class="lock-code-bg lock-code-bg--left" aria-hidden="true" dir="ltr">const stack = ["UI/UX", "3D", "Code"];<br/>const live = ["EuroTurk", "Forsat", "Jarah"];</div>
-            <div class="lock-code-bg lock-code-bg--right" aria-hidden="true" dir="ltr">function unlock(list) {<br/>  return list.reveal();<br/>}</div>
-            <div class="chest-sparks" id="coverflowChestSparks" aria-hidden="true"></div>
-            <button
-              type="button"
-              class="lock-box"
-              id="coverflowChestBtn"
-              aria-label="باز کردن قفل پروژه‌ها"
-              title="اسکرول کنید یا کلیک کنید تا قفل باز شود"
-            >
-              <span class="lock-rings" aria-hidden="true">
-                <span class="lock-ring lock-ring--1"></span>
-                <span class="lock-ring lock-ring--2"></span>
-              </span>
-              <span class="lock-shard lock-shard--1" aria-hidden="true"></span>
-              <span class="lock-shard lock-shard--2" aria-hidden="true"></span>
-              <span class="lock-shard lock-shard--3" aria-hidden="true"></span>
-              <span class="lock-shard lock-shard--4" aria-hidden="true"></span>
+        <div class="library__theatre">
+          <div class="book" id="projectBook"></div>
+          <div class="lock-stage" id="projectLock">
+            <button type="button" class="lock-box" id="projectLockBtn" aria-label="باز کردن قفل پروژه‌ها">
               <svg class="lock-svg" viewBox="0 -38 210 268" fill="none" aria-hidden="true">
                 <defs>
                   <clipPath id="lockFaceClip">
@@ -536,37 +518,22 @@
             </button>
             <div class="lock-terminal" dir="ltr">
               <span class="lock-terminal__prompt">&gt;</span>
-              <span class="lock-terminal__code" id="coverflowLockCode"></span>
+              <span id="projectLockCode">locked</span>
               <span class="lock-terminal__cursor" aria-hidden="true"></span>
             </div>
-            <span class="chest-caption" id="coverflowChestCaption">برای باز شدن قفل پروژه‌ها به پایین اسکرول کنید ↓</span>
           </div>
-
-          <div class="coverflow-shell" id="heroSlider">
-            <button type="button" class="coverflow-nav coverflow-nav--prev" id="heroSliderPrev" aria-label="Previous project">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-
-            <div class="coverflow-stage is-awaiting-chest" id="heroSliderTrack" role="region" aria-label="3D Project Cards">
-              <!-- Populated dynamically as 3D angled cards from config.js -->
-            </div>
-
-            <button type="button" class="coverflow-nav coverflow-nav--next" id="heroSliderNext" aria-label="Next project">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-          </div>
-
-          <div class="coverflow-caption" id="coverflowCaption">
-            <h3 class="coverflow-caption__title" id="coverflowActiveTitle">EuroTurk Capital</h3>
-            <p class="coverflow-caption__sub" id="coverflowActiveSub"></p>
-            <a href="https://euroturkcapital.com/" target="_blank" rel="noopener noreferrer" class="coverflow-caption__link" id="coverflowActiveLink">مشاهده سایت زنده ↗</a>
-          </div>
-          <div class="hero-slider__dots coverflow-dots" id="heroSliderDots" role="tablist" aria-label="Slide indicators"></div>
         </div>
+
+        <div class="library__controls">
+          <button type="button" class="library__btn" id="bookPrev"></button>
+          <span class="library__folio" id="bookFolio" aria-live="polite"></span>
+          <button type="button" class="library__btn" id="bookNext"></button>
+          <button type="button" class="library__btn library__replay" id="bookReplay">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="shelf" id="projectShelf"></div>
       </div>
     </section>
 
@@ -705,6 +672,74 @@
 
         <div class="expertise-list" id="expertiseList">
           <!-- Populated from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MINI LAB: three hands-on physics toys (lab.js)
+    ============================================================ -->
+    <section class="section lab" id="lab" aria-labelledby="labHeading">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <h2 class="section-title" id="labHeading" data-matter data-i18n="lab.headline">آزمایشگاه کوچک من</h2>
+          <p class="section-sub" data-matter data-i18n="lab.sub"></p>
+        </div>
+        <div class="lab__stage">
+          <div class="lab__bench">
+            <div class="lab__toy">
+              <svg class="cradle" id="labCradle" viewBox="0 0 300 214" fill="none" tabindex="0" role="button" aria-label="Newton's cradle">
+                <defs>
+                  <radialGradient id="cradleBall" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#b9bdc9"/><stop offset=".75" stop-color="#3c3f4b"/><stop offset="1" stop-color="#121319"/></radialGradient>
+                  <radialGradient id="cradleBallRed" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#ffd3d8"/><stop offset=".32" stop-color="#f0213c"/><stop offset=".8" stop-color="#6b0312"/><stop offset="1" stop-color="#2a0107"/></radialGradient>
+                </defs>
+                <path d="M34 213V24a10 10 0 0 1 10-10h212a10 10 0 0 1 10 10v189" stroke="#6d7282" stroke-width="5"/>
+                <path d="M34 213V24a10 10 0 0 1 10-10h212a10 10 0 0 1 10 10v189" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/>
+                <path d="M14 211h272" stroke="#6d7282" stroke-width="6"/>
+                <g class="cradle__balls"></g>
+              </svg>
+            </div>
+            <div class="lab__toy">
+              <button type="button" class="catbox" id="labCat" data-state="unknown" aria-describedby="labCatNote">
+                <svg viewBox="0 0 230 236" fill="none" aria-hidden="true">
+                  <defs><clipPath id="catClip"><path d="M-20-40h270v158H-20z"/></clipPath></defs>
+                  <path d="M22 118h186v-10H22z" fill="#050406"/>
+                  <g clip-path="url(#catClip)">
+                    <g class="catbox__cat">
+                      <path d="M62 124V66L56 22l30 20q29-10 58 0l30-20-6 44v58z" fill="#121015" stroke="#e50925" stroke-width="2.4" stroke-linejoin="round"/>
+                      <g class="catbox__awake">
+                        <ellipse cx="94" cy="74" rx="13" ry="14" fill="#f0213c"/><ellipse cx="136" cy="74" rx="13" ry="14" fill="#f0213c"/>
+                        <ellipse cx="94" cy="74" rx="3.6" ry="11.500" fill="#090307"/><ellipse cx="136" cy="74" rx="3.6" ry="11.500" fill="#090307"/>
+                        <circle cx="98" cy="68" r="2.600" fill="#fff"/><circle cx="140" cy="68" r="2.600" fill="#fff"/>
+                      </g>
+                      <path class="catbox__asleep" d="M82 66q12 10 24 0M124 66q12 10 24 0" stroke="#ff5c70" stroke-width="3.400" stroke-linecap="round"/>
+                      <path d="M111 92h8l-4 5z" fill="#ff5c70"/>
+                      <path d="M52 88l28 3M52 102l28-4M178 88l-28 3M178 102l-28-4" stroke="rgba(255,255,255,.45)" stroke-width="1.400" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                  <g class="catbox__zzz" fill="#ff5c70" font-family="monospace" font-weight="700"><text x="60" y="46" font-size="26">z</text><text x="42" y="22" font-size="18">z</text></g>
+                  <path d="M18 118h194v116H18z" fill="#1b161b"/>
+                  <path d="M18 118h194v116H18z" stroke="#5d5560" stroke-width="2.400"/>
+                  <path d="M18 130h194" stroke="rgba(0,0,0,.6)" stroke-width="10"/>
+                  <text x="115" y="178" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" direction="ltr" fill="#f4f3f0">|ψ⟩</text>
+                  <path class="catbox__lid" d="M10 100h210v18H10z" fill="#2c252d" stroke="#5d5560" stroke-width="2.400"/>
+                </svg>
+                <span class="catbox__state" id="labCatState" aria-live="polite">؟</span>
+              </button>
+            </div>
+            <div class="lab__toy">
+              <button type="button" class="hole" id="labHole" aria-describedby="labHoleNote">
+                <span class="hole__disk"></span>
+                <span class="hole__core"></span>
+                <span class="hole__disk hole__disk--front"></span>
+              </button>
+            </div>
+          </div>
+          <div class="lab__notes">
+            <div class="lab__note"><h3 data-matter data-i18n="lab.cradle.title"></h3><p data-matter data-i18n="lab.cradle.note"></p></div>
+            <div class="lab__note"><h3 data-matter data-i18n="lab.cat.title"></h3><p id="labCatNote" data-matter data-i18n="lab.cat.note"></p></div>
+            <div class="lab__note"><h3 data-matter data-i18n="lab.hole.title"></h3><p id="labHoleNote" data-matter data-i18n="lab.hole.note"></p></div>
+          </div>
         </div>
       </div>
     </section>
@@ -934,6 +969,12 @@
     </div>
   </footer>
 
+  <!-- Telegram button: stays hidden until contactInfo.telegram is set in config.js -->
+  <a class="telegram-fab" id="telegramFab" target="_blank" rel="noopener noreferrer" aria-label="Telegram" hidden>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.3 2.9 10.6c-1.2.5-1.200 1.200-.2 1.500l4.800 1.500 1.800 5.700c.2.600.4.800.8.800s.6-.2.900-.5l2.300-2.200 4.800 3.500c.9.500 1.500.2 1.700-.8l3.100-14.800c.3-1.300-.5-1.900-1.300-2zM8.300 13.200l9.500-6c.5-.3.900-.1.500.2l-7.700 7-.3 3.200z"/></svg>
+    <span data-i18n="contact.telegramBtn">پیام در تلگرام</span>
+  </a>
+
   <!-- Mobile Floating Quick-Action Dock (smartphones only, appears on scroll) -->
   <nav class="mobile-dock" id="mobileDock" aria-label="Quick Mobile Navigation">
     <a href="#home" class="mobile-dock__item active" data-dock-target="home">
@@ -1014,27 +1055,27 @@
   </script>
 
   <!-- Plain scripts sharing one scope, so the site also opens straight from disk. Order matters. -->
-  <script src="js/config.js?v=56" defer></script>
-  <script src="js/environment.js?v=56" defer></script>
-  <script src="js/icons.js?v=56" defer></script>
-  <script src="js/language.js?v=56" defer></script>
-  <script src="js/coverflow.js?v=56" defer></script>
-  <script src="js/sections.js?v=56" defer></script>
-  <script src="js/lock.js?v=56" defer></script>
-  <script src="js/skills-timeline.js?v=56" defer></script>
-  <script src="js/project-modal.js?v=56" defer></script>
-  <script src="js/navigation.js?v=56" defer></script>
-  <script src="js/contact.js?v=56" defer></script>
-  <script src="js/likes.js?v=56" defer></script>
-  <script src="js/cursor.js?v=56" defer></script>
-  <script src="js/entrance.js?v=56" defer></script>
-  <script src="js/tilt.js?v=56" defer></script>
-  <script src="js/background.js?v=56" defer></script>
-  <script src="js/code-terminal.js?v=56" defer></script>
-  <script src="js/eyes.js?v=56" defer></script>
-  <script src="js/protection.js?v=56" defer></script>
-  <script src="js/playground.js?v=56" defer></script>
-  <script src="js/notifications.js?v=56" defer></script>
-  <script src="js/main.js?v=56" defer></script>
+  <script src="js/config.js?v=57" defer></script>
+  <script src="js/environment.js?v=57" defer></script>
+  <script src="js/icons.js?v=57" defer></script>
+  <script src="js/language.js?v=57" defer></script>
+  <script src="js/library.js?v=57" defer></script>
+  <script src="js/lab.js?v=57" defer></script>
+  <script src="js/sections.js?v=57" defer></script>
+  <script src="js/skills-timeline.js?v=57" defer></script>
+  <script src="js/project-modal.js?v=57" defer></script>
+  <script src="js/navigation.js?v=57" defer></script>
+  <script src="js/contact.js?v=57" defer></script>
+  <script src="js/likes.js?v=57" defer></script>
+  <script src="js/cursor.js?v=57" defer></script>
+  <script src="js/entrance.js?v=57" defer></script>
+  <script src="js/tilt.js?v=57" defer></script>
+  <script src="js/background.js?v=57" defer></script>
+  <script src="js/code-terminal.js?v=57" defer></script>
+  <script src="js/eyes.js?v=57" defer></script>
+  <script src="js/protection.js?v=57" defer></script>
+  <script src="js/playground.js?v=57" defer></script>
+  <script src="js/notifications.js?v=57" defer></script>
+  <script src="js/main.js?v=57" defer></script>
 </body>
 </html>

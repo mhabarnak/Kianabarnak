@@ -49,7 +49,17 @@ function renderTimeline(items) {
 }
 
 function renderSocials() {
-  const socials = CFG.contactInfo.socials;
+  const telegram = (CFG.contactInfo.telegram || "").trim().replace(/^@/, "");
+  const telegramUrl = `https://t.me/${telegram}`;
+  const socials = telegram
+    ? [{ name: "Telegram", handle: `@${telegram}`, url: telegramUrl }, ...CFG.contactInfo.socials]
+    : CFG.contactInfo.socials;
+
+  const telegramFab = document.getElementById("telegramFab");
+  if (telegramFab) {
+    telegramFab.hidden = !telegram;
+    if (telegram) telegramFab.href = telegramUrl;
+  }
 
   const contactSocials = document.getElementById("contactSocials");
   if (contactSocials) {
@@ -58,7 +68,7 @@ function renderSocials() {
         (s) => `
       <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="social-row">
         <span class="social-row__name">${s.name}</span>
-        <span class="social-row__handle">${s.handle}</span>
+        <span class="social-row__handle" dir="ltr">${s.handle}</span>
       </a>`
       )
       .join("");
