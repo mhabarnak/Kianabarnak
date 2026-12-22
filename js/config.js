@@ -28,7 +28,6 @@ window.KIAN_CONFIG = {
     formEndpoint: "",
     socials: [
       { name: "Instagram", handle: "@kianabarnak", url: "https://instagram.com/kianabarnak" },
-      { name: "GitHub", handle: "@mhabarnak", url: "https://github.com/mhabarnak" },
     ],
   },
 
