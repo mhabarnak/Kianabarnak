@@ -255,7 +255,7 @@ window.KIAN_CONFIG = {
         ],
       },
       contact: {
-        index: "05",
+        index: "06",
         label: "CONTACT",
         headlineTop: "Let's build",
         headlineBottom: "something great",
@@ -513,7 +513,7 @@ window.KIAN_CONFIG = {
         ],
       },
       contact: {
-        index: "05",
+        index: "06",
         label: "ارتباط با من",
         headlineTop: "بیایید چیزی",
         headlineBottom: "فوق‌العاده بسازیم",
@@ -553,10 +553,36 @@ window.KIAN_CONFIG = {
   // ==========================================================================
   updates: [
     {
+      id: "upd-61",
+      version: "v6.1",
+      tag: { fa: "جدید", en: "NEW" },
+      date: { fa: "آخرین آپدیت", en: "Latest Release" },
+      title: {
+        fa: "برآورد آنلاین قیمت سایت",
+        en: "Online Website Price Estimate",
+      },
+      summary: {
+        fa: "نوع سایت و امکانات را انتخاب کنید و همان لحظه ببینید ساخت آن حدوداً چقدر هزینه و زمان می‌برد.",
+        en: "Pick a type of site and its features, and see roughly what it costs and how long it takes.",
+      },
+      highlights: {
+        fa: [
+          "۱۹ نوع سایت در ۶ دسته و ۳۷ امکان قابل انتخاب",
+          "پیش‌نمایش زنده سایتی که می‌سازید",
+          "فرستادن خلاصه انتخاب‌ها به فرم سفارش",
+        ],
+        en: [
+          "19 types of site in 6 categories and 37 optional features",
+          "A live preview of the site you are putting together",
+          "Send your choices straight to the order form",
+        ],
+      },
+    },
+    {
       id: "upd-60",
       version: "v6.0",
       tag: { fa: "جدید", en: "NEW" },
-      date: { fa: "آخرین آپدیت", en: "Latest Release" },
+      date: { fa: "آپدیت قبلی", en: "Previous" },
       title: {
         fa: "اسلاید سه‌بعدی پروژه‌ها و آزمایشگاه کوچک",
         en: "3D Project Slider & Mini Lab",

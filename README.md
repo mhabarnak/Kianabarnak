@@ -11,8 +11,11 @@ index.html              Page markup
 css/
   fonts.css             Self-hosted fonts
   styles.css            All styles
+  estimate.css          Price estimate section
 js/
   config.js             All text, links, projects and changelog (edit content here)
+  estimate-prices.js    Every price and text of the price estimate (edit prices here)
+  estimate.js           How the price estimate works
   environment.js        Device detection, safe storage, shared state
   language.js           Renders text for the selected language
   showcase.js           3D project slider and the padlock that reveals it (css/showcase.css)
