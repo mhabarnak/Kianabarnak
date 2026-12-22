@@ -22,7 +22,7 @@ window.KIAN_CONFIG = {
     email: "mh.abarnak@gmail.com",
     locationEn: "Available Worldwide",
     locationFa: "آماده همکاری بین‌المللی",
-    telegram: "", // Telegram username without @ (e.g. "username"). Empty = no Telegram button.
+    telegram: "Emc2_17", // Telegram username without @. Empty = no Telegram button.
     socials: [
       { name: "Instagram", handle: "@kianabarnak", url: "https://instagram.com/kianabarnak" },
       { name: "GitHub", handle: "@mhabarnak", url: "https://github.com/mhabarnak" },
