@@ -615,6 +615,7 @@
 
           card.style.transition = "none";
           card.style.zIndex = String(20 - Math.round(abs));
+          card.style.visibility = localRaw <= 0.01 ? "hidden" : "visible";
           card.style.opacity = curOp.toFixed(3);
           card.style.pointerEvents = localRaw > 0.85 ? "auto" : "none";
           card.style.transform = `translate(-50%, -50%) translate3d(${curTx.toFixed(1)}px, ${curTy.toFixed(1)}px, ${curTz.toFixed(1)}px) rotateY(${curRy.toFixed(1)}deg) scale(${curSc.toFixed(3)})`;
@@ -623,6 +624,7 @@
         coverflowChestReady = true;
         cards.forEach((c) => {
           c.style.transition = "";
+          c.style.visibility = "visible";
         });
         updateCoverflowLayout(0);
       }
@@ -693,6 +695,7 @@
           const curRot = (i - 1) * 10 * (1 - t);
           const curOp = localRaw <= 0.01 ? 0 : Math.min(1, localRaw * 2.2);
 
+          card.style.visibility = localRaw <= 0.01 ? "hidden" : "visible";
           card.style.opacity = curOp.toFixed(3);
           card.style.pointerEvents = localRaw > 0.85 ? "auto" : "none";
           card.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) scale(${curSc.toFixed(3)}) rotate(${curRot.toFixed(1)}deg)`;
@@ -700,6 +703,7 @@
       } else if (!projectsChestOpened) {
         projectsChestOpened = true;
         cards.forEach((card) => {
+          card.style.visibility = "visible";
           card.style.opacity = "";
           card.style.transform = "";
           card.style.pointerEvents = "";
@@ -726,20 +730,23 @@
 
     function computeScrollTargets() {
       const vh = window.innerHeight || 800;
+      const stickyLine = 74;
 
       if (band && !cfManualReplay) {
         const rect = band.getBoundingClientRect();
         const scrollable = Math.max(1, band.offsetHeight - vh);
-        cfTargetP = clamp01((-rect.top + vh * 0.14) / scrollable);
+        // Strictly 0 (closed, zero cards shown) until the chest docks at stickyLine!
+        cfTargetP = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
       }
 
       if (projRunway && !projManualReplay) {
         const rect = projRunway.getBoundingClientRect();
         if (window.innerWidth > 960) {
           const scrollable = Math.max(1, projRunway.offsetHeight - vh);
-          projTargetP = clamp01((-rect.top + vh * 0.14) / scrollable);
+          projTargetP = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
         } else {
-          projTargetP = clamp01((vh * 0.65 - rect.top) / (vh * 0.85));
+          // On mobile: stay strictly closed until user scrolls down onto the chest!
+          projTargetP = rect.top > vh * 0.24 ? 0 : clamp01((vh * 0.24 - rect.top) / (vh * 0.85));
         }
       }
     }
@@ -2234,6 +2241,59 @@
 
       el.addEventListener("pointerup", releaseDrag);
       el.addEventListener("pointercancel", releaseDrag);
+    });
+
+    // 3. Make ALL Floating 3D Crimson Eyes playful, draggable & clickable!
+    document.querySelectorAll(".eye-orb").forEach((eye) => {
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let curX = 0;
+      let curY = 0;
+
+      eye.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        startX = e.clientX - curX;
+        startY = e.clientY - curY;
+        eye.style.transition = "none";
+        try {
+          eye.setPointerCapture(e.pointerId);
+        } catch {}
+      });
+
+      eye.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        curX = Math.max(-110, Math.min(110, e.clientX - startX));
+        curY = Math.max(-90, Math.min(90, e.clientY - startY));
+        eye.style.transform = `translate3d(${curX}px, ${curY}px, 0) scale(1.12)`;
+      });
+
+      function releaseEye(e) {
+        if (!dragging) return;
+        dragging = false;
+        curX = 0;
+        curY = 0;
+        eye.style.transition = "transform 0.68s cubic-bezier(0.22, 1.45, 0.36, 1)";
+        eye.style.transform = "";
+
+        // Startled double-blink + wiggle + crimson spark burst!
+        eye.classList.remove("is-playful", "is-blinking");
+        void eye.offsetWidth;
+        eye.classList.add("is-playful", "is-blinking");
+        setTimeout(() => eye.classList.remove("is-blinking"), 170);
+        setTimeout(() => eye.classList.add("is-blinking"), 240);
+        setTimeout(() => eye.classList.remove("is-blinking", "is-playful"), 560);
+
+        const rect = eye.getBoundingClientRect();
+        spawnQuantumBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ["✦", "E=mc²", "▲", "●"]);
+
+        try {
+          if (e.pointerId != null) eye.releasePointerCapture(e.pointerId);
+        } catch {}
+      }
+
+      eye.addEventListener("pointerup", releaseEye);
+      eye.addEventListener("pointercancel", releaseEye);
     });
   }
 })();

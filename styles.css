@@ -5418,12 +5418,46 @@ html[lang="fa"] .hero__headline {
   pointer-events: auto;
   border: none;
   background: transparent;
-  padding: 10px 14px;
+  padding: 6px 10px;
   cursor: grab;
+  -webkit-user-select: none;
+  -moz-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
   touch-action: none;
   transition: filter 0.3s ease;
   will-change: transform;
+}
+
+.q-item * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.eye-orb {
+  pointer-events: auto !important;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.eye-orb:active {
+  cursor: grabbing;
+}
+
+.eye-orb.is-playful {
+  animation: eyePlayfulWiggle 0.55s var(--ease-expo);
+}
+
+@keyframes eyePlayfulWiggle {
+  0%   { transform: scale(1) rotate(0deg); }
+  25%  { transform: scale(1.22, 0.82) rotate(-10deg); }
+  55%  { transform: scale(0.9, 1.16) rotate(8deg); }
+  80%  { transform: scale(1.06, 0.96) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
 }
 
 .q-item:active {
@@ -5588,40 +5622,44 @@ html[lang="fa"] .hero__headline {
   50%      { translate: 0 -10px; }
 }
 
-/* Exact Positions Matching Kian's Reference Hero + Empty Section Spaces */
+/* Exact Corner Positions (never overlapping text) */
 .q-pos--hero-emc2 {
-  top: 23%;
-  left: 11%;
+  top: 14%;
+  left: 4.5%;
+}
+
+.q-pos--hero-emc2 .q-emc2__formula {
+  font-size: clamp(1.75rem, 2.7vw, 2.55rem);
 }
 
 .q-pos--hero-code {
-  top: 19%;
-  right: 12%;
+  top: 15%;
+  right: 5%;
 }
 
 .q-pos--hero-atom {
-  bottom: 13%;
-  left: 9%;
+  bottom: 11%;
+  left: 4.5%;
 }
 
 .q-pos--sec-left {
-  top: 34px;
-  left: 4%;
+  top: 26px;
+  left: 3%;
 }
 
 .q-pos--sec-right {
-  bottom: 34px;
-  right: 4%;
+  bottom: 26px;
+  right: 3%;
 }
 
 .q-pos--contact-emc2 {
-  top: 32px;
-  left: 6%;
+  top: 24px;
+  left: 3.5%;
 }
 
 .q-pos--contact-code {
-  bottom: 38px;
-  right: 6%;
+  bottom: 28px;
+  right: 4%;
 }
 
 /* Interactive Quantum Burst Particle & Shockwave */
@@ -5686,6 +5724,7 @@ html[lang="fa"] .hero__headline {
 .projects-grid.is-awaiting-chest .project-card,
 .coverflow-stage.is-awaiting-chest .cf-card {
   opacity: 0 !important;
+  visibility: hidden !important;
   pointer-events: none !important;
 }
 
