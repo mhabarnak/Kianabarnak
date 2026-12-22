@@ -5186,7 +5186,7 @@ html[lang="fa"] .hero__headline {
   left: 50%;
   width: 340px;
   height: 230px;
-  transform: translateX(-50%) scaleY(0.15);
+  transform: translateX(-50%) scaleY(calc(0.12 + var(--chest-open, 0) * 0.88));
   transform-origin: bottom center;
   background: radial-gradient(
     ellipse 54% 92% at 50% 100%,
@@ -5197,14 +5197,9 @@ html[lang="fa"] .hero__headline {
   );
   clip-path: polygon(30% 100%, 70% 100%, 100% 0%, 0% 0%);
   filter: blur(8px);
-  opacity: 0;
+  opacity: var(--chest-open, 0);
   pointer-events: none;
-  transition: opacity 0.65s var(--ease-expo), transform 0.78s var(--ease-expo);
-}
-
-.chest-stage.is-open .chest-beam {
-  opacity: 1;
-  transform: translateX(-50%) scaleY(1);
+  will-change: transform, opacity;
 }
 
 .chest-sparks {
@@ -5295,15 +5290,10 @@ html[lang="fa"] .hero__headline {
   box-shadow:
     inset 0 0 16px rgba(255, 255, 255, 0.55),
     0 0 34px rgba(229, 9, 37, 0.95);
-  opacity: 0;
-  transform: scaleY(0.25);
-  transition: opacity 0.42s ease, transform 0.58s var(--ease-expo);
+  opacity: var(--chest-open, 0);
+  transform: scaleY(calc(0.2 + var(--chest-open, 0) * 0.8));
+  will-change: transform, opacity;
   z-index: 2;
-}
-
-.chest-stage.is-open .chest-interior {
-  opacity: 1;
-  transform: scaleY(1);
 }
 
 .chest-lid {
@@ -5321,16 +5311,9 @@ html[lang="fa"] .hero__headline {
     inset 0 7px 14px rgba(255, 255, 255, 0.1),
     0 -5px 22px rgba(229, 9, 37, 0.18);
   transform-origin: 50% 100%;
-  transform: rotateX(0deg);
-  transition: transform 0.78s cubic-bezier(0.22, 1.32, 0.36, 1), box-shadow 0.45s ease;
+  transform: translateY(calc(var(--chest-open, 0) * -18px)) rotateX(calc(var(--chest-open, 0) * 66deg)) scaleX(calc(1 - var(--chest-open, 0) * 0.05));
+  will-change: transform;
   z-index: 4;
-}
-
-.chest-stage.is-open .chest-lid {
-  transform: translateY(-18px) rotateX(64deg) scaleX(0.95);
-  box-shadow:
-    inset 0 -8px 18px rgba(229, 9, 37, 0.55),
-    0 -14px 32px rgba(229, 9, 37, 0.52);
 }
 
 .chest-lid__rib,
@@ -5493,8 +5476,30 @@ html[lang="fa"] .hero__headline {
    V22 3D ANGLED COVERFLOW PROJECT DECK + INTERACTIVE 3D CRIMSON TRACKING EYES
    ============================================================================ */
 .featured-slider-band {
-  padding-block: clamp(56px, 7vw, 96px);
-  overflow: hidden;
+  position: relative;
+  min-height: 235vh;
+  padding-block: clamp(32px, 4vw, 64px);
+  overflow: clip;
+}
+
+.chest-theatre-sticky {
+  position: sticky;
+  top: 72px;
+  min-height: calc(100vh - 88px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .featured-slider-band {
+    min-height: 205vh;
+  }
+
+  .chest-theatre-sticky {
+    top: 64px;
+    min-height: calc(100vh - 76px);
+  }
 }
 
 .coverflow-head {

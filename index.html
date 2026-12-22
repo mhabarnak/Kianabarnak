@@ -26,7 +26,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
 </head>
 <body class="is-loading">
   <!-- GPU-Accelerated Top Scroll Progress Beam -->
@@ -298,72 +298,74 @@
       </div>
     </section>
 
-    <!-- Dedicated 3D Angled Coverflow Project Showcase (matching reference screenshots) -->
-    <section class="featured-slider-band" aria-label="Featured Projects Coverflow">
-      <div class="container">
-        <div class="coverflow-head">
-          <div>
-            <span class="coverflow-kicker" data-i18n="hero.sliderLabel">نمونه‌کارهای منتخب</span>
-            <h2 class="coverflow-title" id="coverflowHeading">وب‌سایت‌هایی که ساخته‌ام</h2>
+    <!-- Dedicated Scroll-Driven 3D Treasure Chest & Coverflow Project Showcase -->
+    <section class="featured-slider-band" id="featuredChestBand" aria-label="Featured Projects Coverflow">
+      <div class="chest-theatre-sticky">
+        <div class="container">
+          <div class="coverflow-head">
+            <div>
+              <span class="coverflow-kicker" data-i18n="hero.sliderLabel">نمونه‌کارهای منتخب</span>
+              <h2 class="coverflow-title" id="coverflowHeading">وب‌سایت‌هایی که ساخته‌ام</h2>
+            </div>
+            <p class="coverflow-hint" id="coverflowHint">به پایین اسکرول کنید تا صندوقچه باز شود و پروژه‌ها یکی‌یکی بیرون بیایند.</p>
           </div>
-          <p class="coverflow-hint" id="coverflowHint">کارت‌ها را به چپ و راست بکشید یا برای مشاهده جزئیات کلیک کنید.</p>
-        </div>
 
-        <!-- 3D Obsidian & Crimson Treasure Chest for Top Featured Projects -->
-        <div class="chest-stage" id="coverflowChestStage">
-          <div class="chest-beam" aria-hidden="true"></div>
-          <div class="chest-sparks" id="coverflowChestSparks" aria-hidden="true"></div>
-          <button
-            type="button"
-            class="chest-box"
-            id="coverflowChestBtn"
-            aria-label="باز کردن صندوقچه پروژه‌ها"
-            title="کلیک برای بازپخش انیمیشن صندوقچه"
-          >
-            <span class="chest-lid" aria-hidden="true">
-              <span class="chest-lid__rib chest-lid__rib--l"></span>
-              <span class="chest-lid__rib chest-lid__rib--r"></span>
-              <span class="chest-lid__trim"></span>
-            </span>
-            <span class="chest-interior" aria-hidden="true"></span>
-            <span class="chest-base" aria-hidden="true">
-              <span class="chest-base__rib chest-base__rib--l"></span>
-              <span class="chest-base__rib chest-base__rib--r"></span>
-              <span class="chest-lock">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <polygon points="12 5 20 19 4 19" stroke-linejoin="round" />
-                </svg>
+          <!-- 3D Obsidian & Crimson Treasure Chest for Top Featured Projects -->
+          <div class="chest-stage" id="coverflowChestStage">
+            <div class="chest-beam" aria-hidden="true"></div>
+            <div class="chest-sparks" id="coverflowChestSparks" aria-hidden="true"></div>
+            <button
+              type="button"
+              class="chest-box"
+              id="coverflowChestBtn"
+              aria-label="باز کردن صندوقچه پروژه‌ها"
+              title="اسکرول کنید یا کلیک کنید تا پروژه‌ها بیرون بیایند"
+            >
+              <span class="chest-lid" aria-hidden="true">
+                <span class="chest-lid__rib chest-lid__rib--l"></span>
+                <span class="chest-lid__rib chest-lid__rib--r"></span>
+                <span class="chest-lid__trim"></span>
               </span>
-            </span>
-            <span class="chest-shadow" aria-hidden="true"></span>
-          </button>
-          <span class="chest-caption">صندوقچه پروژه‌ها — کلیک برای بازپخش ↻</span>
-        </div>
-
-        <div class="coverflow-shell" id="heroSlider">
-          <button type="button" class="coverflow-nav coverflow-nav--prev" id="heroSliderPrev" aria-label="Previous project">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-
-          <div class="coverflow-stage is-awaiting-chest" id="heroSliderTrack" role="region" aria-label="3D Project Cards">
-            <!-- Populated dynamically as 3D angled cards from config.js -->
+              <span class="chest-interior" aria-hidden="true"></span>
+              <span class="chest-base" aria-hidden="true">
+                <span class="chest-base__rib chest-base__rib--l"></span>
+                <span class="chest-base__rib chest-base__rib--r"></span>
+                <span class="chest-lock">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polygon points="12 5 20 19 4 19" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </span>
+              <span class="chest-shadow" aria-hidden="true"></span>
+            </button>
+            <span class="chest-caption" id="coverflowChestCaption">برای باز شدن صندوقچه به پایین اسکرول کنید ↓</span>
           </div>
 
-          <button type="button" class="coverflow-nav coverflow-nav--next" id="heroSliderNext" aria-label="Next project">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-        </div>
+          <div class="coverflow-shell" id="heroSlider">
+            <button type="button" class="coverflow-nav coverflow-nav--prev" id="heroSliderPrev" aria-label="Previous project">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
 
-        <div class="coverflow-caption" id="coverflowCaption">
-          <h3 class="coverflow-caption__title" id="coverflowActiveTitle">EuroTurk Capital</h3>
-          <p class="coverflow-caption__sub" id="coverflowActiveSub"></p>
-          <a href="https://euroturkcapital.com/" target="_blank" rel="noopener noreferrer" class="coverflow-caption__link" id="coverflowActiveLink">مشاهده سایت زنده ↗</a>
+            <div class="coverflow-stage is-awaiting-chest" id="heroSliderTrack" role="region" aria-label="3D Project Cards">
+              <!-- Populated dynamically as 3D angled cards from config.js -->
+            </div>
+
+            <button type="button" class="coverflow-nav coverflow-nav--next" id="heroSliderNext" aria-label="Next project">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="coverflow-caption" id="coverflowCaption">
+            <h3 class="coverflow-caption__title" id="coverflowActiveTitle">EuroTurk Capital</h3>
+            <p class="coverflow-caption__sub" id="coverflowActiveSub"></p>
+            <a href="https://euroturkcapital.com/" target="_blank" rel="noopener noreferrer" class="coverflow-caption__link" id="coverflowActiveLink">مشاهده سایت زنده ↗</a>
+          </div>
+          <div class="hero-slider__dots coverflow-dots" id="heroSliderDots" role="tablist" aria-label="Slide indicators"></div>
         </div>
-        <div class="hero-slider__dots coverflow-dots" id="heroSliderDots" role="tablist" aria-label="Slide indicators"></div>
       </div>
     </section>
 
@@ -482,7 +484,7 @@
             </span>
             <span class="chest-shadow" aria-hidden="true"></span>
           </button>
-          <span class="chest-caption">صندوقچه پروژه‌ها — کلیک برای بازپخش ↻</span>
+          <span class="chest-caption" id="projectsChestCaption">برای باز شدن صندوقچه به پایین اسکرول کنید ↓</span>
         </div>
 
         <div class="projects-grid is-awaiting-chest" id="projectsGrid">
@@ -804,7 +806,7 @@
   <!-- GSAP & ScrollTrigger (with graceful native fallback in app.js if offline) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="config.js?v=30" defer></script>
-  <script src="app.js?v=30" defer></script>
+  <script src="config.js?v=31" defer></script>
+  <script src="app.js?v=31" defer></script>
 </body>
 </html>

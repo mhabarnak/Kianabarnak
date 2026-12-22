@@ -511,9 +511,19 @@
   }
 
   // --------------------------------------------------------------------------
-  // 3D Obsidian & Crimson Treasure Chest Launch Sequence (Coverflow + Projects)
+  // Scroll-Scrubbed 3D Obsidian & Crimson Treasure Chest Unboxing
+  // (Closed chest first -> scroll slowly opens lid -> each scroll pops 1 card!)
   // --------------------------------------------------------------------------
   let projectsChestOpened = false;
+  let coverflowChestReady = false;
+
+  function clamp01(v) {
+    return Math.max(0, Math.min(1, v));
+  }
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
 
   function spawnChestSparks(sparksId) {
     const container = document.getElementById(sparksId);
@@ -531,156 +541,272 @@
       spark.style.setProperty("--tx", `${tx.toFixed(0)}px`);
       spark.style.setProperty("--ty", `${ty.toFixed(0)}px`);
       spark.style.setProperty("--sz", `${(4 + Math.random() * 5).toFixed(0)}px`);
-      spark.style.setProperty("--dur", `${(0.8 + Math.random() * 0.55).toFixed(2)}s`);
+      spark.style.setProperty("--dur", `${(0.95 + Math.random() * 0.55).toFixed(2)}s`);
       spark.style.animationDelay = `${(Math.random() * 0.18).toFixed(2)}s`;
       container.appendChild(spark);
-      setTimeout(() => spark.remove(), 1550);
-    }
-  }
-
-  function setupChestLauncher({ stageId, btnId, sparksId, containerId, cardSelector, isCoverflow = false }) {
-    const stage = document.getElementById(stageId);
-    const chestBtn = document.getElementById(btnId);
-    const container = document.getElementById(containerId);
-    if (!stage || !chestBtn || !container) return;
-
-    let opened = false;
-    let animating = false;
-
-    function launch(isReplay = false) {
-      if (animating) return;
-      const cards = Array.from(container.querySelectorAll(cardSelector));
-      if (!cards.length) return;
-
-      if (prefersReducedMotion || typeof Element.prototype.animate !== "function") {
-        opened = true;
-        if (!isCoverflow) projectsChestOpened = true;
-        stage.classList.add("is-open");
-        container.classList.remove("is-awaiting-chest");
-        return;
-      }
-
-      animating = true;
-      opened = true;
-      if (!isCoverflow) projectsChestOpened = true;
-
-      if (isReplay) {
-        stage.classList.remove("is-open");
-      }
-
-      // 1. Keep cards tucked inside the closed chest while chest shakes & unlocks
-      container.classList.add("is-awaiting-chest");
-      chestBtn.classList.remove("is-charging");
-      void chestBtn.offsetWidth;
-      chestBtn.classList.add("is-charging");
-
-      // 2. Swing 3D lid open & fire crimson beam + sparks
-      setTimeout(() => {
-        chestBtn.classList.remove("is-charging");
-        stage.classList.add("is-open");
-        spawnChestSparks(sparksId);
-      }, 380);
-
-      // 3. Launch each project card out of the open chest mouth in order!
-      setTimeout(() => {
-        const chestRect = chestBtn.getBoundingClientRect();
-        const chestOriginX = chestRect.left + chestRect.width * 0.5;
-        const chestOriginY = chestRect.top + chestRect.height * 0.34;
-
-        container.classList.remove("is-awaiting-chest");
-
-        let maxEndMs = 0;
-        cards.forEach((card, idx) => {
-          const finalTransform = isCoverflow ? card.style.transform || "translate(-50%, -50%)" : "translate3d(0px, 0px, 0) scale(1) rotate(0deg)";
-          const finalOpacity = isCoverflow ? Number(card.style.opacity || 1) : 1;
-
-          const cardRect = card.getBoundingClientRect();
-          const cardCenterX = cardRect.left + cardRect.width * 0.5;
-          const cardCenterY = cardRect.top + cardRect.height * 0.5;
-
-          const dx = chestOriginX - cardCenterX;
-          const dy = chestOriginY - cardCenterY;
-          const spreadTilt = (idx - (cards.length - 1) / 2) * 12;
-          const delay = idx * 210;
-          const duration = 960;
-          maxEndMs = Math.max(maxEndMs, delay + duration);
-
-          const startFrame = isCoverflow
-            ? `translate(-50%, -50%) translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.12) rotate(${(-spreadTilt).toFixed(1)}deg)`
-            : `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.12) rotate(${(-spreadTilt).toFixed(1)}deg)`;
-          const apexFrame = isCoverflow
-            ? `translate(-50%, -50%) translate3d(${(dx * 0.45).toFixed(1)}px, ${(dy - 135).toFixed(1)}px, 0) scale(0.72) rotate(${(spreadTilt * 0.65).toFixed(1)}deg)`
-            : `translate3d(${(dx * 0.48).toFixed(1)}px, ${(dy - 135).toFixed(1)}px, 0) scale(0.72) rotate(${(spreadTilt * 0.65).toFixed(1)}deg)`;
-
-          const anim = card.animate(
-            [
-              { transform: startFrame, opacity: 0, offset: 0 },
-              { transform: apexFrame, opacity: 1, offset: 0.36 },
-              { transform: finalTransform, opacity: finalOpacity, offset: 1 },
-            ],
-            {
-              duration,
-              delay,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              fill: "both",
-            }
-          );
-
-          anim.onfinish = () => {
-            anim.cancel();
-            if (isCoverflow) {
-              updateCoverflowLayout(0);
-            } else {
-              card.style.opacity = "";
-              card.style.transform = "";
-            }
-          };
-        });
-
-        setTimeout(() => {
-          animating = false;
-        }, maxEndMs + 100);
-      }, 600);
-    }
-
-    chestBtn.addEventListener("click", () => launch(true));
-
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && !opened) {
-              obs.disconnect();
-              // Brief pause so user clearly sees the closed chest before it shakes & opens!
-              setTimeout(() => launch(false), 180);
-            }
-          });
-        },
-        { threshold: 0.7, rootMargin: "0px 0px -10% 0px" }
-      );
-      obs.observe(chestBtn);
-    } else {
-      launch(false);
+      setTimeout(() => spark.remove(), 1700);
     }
   }
 
   function initProjectsChestObserver() {
-    setupChestLauncher({
-      stageId: "coverflowChestStage",
-      btnId: "coverflowChestBtn",
-      sparksId: "coverflowChestSparks",
-      containerId: "heroSliderTrack",
-      cardSelector: ".cf-card",
-      isCoverflow: true,
-    });
-    setupChestLauncher({
-      stageId: "projectsChestStage",
-      btnId: "projectsChestBtn",
-      sparksId: "chestSparks",
-      containerId: "projectsGrid",
-      cardSelector: ".project-card",
-      isCoverflow: false,
-    });
+    // 1. TOP STICKY COVERFLOW TREASURE CHEST (Scroll-Scrubbed One-by-One)
+    const band = document.getElementById("featuredChestBand");
+    const cfStage = document.getElementById("coverflowChestStage");
+    const cfBtn = document.getElementById("coverflowChestBtn");
+    const cfTrack = document.getElementById("heroSliderTrack");
+    const cfCaption = document.getElementById("coverflowChestCaption");
+    const cfFooterCap = document.getElementById("coverflowCaption");
+    const cfDots = document.getElementById("heroSliderDots");
+
+    let cfTargetP = 0;
+    let cfSmoothP = 0;
+    let cfSparked = false;
+    let cfManualReplay = false;
+
+    function applyCoverflowChestFrame(p) {
+      if (!cfStage || !cfTrack) return;
+      // Lid opens smoothly between p = 0.08 -> 0.30
+      const lidOpen = easeOutCubic(clamp01((p - 0.08) / 0.22));
+      cfStage.style.setProperty("--chest-open", lidOpen.toFixed(4));
+      cfStage.classList.toggle("is-open", lidOpen > 0.15);
+
+      if (lidOpen > 0.55 && !cfSparked) {
+        cfSparked = true;
+        spawnChestSparks("coverflowChestSparks");
+      } else if (lidOpen < 0.15) {
+        cfSparked = false;
+      }
+
+      const cards = Array.from(cfTrack.querySelectorAll(".cf-card"));
+      const n = cards.length || 1;
+      const isMobile = window.innerWidth <= 640;
+      const stepX = isMobile ? 165 : Math.min(310, window.innerWidth * 0.24);
+
+      if (p < 0.985) {
+        coverflowChestReady = false;
+        cfTrack.classList.remove("is-awaiting-chest");
+        cards.forEach((card, i) => {
+          // Each card emerges in its own slow scroll window!
+          const start = 0.28 + (i * 0.64) / n;
+          const span = 0.64 / n + 0.06;
+          const localRaw = clamp01((p - start) / span);
+          const t = easeOutCubic(localRaw);
+
+          // Target Coverflow resting slot for card i
+          let diff = i - heroSliderIndex;
+          if (diff > n / 2) diff -= n;
+          if (diff < -n / 2) diff += n;
+          const abs = Math.abs(diff);
+          const endTx = diff * stepX;
+          const endTz = -abs * (isMobile ? 95 : 135);
+          const endRy = Math.max(-28, Math.min(28, -diff * 24));
+          const endSc = Math.max(0.76, 1.05 - abs * 0.14);
+          const endOp = abs > 2.2 ? 0 : Math.max(0.42, 1 - abs * 0.28);
+
+          // Emerge smoothly from inside the chest mouth above the stage
+          const startY = isMobile ? -195 : -235;
+          const arcLift = Math.sin(localRaw * Math.PI) * -75;
+          const curTx = endTx * t;
+          const curTy = startY * (1 - t) + arcLift;
+          const curTz = endTz * t;
+          const curRy = endRy * t;
+          const curSc = 0.14 + (endSc - 0.14) * t;
+          const curOp = localRaw <= 0.01 ? 0 : Math.min(endOp, localRaw * 2.2 * endOp);
+
+          card.style.transition = "none";
+          card.style.zIndex = String(20 - Math.round(abs));
+          card.style.opacity = curOp.toFixed(3);
+          card.style.pointerEvents = localRaw > 0.85 ? "auto" : "none";
+          card.style.transform = `translate(-50%, -50%) translate3d(${curTx.toFixed(1)}px, ${curTy.toFixed(1)}px, ${curTz.toFixed(1)}px) rotateY(${curRy.toFixed(1)}deg) scale(${curSc.toFixed(3)})`;
+        });
+      } else if (!coverflowChestReady) {
+        coverflowChestReady = true;
+        cards.forEach((c) => {
+          c.style.transition = "";
+        });
+        updateCoverflowLayout(0);
+      }
+
+      const revealedCount = cards.filter((_, i) => p >= 0.28 + ((i + 0.6) * 0.64) / n).length;
+      if (cfFooterCap) cfFooterCap.style.opacity = clamp01((p - 0.45) / 0.3).toFixed(2);
+      if (cfDots) cfDots.style.opacity = clamp01((p - 0.65) / 0.25).toFixed(2);
+      if (cfCaption) {
+        if (revealedCount === 0) {
+          cfCaption.textContent = currentLang === "fa"
+            ? "برای باز شدن صندوقچه به پایین اسکرول کنید ↓"
+            : "Scroll down to open the treasure chest ↓";
+        } else if (revealedCount < n) {
+          cfCaption.textContent = currentLang === "fa"
+            ? `ادامه اسکرول... (${revealedCount} از ${n} پروژه بیرون آمد) ↓`
+            : `Keep scrolling... (${revealedCount} of ${n} projects revealed) ↓`;
+        } else {
+          cfCaption.textContent = currentLang === "fa"
+            ? "همه پروژه‌ها چیده شدند — برای بازپخش کلیک کنید ↻"
+            : "All projects revealed — click chest to replay ↻";
+        }
+      }
+    }
+
+    // 2. LOWER PROJECTS GRID TREASURE CHEST (Scroll-Scrubbed One-by-One)
+    const projSec = document.getElementById("projects");
+    const projStage = document.getElementById("projectsChestStage");
+    const projBtn = document.getElementById("projectsChestBtn");
+    const projGrid = document.getElementById("projectsGrid");
+    const projCaption = document.getElementById("projectsChestCaption");
+
+    let projTargetP = 0;
+    let projSmoothP = 0;
+    let projSparked = false;
+    let projManualReplay = false;
+
+    function applyProjectsChestFrame(p) {
+      if (!projStage || !projGrid) return;
+      const lidOpen = easeOutCubic(clamp01((p - 0.06) / 0.24));
+      projStage.style.setProperty("--chest-open", lidOpen.toFixed(4));
+      projStage.classList.toggle("is-open", lidOpen > 0.15);
+
+      if (lidOpen > 0.55 && !projSparked) {
+        projSparked = true;
+        spawnChestSparks("chestSparks");
+      } else if (lidOpen < 0.15) {
+        projSparked = false;
+      }
+
+      const cards = Array.from(projGrid.querySelectorAll(".project-card"));
+      const n = cards.length || 1;
+
+      if (p < 0.985) {
+        projectsChestOpened = false;
+        projGrid.classList.remove("is-awaiting-chest");
+        cards.forEach((card, i) => {
+          const start = 0.24 + (i * 0.68) / n;
+          const span = 0.68 / n + 0.06;
+          const localRaw = clamp01((p - start) / span);
+          const t = easeOutCubic(localRaw);
+
+          const startY = -160 - i * 35;
+          const arcY = Math.sin(localRaw * Math.PI) * -55;
+          const curY = startY * (1 - t) + arcY;
+          const curSc = 0.18 + 0.82 * t;
+          const curRot = (i - 1) * 8 * (1 - t);
+          const curOp = localRaw <= 0.01 ? 0 : Math.min(1, localRaw * 2.2);
+
+          card.style.opacity = curOp.toFixed(3);
+          card.style.pointerEvents = localRaw > 0.85 ? "auto" : "none";
+          card.style.transform = `translate3d(0px, ${curY.toFixed(1)}px, 0) scale(${curSc.toFixed(3)}) rotate(${curRot.toFixed(1)}deg)`;
+        });
+      } else if (!projectsChestOpened) {
+        projectsChestOpened = true;
+        cards.forEach((card) => {
+          card.style.opacity = "";
+          card.style.transform = "";
+          card.style.pointerEvents = "";
+        });
+      }
+
+      const revealedCount = cards.filter((_, i) => p >= 0.24 + ((i + 0.6) * 0.68) / n).length;
+      if (projCaption) {
+        if (revealedCount === 0) {
+          projCaption.textContent = currentLang === "fa"
+            ? "برای باز شدن صندوقچه به پایین اسکرول کنید ↓"
+            : "Scroll down to open the treasure chest ↓";
+        } else if (revealedCount < n) {
+          projCaption.textContent = currentLang === "fa"
+            ? `ادامه اسکرول... (${revealedCount} از ${n} پروژه بیرون آمد) ↓`
+            : `Keep scrolling... (${revealedCount} of ${n} projects revealed) ↓`;
+        } else {
+          projCaption.textContent = currentLang === "fa"
+            ? "همه پروژه‌ها چیده شدند — برای بازپخش کلیک کنید ↻"
+            : "All projects revealed — click chest to replay ↻";
+        }
+      }
+    }
+
+    function computeScrollTargets() {
+      const vh = window.innerHeight || 800;
+
+      if (band && !cfManualReplay) {
+        const rect = band.getBoundingClientRect();
+        const scrollable = Math.max(1, band.offsetHeight - vh);
+        // Starts at 0 when band top hits sticky line, reaches 1 at bottom of runway
+        cfTargetP = clamp01((-rect.top + vh * 0.14) / scrollable);
+      }
+
+      if (projSec && !projManualReplay) {
+        const rect = projSec.getBoundingClientRect();
+        // Starts closed when #projects enters lower viewport, opens slowly as user scrolls through it
+        projTargetP = clamp01((vh * 0.58 - rect.top) / (vh * 0.92));
+      }
+    }
+
+    // Click on chest plays a slow, graceful 3.2-second full unboxing demo
+    function runSlowReplay(which) {
+      const duration = 3200;
+      const startTs = performance.now();
+      if (which === "cf") {
+        cfManualReplay = true;
+        cfSparked = false;
+        cfSmoothP = 0;
+      } else {
+        projManualReplay = true;
+        projSparked = false;
+        projSmoothP = 0;
+      }
+      function step(now) {
+        const p = clamp01((now - startTs) / duration);
+        if (which === "cf") {
+          cfTargetP = p;
+          cfSmoothP = p;
+          applyCoverflowChestFrame(p);
+          if (p < 1) requestAnimationFrame(step);
+          else cfManualReplay = false;
+        } else {
+          projTargetP = p;
+          projSmoothP = p;
+          applyProjectsChestFrame(p);
+          if (p < 1) requestAnimationFrame(step);
+          else projManualReplay = false;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    cfBtn?.addEventListener("click", () => runSlowReplay("cf"));
+    projBtn?.addEventListener("click", () => runSlowReplay("proj"));
+
+    if (prefersReducedMotion) {
+      applyCoverflowChestFrame(1);
+      applyProjectsChestFrame(1);
+      return;
+    }
+
+    // Velvety damped loop (lerp 0.075 => slow, cinematic, zero jerky jumps!)
+    function tickChests() {
+      computeScrollTargets();
+
+      if (!cfManualReplay) {
+        const diffCf = cfTargetP - cfSmoothP;
+        if (Math.abs(diffCf) > 0.0008) {
+          cfSmoothP += diffCf * 0.075;
+          applyCoverflowChestFrame(cfSmoothP);
+        }
+      }
+
+      if (!projManualReplay) {
+        const diffPr = projTargetP - projSmoothP;
+        if (Math.abs(diffPr) > 0.0008) {
+          projSmoothP += diffPr * 0.075;
+          applyProjectsChestFrame(projSmoothP);
+        }
+      }
+
+      requestAnimationFrame(tickChests);
+    }
+
+    // Initial closed state before scrolling!
+    applyCoverflowChestFrame(0);
+    applyProjectsChestFrame(0);
+    requestAnimationFrame(tickChests);
   }
 
   const SKILL_ICONS = {
