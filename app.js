@@ -804,22 +804,22 @@
       return;
     }
 
-    // Velvety damped loop (lerp 0.075 => slow, cinematic, zero jerky jumps!)
+    // Responsive silky damped loop (lerp 0.14 => smooth, never sluggish!)
     function tickChests() {
       computeScrollTargets();
 
       if (!cfManualReplay) {
         const diffCf = cfTargetP - cfSmoothP;
-        if (Math.abs(diffCf) > 0.0008) {
-          cfSmoothP += diffCf * 0.075;
+        if (Math.abs(diffCf) > 0.001) {
+          cfSmoothP += diffCf * 0.14;
           applyCoverflowChestFrame(cfSmoothP);
         }
       }
 
       if (!projManualReplay) {
         const diffPr = projTargetP - projSmoothP;
-        if (Math.abs(diffPr) > 0.0008) {
-          projSmoothP += diffPr * 0.075;
+        if (Math.abs(diffPr) > 0.001) {
+          projSmoothP += diffPr * 0.14;
           applyProjectsChestFrame(projSmoothP);
         }
       }
@@ -2177,6 +2177,10 @@
   // --------------------------------------------------------------------------
   // Boot
   // --------------------------------------------------------------------------
+  // Always start cleanly at the top on page load / refresh
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
+
   const fullNameEl = document.getElementById("preloaderFullName");
   if (fullNameEl && CFG.brand.fullName) fullNameEl.textContent = CFG.brand.fullName;
 

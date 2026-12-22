@@ -6208,8 +6208,8 @@ html[lang="fa"] .hero__headline {
    ============================================================================ */
 .featured-slider-band {
   position: relative;
-  min-height: 235vh;
-  padding-block: clamp(32px, 4vw, 64px);
+  min-height: 165vh;
+  padding-block: clamp(24px, 3vw, 48px);
   overflow: clip;
 }
 
@@ -6224,7 +6224,7 @@ html[lang="fa"] .hero__headline {
 
 .projects-chest-runway {
   position: relative;
-  min-height: 235vh;
+  min-height: 165vh;
   overflow: clip;
 }
 
@@ -6269,9 +6269,9 @@ html[lang="fa"] .hero__headline {
 }
 
 @media (max-width: 960px) {
-  /* Keep Chest #2 Sticky on Mobile too — identical docking & scroll-unboxing to Chest #1! */
+  /* Keep Chest #2 Sticky on Mobile too — snappy 155vh runway matching Chest #1! */
   .projects-chest-runway {
-    min-height: 210vh;
+    min-height: 155vh;
     overflow: clip;
   }
 
@@ -6300,7 +6300,7 @@ html[lang="fa"] .hero__headline {
 
 @media (max-width: 640px) {
   .featured-slider-band {
-    min-height: 205vh;
+    min-height: 155vh;
   }
 
   .chest-theatre-sticky {
