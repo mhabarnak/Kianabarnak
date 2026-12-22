@@ -5367,7 +5367,7 @@ html[lang="fa"] .hero__headline {
 
 .chest-lid-wrap {
   position: absolute;
-  top: 0;
+  top: 4px;
   left: 0;
   right: 0;
   height: 80px;
@@ -5379,13 +5379,14 @@ html[lang="fa"] .hero__headline {
 }
 
 .chest-box--vault .chest-lid-wrap {
+  top: 6px;
   transform-origin: 50% 92%;
-  transform: translateY(calc(var(--chest-open, 0) * -26px)) rotateX(calc(var(--chest-open, 0) * 58deg));
+  transform: translateY(calc(var(--chest-open, 0) * -24px)) rotateX(calc(var(--chest-open, 0) * 58deg));
 }
 
 .chest-base-wrap {
   position: absolute;
-  bottom: 0;
+  bottom: 2px;
   left: 0;
   right: 0;
   height: 82px;
@@ -5687,20 +5688,20 @@ html[lang="fa"] .hero__headline {
   50%      { translate: 0 -10px; }
 }
 
-/* Exact Original Positions Matching Kian's Reference Hero + Empty Section Spaces */
+/* Clean Non-Overlapping Positions: Eyes near center-upper, Quantum Elements in outer flanks */
 .q-pos--hero-emc2 {
-  top: 23%;
-  left: 11%;
+  top: 32%;
+  left: 6.5%;
 }
 
 .q-pos--hero-code {
   top: 19%;
-  right: 12%;
+  right: 7%;
 }
 
 .q-pos--hero-atom {
-  bottom: 13%;
-  left: 9%;
+  bottom: 12%;
+  left: 7%;
 }
 
 .q-pos--sec-left {
@@ -5760,19 +5761,20 @@ html[lang="fa"] .hero__headline {
 }
 
 @media (max-width: 960px) {
+  /* Mobile: Eyes stay up beside hair (160px); E=mc² & </> sit cleanly lower beside shoulders (322px) -> ZERO overlap! */
   .q-pos--hero-emc2 {
-    top: 16%;
-    left: 4%;
+    top: 322px;
+    left: 8px;
   }
   .q-pos--hero-emc2 .q-emc2__formula {
-    font-size: 1.45rem;
+    font-size: 1.24rem;
   }
   .q-pos--hero-code {
-    top: 15%;
-    right: 4%;
+    top: 322px;
+    right: 8px;
   }
   .q-pos--hero-code .q-code__svg {
-    width: 52px;
+    width: 46px;
   }
   .q-pos--hero-atom {
     display: none;
@@ -5791,25 +5793,41 @@ html[lang="fa"] .hero__headline {
 
 @media (max-width: 640px) {
   .chest-stage {
-    min-height: 162px;
-    margin-bottom: 14px;
+    min-height: 152px;
+    padding-top: 12px;
+    margin-bottom: 12px;
   }
 
   .chest-box {
-    width: 172px;
-    height: 118px;
+    width: 156px;
+    height: 108px;
   }
 
   .chest-lid-wrap {
-    height: 64px;
+    top: 3px;
+    height: 58px;
+  }
+
+  .chest-box--vault .chest-lid-wrap {
+    top: 4px;
   }
 
   .chest-base-wrap {
-    height: 66px;
+    bottom: 2px;
+    height: 60px;
   }
 
   .chest-inner-mouth {
-    top: 44px;
+    top: 42px;
+    left: 14px;
+    right: 14px;
+    height: 20px;
+  }
+
+  .chest-beam {
+    bottom: 66px;
+    width: 240px;
+    height: 170px;
   }
 }
 
@@ -6632,19 +6650,19 @@ html[lang="fa"] .hero__headline {
 
 @media (max-width: 960px) {
   .eye-orb--h1 {
-    width: 48px;
-    height: 48px;
-    top: 175px;
+    width: 44px;
+    height: 44px;
+    top: 156px;
     left: 16px;
   }
-  .eye-orb--h1 .eye-iris { width: 26px; height: 26px; }
-  .eye-orb--h1 .eye-pupil { width: 12px; height: 12px; }
+  .eye-orb--h1 .eye-iris { width: 24px; height: 24px; }
+  .eye-orb--h1 .eye-pupil { width: 11px; height: 11px; }
 
   .eye-orb--h2 {
     width: 38px;
     height: 38px;
-    top: 190px;
-    right: 18px;
+    top: 166px;
+    right: 16px;
   }
   .eye-orb--h2 .eye-iris { width: 20px; height: 20px; }
   .eye-orb--h2 .eye-pupil { width: 9px; height: 9px; }

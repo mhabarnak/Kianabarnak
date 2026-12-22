@@ -563,6 +563,7 @@
     let cfSmoothP = 0;
     let cfSparked = false;
     let cfManualReplay = false;
+    let cfLockedOpen = false;
 
     function applyCoverflowChestFrame(p) {
       if (!cfStage || !cfTrack) return;
@@ -623,6 +624,7 @@
         });
       } else if (!coverflowChestReady) {
         coverflowChestReady = true;
+        cfLockedOpen = true;
         cards.forEach((c) => {
           c.style.transition = "";
           c.style.visibility = "visible";
@@ -661,6 +663,7 @@
     let projSmoothP = 0;
     let projSparked = false;
     let projManualReplay = false;
+    let projLockedOpen = false;
 
     function applyProjectsChestFrame(p) {
       if (!projStage || !projGrid) return;
@@ -705,6 +708,7 @@
         });
       } else if (!projectsChestOpened) {
         projectsChestOpened = true;
+        projLockedOpen = true;
         cards.forEach((card) => {
           card.style.transition = "";
           card.style.animation = "";
@@ -737,22 +741,25 @@
       const vh = window.innerHeight || 800;
       const stickyLine = 74;
 
-      if (band && !cfManualReplay) {
+      if (band && !cfManualReplay && !cfLockedOpen) {
         const rect = band.getBoundingClientRect();
         const scrollable = Math.max(1, band.offsetHeight - vh);
-        // Strictly 0 (closed, zero cards shown) until the chest docks at stickyLine!
-        cfTargetP = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
+        const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
+        // Strictly one-way latch: never closes back up while scrolling!
+        if (computed > cfTargetP) cfTargetP = computed;
       }
 
-      if (projRunway && !projManualReplay) {
+      if (projRunway && !projManualReplay && !projLockedOpen) {
         const rect = projRunway.getBoundingClientRect();
+        let computed = 0;
         if (window.innerWidth > 960) {
           const scrollable = Math.max(1, projRunway.offsetHeight - vh);
-          projTargetP = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
+          computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
         } else {
-          // On mobile: stay strictly closed until user scrolls down onto the chest!
-          projTargetP = rect.top > vh * 0.24 ? 0 : clamp01((vh * 0.24 - rect.top) / (vh * 0.85));
+          computed = rect.top > vh * 0.24 ? 0 : clamp01((vh * 0.24 - rect.top) / (vh * 0.85));
         }
+        // Strictly one-way latch: never closes back up while scrolling!
+        if (computed > projTargetP) projTargetP = computed;
       }
     }
 
@@ -762,10 +769,14 @@
       const startTs = performance.now();
       if (which === "cf") {
         cfManualReplay = true;
+        cfLockedOpen = false;
+        coverflowChestReady = false;
         cfSparked = false;
         cfSmoothP = 0;
       } else {
         projManualReplay = true;
+        projLockedOpen = false;
+        projectsChestOpened = false;
         projSparked = false;
         projSmoothP = 0;
       }
