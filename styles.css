@@ -7332,6 +7332,21 @@ html[lang="fa"] .hero__headline {
 /* ============================================================================
    LOW-RAM / ANDROID 4GB-8GB GPU & MEMORY OPTIMIZATION (ZERO VISUAL LOSS)
    ============================================================================ */
+#about,
+#skills,
+#journey,
+#contact,
+.footer {
+  contain: layout style;
+}
+
+#timelineProgress {
+  height: 100% !important;
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
 html.tab-hidden *,
 html.tab-hidden *::before,
 html.tab-hidden *::after {

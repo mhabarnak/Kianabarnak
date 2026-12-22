@@ -672,6 +672,7 @@
 
     // On-demand RAF loop (runs ONLY while scrolling/unlocking Lock #1 -> 0% idle CPU!)
     let chestRafId = 0;
+    let releaseIdleTimer = null;
 
     function computeScrollTargets() {
       const vh = window.innerHeight || 800;
@@ -685,10 +686,18 @@
           const snapped = computed >= 0.88 ? 1 : computed;
           if (snapped > cfTargetP) cfTargetP = snapped;
         } else if (!band.classList.contains("is-unlocked-free") && rect.bottom < -120) {
-          const oldH = band.offsetHeight;
-          band.classList.add("is-unlocked-free");
-          const newH = band.offsetHeight;
-          if (oldH > newH) window.scrollBy(0, -(oldH - newH));
+          // Defer runway collapse until scrolling completely stops -> ZERO lag entering #about!
+          clearTimeout(releaseIdleTimer);
+          releaseIdleTimer = setTimeout(() => {
+            if (!band || band.classList.contains("is-unlocked-free")) return;
+            const r = band.getBoundingClientRect();
+            if (r.bottom >= -120) return;
+            const oldH = band.offsetHeight;
+            band.classList.add("is-unlocked-free");
+            const newH = band.offsetHeight;
+            if (oldH > newH) window.scrollBy(0, -(oldH - newH));
+            if (typeof refreshScrollMetrics === "function") refreshScrollMetrics();
+          }, 260);
         }
       }
     }
@@ -944,26 +953,61 @@
     }, { passive: true });
   })();
 
-  // Scroll state + Active nav highlight + Mobile Dock + Progress Beam (rAF-throttled)
+  // Scroll state + Active nav highlight + Mobile Dock + Progress Beam (ZERO layout thrashing!)
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
   const dockLinks = Array.from(document.querySelectorAll(".mobile-dock__item"));
   const mobileDock = document.getElementById("mobileDock");
   const scrollProgressEl = document.getElementById("scrollProgress");
+  const wideStageEl = document.getElementById("widePortraitStage");
+  const timelineEl = document.getElementById("timelineContainer");
+  const timelineProgressEl = document.getElementById("timelineProgress");
   const sections = ["home", "about", "projects", "skills", "journey", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   let scrollTicking = false;
+  let isActivelyScrolling = false;
+  let activeScrollTimer = null;
+  let lastActiveId = "home";
+  let cachedDocHeight = 1;
+  let cachedVh = window.innerHeight || 800;
+  let cachedVw = window.innerWidth || 1200;
+  let cachedSectionTops = [];
+  let cachedTimelineTop = 0;
+  let cachedTimelineHeight = 1;
+
+  function refreshScrollMetrics() {
+    cachedVh = window.innerHeight || 800;
+    cachedVw = window.innerWidth || 1200;
+    cachedDocHeight = Math.max(1, document.documentElement.scrollHeight - cachedVh);
+    cachedSectionTops = sections.map((sec) => ({ id: sec.id, top: sec.offsetTop }));
+    if (timelineEl) {
+      const r = timelineEl.getBoundingClientRect();
+      cachedTimelineTop = r.top + window.scrollY;
+      cachedTimelineHeight = Math.max(1, r.height);
+    }
+  }
+
+  let resizeMetricsTimer = null;
+  window.addEventListener(
+    "resize",
+    () => {
+      clearTimeout(resizeMetricsTimer);
+      resizeMetricsTimer = setTimeout(refreshScrollMetrics, 140);
+    },
+    { passive: true }
+  );
+  window.addEventListener("load", refreshScrollMetrics, { passive: true });
+  setTimeout(refreshScrollMetrics, 350);
 
   function onScroll() {
     scrollTicking = false;
     const scrollY = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     navbar?.classList.toggle("is-scrolled", scrollY > 36);
 
     // Top GPU scroll progress beam
-    if (scrollProgressEl && docHeight > 0) {
-      const ratio = Math.min(1, Math.max(0, scrollY / docHeight));
+    if (scrollProgressEl && cachedDocHeight > 0) {
+      const ratio = Math.min(1, Math.max(0, scrollY / cachedDocHeight));
       scrollProgressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
@@ -973,43 +1017,47 @@
     }
 
     // Gently dim the fixed wide portrait backdrop as user scrolls below the hero
-    const wideStage = document.getElementById("widePortraitStage");
-    if (wideStage && window.innerWidth > 960) {
-      const progress = Math.min(1, scrollY / (window.innerHeight * 0.85));
-      const opacity = 1 - progress * 0.78; // 1.0 in hero -> 0.22 cinematic backdrop while scrolling
-      wideStage.style.opacity = opacity.toFixed(3);
+    if (wideStageEl && cachedVw > 960) {
+      const progress = Math.min(1, scrollY / (cachedVh * 0.85));
+      const opacity = 1 - progress * 0.78;
+      wideStageEl.style.opacity = opacity.toFixed(3);
     }
 
-    // Active section highlight (navbar + mobile dock)
-    const offset = scrollY + window.innerHeight * 0.32;
+    // Active section highlight (only touches DOM when active section changes!)
+    const offset = scrollY + cachedVh * 0.32;
     let activeId = "home";
-    for (const sec of sections) {
-      if (sec.offsetTop <= offset) {
-        activeId = sec.id;
+    for (let i = 0; i < cachedSectionTops.length; i++) {
+      if (cachedSectionTops[i].top <= offset) {
+        activeId = cachedSectionTops[i].id;
       }
     }
-    navLinks.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`);
-    });
-    dockLinks.forEach((link) => {
-      const target = link.dataset.dockTarget;
-      link.classList.toggle("active", target === activeId || (target === "home" && activeId === "about"));
-    });
+    if (activeId !== lastActiveId) {
+      lastActiveId = activeId;
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`);
+      });
+      dockLinks.forEach((link) => {
+        const target = link.dataset.dockTarget;
+        link.classList.toggle("active", target === activeId || (target === "home" && activeId === "about"));
+      });
+    }
 
-    // Update vertical timeline progress bar smoothly
-    const timeline = document.getElementById("timelineContainer");
-    const progressEl = document.getElementById("timelineProgress");
-    if (timeline && progressEl) {
-      const rect = timeline.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const pct = Math.min(1, Math.max(0, (vh * 0.72 - rect.top) / rect.height));
-      progressEl.style.height = `${(pct * 100).toFixed(1)}%`;
+    // GPU-only vertical timeline progress bar (zero layout reflow!)
+    if (timelineProgressEl && cachedTimelineHeight > 1) {
+      const rectTop = cachedTimelineTop - scrollY;
+      const pct = Math.min(1, Math.max(0, (cachedVh * 0.72 - rectTop) / cachedTimelineHeight));
+      timelineProgressEl.style.transform = `scaleY(${pct.toFixed(4)})`;
     }
   }
 
   window.addEventListener(
     "scroll",
     () => {
+      isActivelyScrolling = true;
+      clearTimeout(activeScrollTimer);
+      activeScrollTimer = setTimeout(() => {
+        isActivelyScrolling = false;
+      }, 130);
       if (!scrollTicking) {
         scrollTicking = true;
         requestAnimationFrame(onScroll);
@@ -1687,7 +1735,7 @@
 
     function frame(now) {
       requestAnimationFrame(frame);
-      if (document.hidden || w <= 0) return;
+      if (document.hidden || w <= 0 || isActivelyScrolling) return;
 
       const mobile = isMobileView();
       const minInterval = isLowEndDevice ? 42 : mobile ? 33 : 16; // 24fps on low-RAM Android, 30fps on phones, 60fps desktop
@@ -2006,21 +2054,34 @@
       }
       scheduleBlink();
 
-      function lookAtPoint(px, py) {
-        orbs.forEach((orb) => {
-          const iris = orb.querySelector(".eye-iris");
-          if (!iris) return;
+      const eyePairs = orbs
+        .map((orb) => ({ orb, iris: orb.querySelector(".eye-iris") }))
+        .filter((p) => p.iris);
+
+      let eyeRaf = 0;
+      let pendingX = 0;
+      let pendingY = 0;
+
+      function flushEyeLook() {
+        eyeRaf = 0;
+        const vh = window.innerHeight;
+        for (let i = 0; i < eyePairs.length; i++) {
+          const { orb, iris } = eyePairs[i];
           const rect = orb.getBoundingClientRect();
-          if (rect.width === 0 || rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
-          const cx = rect.left + rect.width / 2;
-          const cy = rect.top + rect.height / 2;
-          const angle = Math.atan2(py - cy, px - cx);
+          if (rect.width === 0 || rect.bottom < -80 || rect.top > vh + 80) continue;
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.5;
+          const angle = Math.atan2(pendingY - cy, pendingX - cx);
           const maxMove = rect.width * 0.22;
-          const dist = Math.min(maxMove, Math.hypot(px - cx, py - cy) * 0.085);
-          const tx = Math.cos(angle) * dist;
-          const ty = Math.sin(angle) * dist;
-          iris.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
-        });
+          const dist = Math.min(maxMove, Math.hypot(pendingX - cx, pendingY - cy) * 0.085);
+          iris.style.transform = `translate3d(${(Math.cos(angle) * dist).toFixed(1)}px, ${(Math.sin(angle) * dist).toFixed(1)}px, 0)`;
+        }
+      }
+
+      function lookAtPoint(px, py) {
+        pendingX = px;
+        pendingY = py;
+        if (!eyeRaf) eyeRaf = requestAnimationFrame(flushEyeLook);
       }
 
       window.addEventListener("pointermove", (e) => lookAtPoint(e.clientX, e.clientY), { passive: true });
