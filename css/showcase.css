@@ -1,0 +1,254 @@
+/* ============================================================================
+   PROJECT SHOWCASE — row of tilted 3D screenshots (positions set by showcase.js)
+   ============================================================================ */
+.showcase {
+  --panel-w: clamp(300px, 32vw, 540px);
+  position: relative;
+  background: rgba(8, 8, 10, 0.62);
+  padding-block: clamp(44px, 6vw, 84px);
+  overflow-x: clip;
+}
+
+.showcase__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.showcase__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.showcase__hint {
+  max-width: 44ch;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.showcase__viewport {
+  position: relative;
+  height: calc(var(--panel-w) * 1.04);
+}
+
+.showcase__viewport::before {
+  content: "";
+  position: absolute;
+  inset: 4% 14%;
+  background: radial-gradient(closest-side, rgba(229, 9, 37, 0.24), rgba(229, 9, 37, 0));
+  pointer-events: none;
+}
+
+.showcase__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+.showcase__stage:active {
+  cursor: grabbing;
+}
+
+.panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--panel-w);
+  aspect-ratio: 16 / 11;
+  margin: calc(var(--panel-w) * -0.34) 0 0 calc(var(--panel-w) * -0.5);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #121115;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 34px 48px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* ---------- Round arrows ---------- */
+.showcase__arrow {
+  position: absolute;
+  z-index: 60;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f5f4f2;
+  color: #0b0a0c;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, background-color 0.25s ease, color 0.25s ease, transform 0.35s var(--ease-expo);
+}
+
+.showcase.is-unlocked .showcase__arrow {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.9s, 0s, 0s, 0s;
+}
+
+.showcase__arrow:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.showcase__arrow svg {
+  width: 21px;
+  height: 21px;
+}
+
+.showcase__arrow--left { left: 19%; }
+.showcase__arrow--right { right: 19%; }
+
+/* ---------- Caption ---------- */
+.showcase__foot {
+  min-height: 142px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease 0.9s;
+}
+
+.showcase.is-unlocked .showcase__foot {
+  opacity: 1;
+  visibility: visible;
+}
+
+.showcase__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 800;
+}
+
+.showcase__line {
+  max-width: 84ch;
+  margin: 6px auto 0;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.showcase__links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 16px;
+}
+
+.showcase__live {
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: #f5f4f2;
+  color: #0b0a0c;
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.showcase__live:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.showcase__live[hidden] {
+  display: none;
+}
+
+.showcase__details {
+  padding-block: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 6px;
+}
+
+/* ---------- Padlock in front of the row ---------- */
+.showcase .lock-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(0.55, 0, 0.85, 0.4), opacity 0.5s ease 0.2s, visibility 0s linear 0.8s;
+}
+
+.showcase .lock-box {
+  pointer-events: auto;
+}
+
+.showcase.is-unlocked .lock-stage {
+  transform: translateY(150px) rotate(9deg);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.showcase.is-unlocked .lock-box {
+  animation: none;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .showcase {
+    --panel-w: min(74vw, 420px);
+    padding-block: 36px 48px;
+  }
+
+  .showcase__viewport { height: calc(var(--panel-w) * 1.2); min-height: 300px; }
+  .showcase__stage {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+  .showcase__arrow { width: 44px; height: 44px; margin-top: -22px; }
+  .showcase__arrow--left { left: 10px; }
+  .showcase__arrow--right { right: 10px; }
+  .showcase__foot { min-height: 172px; }
+}
+
+/* Weak machines: same slider, cheaper surroundings */
+body.perf-lite .showcase .lock-box {
+  filter: none;
+  animation: none;
+}
+
+body.perf-lite .panel {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+body.perf-lite .showcase__stage {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+body.perf-lite .showcase__viewport::after {
+  content: "";
+  position: absolute;
+  z-index: 55;
+  inset: 0;
+  background: linear-gradient(90deg, #080809, transparent 13%, transparent 87%, #080809);
+  pointer-events: none;
+}

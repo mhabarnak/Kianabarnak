@@ -51,7 +51,7 @@ function renderLanguage(lang) {
     footerLocation.textContent = isFa ? CFG.contactInfo.locationFa : CFG.contactInfo.locationEn;
   }
 
-  window.KianLibrary.render();
+  window.KianShowcase.render();
   window.KianLab.render();
   renderAbout(data.about);
   renderProjectFilters(data.projects.categories);
