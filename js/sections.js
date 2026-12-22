@@ -1,9 +1,14 @@
 // About text and project grid with filters.
 "use strict";
 
-function renderProjectVisualHtml(proj) {
+// sizes: how wide the picture is shown, so the browser can take the smaller file (config imageSmall)
+function projectSrcset(proj, sizes) {
+  return sizes && proj.imageSmall ? ` srcset="${proj.imageSmall} 640w, ${proj.image} 1024w" sizes="${sizes}"` : "";
+}
+
+function renderProjectVisualHtml(proj, sizes) {
   if (proj.image) {
-    return `<img src="${proj.image}" alt="${proj.title}" class="project-cover-img" draggable="false" loading="lazy" decoding="async" />`;
+    return `<img src="${proj.image}"${projectSrcset(proj, sizes)} alt="${proj.title}" class="project-cover-img" draggable="false" loading="lazy" decoding="async" />`;
   }
   return `
     <div class="art-canvas">
@@ -74,7 +79,7 @@ function renderProjects(projectsData) {
     <article class="project-card" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="${proj.title}">
       <div class="project-card__visual">
         <span class="project-card__badge ${proj.isReal ? "project-card__badge--live" : ""}">${proj.isReal ? proj.status : projectsData.placeholderBadge}</span>
-        ${renderProjectVisualHtml(proj)}
+        ${renderProjectVisualHtml(proj, "(max-width: 960px) 50vw, 430px")}
       </div>
       <div class="project-card__body">
         <div class="project-card__top">

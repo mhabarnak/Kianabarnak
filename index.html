@@ -12,16 +12,32 @@
   <script>
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
+
+    // Device class, set before the first paint so weak devices never draw the heavy version.
+    // perf-lite: phones, up to 4 cores or 4 GB. perf-min: up to 2 GB, or 2 cores when memory is not reported.
+    (function () {
+      var nav = navigator;
+      var touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+      var android = /Android/i.test(nav.userAgent || "");
+      var cores = nav.hardwareConcurrency;
+      var memory = nav.deviceMemory;
+      var min = memory ? memory <= 2 : cores <= 2;
+      var low = min || cores <= 4 || memory <= (android || touch ? 8 : 4) || android || !!(nav.connection && nav.connection.saveData);
+      window.KIAN_DEVICE = { touch: touch, low: low };
+      var root = document.documentElement;
+      if (low || touch) root.classList.add("perf-lite");
+      if (min) root.classList.add("perf-min");
+    })();
   </script>
 
   <!-- Preload transparent portrait cutout & brand logo for instant LCP -->
   <link rel="preload" as="image" href="assets/images/logo-ka-full.png" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="assets/images/portrait-cutout.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/images/portrait-cutout.webp" imagesrcset="assets/images/portrait-cutout-900.webp 900w, assets/images/portrait-cutout.webp 1360w" imagesizes="(max-width: 960px) calc(clamp(320px, 44vh, 420px) * 1.776), 100vw" fetchpriority="high" />
 
   <!-- Vazirmatn & JetBrains Mono are served from this site; Satoshi & General Sans (Fontshare)
        load without blocking the page, so it opens even where outside servers are unreachable -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/vazirmatn-arabic.woff2" crossorigin />
-  <link rel="stylesheet" href="css/fonts.css?v=64" />
+  <link rel="stylesheet" href="css/fonts.css?v=66" />
   <link
     href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=general-sans@400,500,600,700&display=swap"
     rel="stylesheet"
@@ -30,10 +46,10 @@
   />
 
   <link rel="icon" type="image/png" href="assets/images/logo-ka-mark.png" />
-  <link rel="stylesheet" href="css/styles.css?v=64" />
-  <link rel="stylesheet" href="css/showcase.css?v=64" />
-  <link rel="stylesheet" href="css/lab.css?v=64" />
-  <link rel="stylesheet" href="css/estimate.css?v=64" />
+  <link rel="stylesheet" href="css/styles.css?v=66" />
+  <link rel="stylesheet" href="css/showcase.css?v=66" />
+  <link rel="stylesheet" href="css/lab.css?v=66" />
+  <link rel="stylesheet" href="css/estimate.css?v=66" />
   <noscript><style>.preloader { display: none !important; } html { overflow-y: auto !important; }</style></noscript>
 </head>
 <body class="is-loading">
@@ -62,7 +78,7 @@
     <div class="side-glow side-glow--right"></div>
     <div class="wide-portrait-3d" id="widePortrait3D">
       <picture style="display: contents">
-        <source srcset="assets/images/portrait-cutout.webp" type="image/webp" />
+        <source srcset="assets/images/portrait-cutout-900.webp 900w, assets/images/portrait-cutout.webp 1360w" sizes="(max-width: 960px) calc(clamp(320px, 44vh, 420px) * 1.776), 100vw" type="image/webp" />
         <img
           src="assets/images/portrait-cutout.png"
           alt="Kianabarnak — Website Developer Portrait"
@@ -347,7 +363,7 @@
       <!-- Mobile Wide Portrait Frame (true transparent cutout over unified 3D background!) -->
       <div class="hero__mobile-wide-portrait" aria-hidden="true">
         <picture style="display: contents">
-          <source srcset="assets/images/portrait-cutout.webp" type="image/webp" />
+          <source srcset="assets/images/portrait-cutout-900.webp 900w, assets/images/portrait-cutout.webp 1360w" sizes="(max-width: 960px) calc(clamp(320px, 44vh, 420px) * 1.776), 100vw" type="image/webp" />
           <img
             src="assets/images/portrait-cutout.png"
             alt="Kianabarnak"
@@ -1192,29 +1208,29 @@
   </script>
 
   <!-- Plain scripts sharing one scope, so the site also opens straight from disk. Order matters. -->
-  <script src="js/config.js?v=64" defer></script>
-  <script src="js/estimate-prices.js?v=64" defer></script>
-  <script src="js/environment.js?v=64" defer></script>
-  <script src="js/icons.js?v=64" defer></script>
-  <script src="js/language.js?v=64" defer></script>
-  <script src="js/showcase.js?v=64" defer></script>
-  <script src="js/lab.js?v=64" defer></script>
-  <script src="js/sections.js?v=64" defer></script>
-  <script src="js/skills-timeline.js?v=64" defer></script>
-  <script src="js/project-modal.js?v=64" defer></script>
-  <script src="js/navigation.js?v=64" defer></script>
-  <script src="js/contact.js?v=64" defer></script>
-  <script src="js/estimate.js?v=65" defer></script>
-  <script src="js/likes.js?v=64" defer></script>
-  <script src="js/cursor.js?v=64" defer></script>
-  <script src="js/entrance.js?v=64" defer></script>
-  <script src="js/tilt.js?v=64" defer></script>
-  <script src="js/background.js?v=64" defer></script>
-  <script src="js/code-terminal.js?v=64" defer></script>
-  <script src="js/eyes.js?v=64" defer></script>
-  <script src="js/protection.js?v=64" defer></script>
-  <script src="js/playground.js?v=64" defer></script>
-  <script src="js/notifications.js?v=64" defer></script>
-  <script src="js/main.js?v=64" defer></script>
+  <script src="js/config.js?v=66" defer></script>
+  <script src="js/estimate-prices.js?v=66" defer></script>
+  <script src="js/environment.js?v=66" defer></script>
+  <script src="js/icons.js?v=66" defer></script>
+  <script src="js/language.js?v=66" defer></script>
+  <script src="js/showcase.js?v=66" defer></script>
+  <script src="js/lab.js?v=66" defer></script>
+  <script src="js/sections.js?v=66" defer></script>
+  <script src="js/skills-timeline.js?v=66" defer></script>
+  <script src="js/project-modal.js?v=66" defer></script>
+  <script src="js/navigation.js?v=66" defer></script>
+  <script src="js/contact.js?v=66" defer></script>
+  <script src="js/estimate.js?v=66" defer></script>
+  <script src="js/likes.js?v=66" defer></script>
+  <script src="js/cursor.js?v=66" defer></script>
+  <script src="js/entrance.js?v=66" defer></script>
+  <script src="js/tilt.js?v=66" defer></script>
+  <script src="js/background.js?v=66" defer></script>
+  <script src="js/code-terminal.js?v=66" defer></script>
+  <script src="js/eyes.js?v=66" defer></script>
+  <script src="js/protection.js?v=66" defer></script>
+  <script src="js/playground.js?v=66" defer></script>
+  <script src="js/notifications.js?v=66" defer></script>
+  <script src="js/main.js?v=66" defer></script>
 </body>
 </html>

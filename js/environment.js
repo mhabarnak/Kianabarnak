@@ -12,22 +12,11 @@ if (!window.location.hash) {
 }
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const isTouchDevice = window.matchMedia("(hover: none), (pointer: coarse)").matches;
-const isAndroid = /Android/i.test(navigator.userAgent || "");
-const isLowEndDevice =
-  (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4) ||
-  (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= (isAndroid || isTouchDevice ? 8 : 4)) ||
-  isAndroid ||
-  Boolean(navigator.connection && navigator.connection.saveData);
-
-if (isLowEndDevice || isTouchDevice) {
-  document.body.classList.add("perf-lite");
-  document.documentElement.classList.add("perf-lite");
+// Detected by the inline script at the top of index.html, before the first paint
+const { touch: isTouchDevice, low: isLowEndDevice } = window.KIAN_DEVICE;
+for (const name of ["perf-lite", "perf-min"]) {
+  document.body.classList.toggle(name, document.documentElement.classList.contains(name));
 }
-
-// 1-2 GB devices: also drop blur layers and reserved GPU layers (see "Very low memory" in styles.css)
-const isVeryLowMemory = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2;
-if (isVeryLowMemory) document.body.classList.add("perf-min");
 
 document.addEventListener("visibilitychange", () => {
   document.documentElement.classList.toggle("tab-hidden", document.hidden);

@@ -123,6 +123,7 @@ window.KIAN_CONFIG = {
             isReal: true,
             year: "2026",
             image: "assets/images/project-euroturk.jpg",
+            imageSmall: "assets/images/project-euroturk-640.jpg",
             visualStyle: "editorial-web",
             tags: ["Full Website", "Bilingual FA/EN", "Comparison & Calculator", "AI Assistant"],
             description:
@@ -141,6 +142,7 @@ window.KIAN_CONFIG = {
             isReal: true,
             year: "2026",
             image: "assets/images/project-forsat.jpg",
+            imageSmall: "assets/images/project-forsat-640.jpg",
             visualStyle: "editorial-web",
             tags: ["Full Website", "Real Estate", "Citizenship Calculator", "Responsive UI"],
             description:
@@ -159,6 +161,7 @@ window.KIAN_CONFIG = {
             isReal: true,
             year: "2026",
             image: "assets/images/project-jarahabzar.jpg",
+            imageSmall: "assets/images/project-jarahabzar-640.jpg",
             visualStyle: "editorial-ui",
             tags: ["E-Commerce Store", "Medical Equipment", "Product Catalog", "Responsive UX"],
             description:
@@ -386,6 +389,7 @@ window.KIAN_CONFIG = {
             isReal: true,
             year: "2026",
             image: "assets/images/project-euroturk.jpg",
+            imageSmall: "assets/images/project-euroturk-640.jpg",
             visualStyle: "editorial-web",
             tags: ["پیاده‌سازی کامل سایت", "دوزبانه FA/EN", "مقایسه و ماشین‌حساب", "دستیار هوشمند AI"],
             description:
@@ -404,6 +408,7 @@ window.KIAN_CONFIG = {
             isReal: true,
             year: "2026",
             image: "assets/images/project-forsat.jpg",
+            imageSmall: "assets/images/project-forsat-640.jpg",
             visualStyle: "editorial-web",
             tags: ["پیاده‌سازی کامل سایت", "املاک استانبول", "ماشین‌حساب شهروندی", "طراحی واکنش‌گرا"],
             description:
@@ -422,6 +427,7 @@ window.KIAN_CONFIG = {
             isReal: true,
             year: "2026",
             image: "assets/images/project-jarahabzar.jpg",
+            imageSmall: "assets/images/project-jarahabzar-640.jpg",
             visualStyle: "editorial-ui",
             tags: ["فروشگاه اینترنتی", "تجهیزات پزشکی", "دسته‌بندی محصولات", "تجربه کاربری روان"],
             description:

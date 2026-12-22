@@ -244,7 +244,7 @@ window.KianShowcase = (function () {
     const copies = Math.ceil(MIN_PANELS / items.length);
     el.stage.innerHTML = Array.from({ length: copies }, () => items)
       .flat()
-      .map((p) => `<div class="panel"><img src="${p.image}" alt="" width="1024" height="640" draggable="false" decoding="async" /></div>`)
+      .map((p) => `<div class="panel"><img src="${p.image}"${projectSrcset(p, "(max-width: 960px) min(87vw, 490px), min(38vw, 630px)")} alt="" width="1024" height="640" draggable="false" loading="lazy" decoding="async" /></div>`)
       .join("");
     panels = [...el.stage.children];
     el.heading.textContent = content.showcase.heading;
