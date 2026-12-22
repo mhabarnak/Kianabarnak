@@ -1,0 +1,37 @@
+# Kianabarnak
+
+Personal portfolio of Kian Abarnak. Static site, Persian and English, no build step.
+
+Live: https://mkabarnak.github.io/Kianabarnak/
+
+## Structure
+
+```
+index.html              Page markup
+css/
+  fonts.css             Self-hosted fonts
+  styles.css            All styles
+js/
+  config.js             All text, links, projects and changelog (edit content here)
+  environment.js        Device detection, safe storage, shared state
+  language.js           Renders text for the selected language
+  coverflow.js, lock.js 3D project slider and the padlock that reveals it
+  sections.js, skills-timeline.js, project-modal.js, contact.js, likes.js, notifications.js
+  navigation.js         Menu, scroll state, active links, language button
+  entrance.js           Preloader and entrance animation
+  background.js, cursor.js, tilt.js, eyes.js, playground.js, code-terminal.js
+                        Visual effects
+  protection.js         Copy and right-click protection
+  main.js               Starts everything (loaded last)
+  vendor/               GSAP 3.12.7
+assets/
+  fonts/                Vazirmatn, JetBrains Mono
+  images/               Images used by the site
+  images/originals/     Source images, not loaded by the site
+```
+
+## Good to know
+
+- The files in `js/` are plain scripts that share one scope and load in the order listed in `index.html`.
+- After changing a CSS or JS file, raise its `?v=` number in `index.html` so visitors get the new version.
+- To preview, open `index.html` in a browser.
