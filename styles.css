@@ -55,6 +55,8 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.16) #080808;
 }
@@ -6476,10 +6478,11 @@ html[lang="fa"] .hero__headline {
    ============================================================================ */
 .featured-slider-band {
   position: relative;
-  min-height: 165vh;
+  min-height: 138vh;
   padding-block: clamp(28px, 3.5vw, 52px);
   overflow-x: clip;
   overflow-y: visible;
+  overflow-anchor: none;
 }
 
 .chest-theatre-sticky {
@@ -6612,7 +6615,7 @@ html[lang="fa"] .hero__headline {
 
 @media (max-width: 640px) {
   .featured-slider-band {
-    min-height: 185vh;
+    min-height: 145vh;
   }
 
   .chest-theatre-sticky {

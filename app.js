@@ -670,35 +670,19 @@
       }
     }
 
-    // On-demand RAF loop (runs ONLY while scrolling/unlocking Lock #1 -> 0% idle CPU!)
+    // On-demand RAF loop (runs ONLY while scrolling/unlocking Lock #1 -> 0% idle CPU, 0px layout jump!)
     let chestRafId = 0;
-    let releaseIdleTimer = null;
 
     function computeScrollTargets() {
       const vh = window.innerHeight || 800;
       const stickyLine = 74;
 
-      if (band && !cfManualReplay) {
+      if (band && !cfManualReplay && !cfLockedOpen) {
         const rect = band.getBoundingClientRect();
-        if (!cfLockedOpen) {
-          const scrollable = Math.max(1, band.offsetHeight - vh);
-          const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
-          const snapped = computed >= 0.88 ? 1 : computed;
-          if (snapped > cfTargetP) cfTargetP = snapped;
-        } else if (!band.classList.contains("is-unlocked-free") && rect.bottom < -120) {
-          // Defer runway collapse until scrolling completely stops -> ZERO lag entering #about!
-          clearTimeout(releaseIdleTimer);
-          releaseIdleTimer = setTimeout(() => {
-            if (!band || band.classList.contains("is-unlocked-free")) return;
-            const r = band.getBoundingClientRect();
-            if (r.bottom >= -120) return;
-            const oldH = band.offsetHeight;
-            band.classList.add("is-unlocked-free");
-            const newH = band.offsetHeight;
-            if (oldH > newH) window.scrollBy(0, -(oldH - newH));
-            if (typeof refreshScrollMetrics === "function") refreshScrollMetrics();
-          }, 260);
-        }
+        const scrollable = Math.max(1, band.offsetHeight - vh);
+        const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
+        const snapped = computed >= 0.85 ? 1 : computed;
+        if (snapped > cfTargetP) cfTargetP = snapped;
       }
     }
 
@@ -1544,10 +1528,10 @@
 
     gsap.utils.toArray(".reveal-up").forEach((el) => {
       gsap.from(el, {
-        y: 34,
+        y: 16,
         opacity: 0,
-        duration: 0.9,
-        ease: "expo.out",
+        duration: 0.65,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: el,
           start: "top 86%",
