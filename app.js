@@ -511,160 +511,176 @@
   }
 
   // --------------------------------------------------------------------------
-  // 3D Obsidian & Crimson Treasure Chest Launch Sequence for Projects
+  // 3D Obsidian & Crimson Treasure Chest Launch Sequence (Coverflow + Projects)
   // --------------------------------------------------------------------------
   let projectsChestOpened = false;
-  let projectsChestAnimating = false;
 
-  function spawnChestSparks() {
-    const container = document.getElementById("chestSparks");
+  function spawnChestSparks(sparksId) {
+    const container = document.getElementById(sparksId);
     if (!container || prefersReducedMotion) return;
     container.innerHTML = "";
-    const count = isTouchDevice ? 8 : 14;
+    const count = isTouchDevice ? 10 : 18;
     for (let i = 0; i < count; i++) {
       const spark = document.createElement("span");
       spark.className = "chest-spark";
-      const angle = ((i / (count - 1)) - 0.5) * 140 + (Math.random() - 0.5) * 20;
-      const dist = 70 + Math.random() * 95;
+      const angle = ((i / (count - 1)) - 0.5) * 145 + (Math.random() - 0.5) * 20;
+      const dist = 85 + Math.random() * 115;
       const rad = (angle * Math.PI) / 180;
       const tx = Math.sin(rad) * dist;
-      const ty = -Math.cos(rad) * dist - 20;
+      const ty = -Math.cos(rad) * dist - 24;
       spark.style.setProperty("--tx", `${tx.toFixed(0)}px`);
       spark.style.setProperty("--ty", `${ty.toFixed(0)}px`);
       spark.style.setProperty("--sz", `${(4 + Math.random() * 5).toFixed(0)}px`);
-      spark.style.setProperty("--dur", `${(0.75 + Math.random() * 0.55).toFixed(2)}s`);
-      spark.style.animationDelay = `${(Math.random() * 0.16).toFixed(2)}s`;
+      spark.style.setProperty("--dur", `${(0.8 + Math.random() * 0.55).toFixed(2)}s`);
+      spark.style.animationDelay = `${(Math.random() * 0.18).toFixed(2)}s`;
       container.appendChild(spark);
-      setTimeout(() => spark.remove(), 1450);
+      setTimeout(() => spark.remove(), 1550);
     }
   }
 
-  function launchProjectsFromChest(isReplay = false) {
-    const stage = document.getElementById("projectsChestStage");
-    const chestBtn = document.getElementById("projectsChestBtn");
-    const grid = document.getElementById("projectsGrid");
-    if (!stage || !chestBtn || !grid) return;
-    if (projectsChestAnimating) return;
+  function setupChestLauncher({ stageId, btnId, sparksId, containerId, cardSelector, isCoverflow = false }) {
+    const stage = document.getElementById(stageId);
+    const chestBtn = document.getElementById(btnId);
+    const container = document.getElementById(containerId);
+    if (!stage || !chestBtn || !container) return;
 
-    const cards = Array.from(grid.querySelectorAll(".project-card"));
-    if (prefersReducedMotion || typeof Element.prototype.animate !== "function") {
-      projectsChestOpened = true;
-      stage.classList.add("is-open");
-      grid.classList.remove("is-awaiting-chest");
-      return;
-    }
+    let opened = false;
+    let animating = false;
 
-    projectsChestAnimating = true;
-    projectsChestOpened = true;
+    function launch(isReplay = false) {
+      if (animating) return;
+      const cards = Array.from(container.querySelectorAll(cardSelector));
+      if (!cards.length) return;
 
-    if (isReplay) {
-      stage.classList.remove("is-open");
-    }
+      if (prefersReducedMotion || typeof Element.prototype.animate !== "function") {
+        opened = true;
+        if (!isCoverflow) projectsChestOpened = true;
+        stage.classList.add("is-open");
+        container.classList.remove("is-awaiting-chest");
+        return;
+      }
 
-    // 1. Hide cards inside the chest before launch
-    grid.classList.add("is-awaiting-chest");
-    chestBtn.classList.remove("is-charging");
-    void chestBtn.offsetWidth;
-    chestBtn.classList.add("is-charging");
+      animating = true;
+      opened = true;
+      if (!isCoverflow) projectsChestOpened = true;
 
-    // 2. Swing the 3D lid open & fire crimson volumetric light + sparks
-    setTimeout(() => {
+      if (isReplay) {
+        stage.classList.remove("is-open");
+      }
+
+      // 1. Keep cards tucked inside the closed chest while chest shakes & unlocks
+      container.classList.add("is-awaiting-chest");
       chestBtn.classList.remove("is-charging");
-      stage.classList.add("is-open");
-      spawnChestSparks();
-    }, 280);
+      void chestBtn.offsetWidth;
+      chestBtn.classList.add("is-charging");
 
-    // 3. Launch each project card out of the open chest mouth in order!
-    setTimeout(() => {
-      const chestRect = chestBtn.getBoundingClientRect();
-      const chestOriginX = chestRect.left + chestRect.width * 0.5;
-      const chestOriginY = chestRect.top + chestRect.height * 0.34;
-
-      grid.classList.remove("is-awaiting-chest");
-
-      let maxEndMs = 0;
-      cards.forEach((card, idx) => {
-        const cardRect = card.getBoundingClientRect();
-        const cardCenterX = cardRect.left + cardRect.width * 0.5;
-        const cardCenterY = cardRect.top + cardRect.height * 0.5;
-
-        const dx = chestOriginX - cardCenterX;
-        const dy = chestOriginY - cardCenterY;
-        const spreadTilt = (idx - (cards.length - 1) / 2) * 11;
-        const delay = idx * 175;
-        const duration = 880;
-        maxEndMs = Math.max(maxEndMs, delay + duration);
-
-        card.style.opacity = "0";
-        const anim = card.animate(
-          [
-            {
-              transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.12) rotate(${(-spreadTilt).toFixed(1)}deg)`,
-              opacity: 0,
-              offset: 0,
-            },
-            {
-              transform: `translate3d(${(dx * 0.52).toFixed(1)}px, ${(dy - 125).toFixed(1)}px, 0) scale(0.68) rotate(${(spreadTilt * 0.65).toFixed(1)}deg)`,
-              opacity: 1,
-              offset: 0.34,
-            },
-            {
-              transform: `translate3d(0px, -12px, 0) scale(1.035) rotate(0deg)`,
-              opacity: 1,
-              offset: 0.78,
-            },
-            {
-              transform: `translate3d(0px, 0px, 0) scale(1) rotate(0deg)`,
-              opacity: 1,
-              offset: 1,
-            },
-          ],
-          {
-            duration,
-            delay,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            fill: "both",
-          }
-        );
-
-        anim.onfinish = () => {
-          card.style.opacity = "";
-          card.style.transform = "";
-          anim.cancel();
-        };
-      });
-
+      // 2. Swing 3D lid open & fire crimson beam + sparks
       setTimeout(() => {
-        projectsChestAnimating = false;
-      }, maxEndMs + 80);
-    }, 470);
-  }
+        chestBtn.classList.remove("is-charging");
+        stage.classList.add("is-open");
+        spawnChestSparks(sparksId);
+      }, 380);
 
-  function initProjectsChestObserver() {
-    const projectsSec = document.getElementById("projects");
-    const chestBtn = document.getElementById("projectsChestBtn");
-    if (!projectsSec || !chestBtn) return;
+      // 3. Launch each project card out of the open chest mouth in order!
+      setTimeout(() => {
+        const chestRect = chestBtn.getBoundingClientRect();
+        const chestOriginX = chestRect.left + chestRect.width * 0.5;
+        const chestOriginY = chestRect.top + chestRect.height * 0.34;
 
-    chestBtn.addEventListener("click", () => {
-      launchProjectsFromChest(true);
-    });
+        container.classList.remove("is-awaiting-chest");
+
+        let maxEndMs = 0;
+        cards.forEach((card, idx) => {
+          const finalTransform = isCoverflow ? card.style.transform || "translate(-50%, -50%)" : "translate3d(0px, 0px, 0) scale(1) rotate(0deg)";
+          const finalOpacity = isCoverflow ? Number(card.style.opacity || 1) : 1;
+
+          const cardRect = card.getBoundingClientRect();
+          const cardCenterX = cardRect.left + cardRect.width * 0.5;
+          const cardCenterY = cardRect.top + cardRect.height * 0.5;
+
+          const dx = chestOriginX - cardCenterX;
+          const dy = chestOriginY - cardCenterY;
+          const spreadTilt = (idx - (cards.length - 1) / 2) * 12;
+          const delay = idx * 210;
+          const duration = 960;
+          maxEndMs = Math.max(maxEndMs, delay + duration);
+
+          const startFrame = isCoverflow
+            ? `translate(-50%, -50%) translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.12) rotate(${(-spreadTilt).toFixed(1)}deg)`
+            : `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.12) rotate(${(-spreadTilt).toFixed(1)}deg)`;
+          const apexFrame = isCoverflow
+            ? `translate(-50%, -50%) translate3d(${(dx * 0.45).toFixed(1)}px, ${(dy - 135).toFixed(1)}px, 0) scale(0.72) rotate(${(spreadTilt * 0.65).toFixed(1)}deg)`
+            : `translate3d(${(dx * 0.48).toFixed(1)}px, ${(dy - 135).toFixed(1)}px, 0) scale(0.72) rotate(${(spreadTilt * 0.65).toFixed(1)}deg)`;
+
+          const anim = card.animate(
+            [
+              { transform: startFrame, opacity: 0, offset: 0 },
+              { transform: apexFrame, opacity: 1, offset: 0.36 },
+              { transform: finalTransform, opacity: finalOpacity, offset: 1 },
+            ],
+            {
+              duration,
+              delay,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "both",
+            }
+          );
+
+          anim.onfinish = () => {
+            anim.cancel();
+            if (isCoverflow) {
+              updateCoverflowLayout(0);
+            } else {
+              card.style.opacity = "";
+              card.style.transform = "";
+            }
+          };
+        });
+
+        setTimeout(() => {
+          animating = false;
+        }, maxEndMs + 100);
+      }, 600);
+    }
+
+    chestBtn.addEventListener("click", () => launch(true));
 
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting && !projectsChestOpened) {
+            if (entry.isIntersecting && !opened) {
               obs.disconnect();
-              launchProjectsFromChest(false);
+              // Brief pause so user clearly sees the closed chest before it shakes & opens!
+              setTimeout(() => launch(false), 180);
             }
           });
         },
-        { threshold: 0.16, rootMargin: "0px 0px -60px 0px" }
+        { threshold: 0.7, rootMargin: "0px 0px -10% 0px" }
       );
-      obs.observe(projectsSec);
+      obs.observe(chestBtn);
     } else {
-      launchProjectsFromChest(false);
+      launch(false);
     }
+  }
+
+  function initProjectsChestObserver() {
+    setupChestLauncher({
+      stageId: "coverflowChestStage",
+      btnId: "coverflowChestBtn",
+      sparksId: "coverflowChestSparks",
+      containerId: "heroSliderTrack",
+      cardSelector: ".cf-card",
+      isCoverflow: true,
+    });
+    setupChestLauncher({
+      stageId: "projectsChestStage",
+      btnId: "projectsChestBtn",
+      sparksId: "chestSparks",
+      containerId: "projectsGrid",
+      cardSelector: ".project-card",
+      isCoverflow: false,
+    });
   }
 
   const SKILL_ICONS = {
