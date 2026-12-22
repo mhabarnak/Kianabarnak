@@ -89,9 +89,10 @@ body {
   selection-background-color: var(--accent);
 }
 
-body.is-loading,
-body.menu-open,
-body.modal-open {
+/* Lock on <html>: it owns the page scroll here, and hiding overflow on <body> would break position: sticky */
+html:has(body.is-loading),
+html:has(body.menu-open),
+html:has(body.modal-open) {
   overflow: hidden;
 }
 
@@ -3392,10 +3393,12 @@ html[dir="rtl"] .scroll-progress {
   background: linear-gradient(270deg, #6b0614 0%, #e50925 75%, #ff4d61 100%);
 }
 
-/* Skip offscreen layout & paint on below-the-fold sections for weak devices */
-.section {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 720px;
+/* Decorative loops pause while their section is off screen (class set in app.js).
+   content-visibility is not used here: its estimated heights made menu links land in the wrong place. */
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
 }
 
 /* Tactile Press Micro-Motion */
@@ -7627,10 +7630,36 @@ img {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 
   .cursor-dot,
   .cursor-ring {
     display: none !important;
+  }
+}
+
+/* Small phones: keep the brand name and the menu button fully inside the bar */
+@media (max-width: 430px) {
+  .navbar__inner {
+    gap: 10px;
+  }
+
+  .navbar .nav-actions {
+    gap: 8px;
+  }
+
+  .navbar .brand-mark--ka {
+    gap: 8px;
+  }
+
+  .navbar .brand-mark__text {
+    font-size: clamp(0.75rem, 3.7vw, 1rem);
+  }
+}
+
+@media (max-width: 345px) {
+  .navbar .brand-mark__text {
+    display: none;
   }
 }

@@ -16,23 +16,24 @@
 
   <!-- Preload transparent portrait cutout & brand logo for instant LCP -->
   <link rel="preload" as="image" href="logo-ka-full.png" fetchpriority="high" />
-  <link rel="preload" as="image" href="portrait-cutout.png" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="portrait-cutout.webp" fetchpriority="high" />
 
-  <!-- Premium Typography: Satoshi & General Sans (Fontshare) + Vazirmatn & JetBrains Mono (Google Fonts) -->
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Vazirmatn & JetBrains Mono are served from this site; Satoshi & General Sans (Fontshare)
+       load without blocking the page, so it opens even where outside servers are unreachable -->
+  <link rel="preload" as="font" type="font/woff2" href="fonts/vazirmatn-arabic.woff2" crossorigin />
+  <link rel="stylesheet" href="fonts/fonts.css?v=56" />
   <link
     href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=general-sans@400,500,600,700&display=swap"
     rel="stylesheet"
-  />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
 
   <link rel="icon" type="image/png" href="logo-ka-mark.png" />
-  <link rel="stylesheet" href="styles.css?v=55" />
+  <link rel="stylesheet" href="styles.css?v=56" />
+  <link rel="preload" as="script" href="config.js?v=56" />
+  <link rel="preload" as="script" href="app.js?v=56" />
+  <noscript><style>.preloader { display: none !important; } html { overflow-y: auto !important; }</style></noscript>
 </head>
 <body class="is-loading">
   <!-- GPU-Accelerated Top Scroll Progress Beam -->
@@ -59,16 +60,19 @@
     <div class="side-glow side-glow--left"></div>
     <div class="side-glow side-glow--right"></div>
     <div class="wide-portrait-3d" id="widePortrait3D">
-      <img
-        src="portrait-cutout.png"
-        alt="Kianabarnak — Website Developer Portrait"
-        class="wide-portrait-img"
-        id="heroPortraitImg"
-        width="1360"
-        height="766"
-        decoding="async"
-        fetchpriority="high"
-      />
+      <picture style="display: contents">
+        <source srcset="portrait-cutout.webp" type="image/webp" />
+        <img
+          src="portrait-cutout.png"
+          alt="Kianabarnak — Website Developer Portrait"
+          class="wide-portrait-img"
+          id="heroPortraitImg"
+          width="1360"
+          height="766"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </picture>
       <div class="wide-portrait-fade"></div>
     </div>
   </div>
@@ -335,15 +339,18 @@
 
       <!-- Mobile Wide Portrait Frame (true transparent cutout over unified 3D background!) -->
       <div class="hero__mobile-wide-portrait" aria-hidden="true">
-        <img
-          src="portrait-cutout.png"
-          alt="Kianabarnak"
-          class="hero__mobile-wide-img"
-          width="1360"
-          height="766"
-          decoding="async"
-          fetchpriority="high"
-        />
+        <picture style="display: contents">
+          <source srcset="portrait-cutout.webp" type="image/webp" />
+          <img
+            src="portrait-cutout.png"
+            alt="Kianabarnak"
+            class="hero__mobile-wide-img"
+            width="1360"
+            height="766"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
         <div class="hero__mobile-wide-fade"></div>
       </div>
 
@@ -999,10 +1006,18 @@
       }
     }, 3200);
   </script>
-  <!-- GSAP & ScrollTrigger (with graceful native fallback in app.js if offline) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="config.js?v=55" defer></script>
-  <script src="app.js?v=55" defer></script>
+  <!-- GSAP drives the desktop entrance only; touch devices use the native path in app.js and skip the download -->
+  <script>
+    (function () {
+      var touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+      var files = touch ? [] : ["vendor/gsap.min.js", "vendor/ScrollTrigger.min.js"];
+      files.concat("config.js?v=56", "app.js?v=56").forEach(function (src) {
+        var s = document.createElement("script");
+        s.src = src;
+        s.async = false; // keep execution order
+        document.body.appendChild(s);
+      });
+    })();
+  </script>
 </body>
 </html>

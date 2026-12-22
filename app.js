@@ -37,7 +37,23 @@
     document.documentElement.classList.toggle("tab-hidden", document.hidden);
   });
 
-  let currentLang = localStorage.getItem("kianabarnak_lang") || CFG.defaultLang || "fa";
+  // localStorage throws when the visitor blocks site data; the site must still run
+  const store = {
+    get(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    },
+    set(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch {}
+    },
+  };
+
+  let currentLang = store.get("kianabarnak_lang") || CFG.defaultLang || "fa";
   if (!CFG.content[currentLang]) currentLang = "fa";
   let currentFilter = "all";
 
@@ -139,7 +155,7 @@
   // --------------------------------------------------------------------------
   function renderLanguage(lang) {
     currentLang = lang;
-    localStorage.setItem("kianabarnak_lang", lang);
+    store.set("kianabarnak_lang", lang);
     const data = CFG.content[lang];
     const isFa = lang === "fa";
 
@@ -207,6 +223,7 @@
   let coverflowItems = [];
 
   let didDragCoverflow = false;
+  let refreshChestFrame = null; // re-applies the current unlock frame after a re-render
 
   function renderHeroSlider(projectsData, heroData) {
     const stage = document.getElementById("heroSliderTrack");
@@ -273,13 +290,15 @@
     });
 
     updateCoverflowLayout();
+    refreshChestFrame?.();
   }
 
   function updateCoverflowLayout(dragOffsetPx = 0) {
     const stage = document.getElementById("heroSliderTrack");
     if (!stage || !coverflowItems.length) return;
-    if (!coverflowChestReady && dragOffsetPx === 0) return;
-    const cards = stage.querySelectorAll(".cf-card");
+    // Until the lock has fully opened, card positions belong to the unlock sequence
+    if (!coverflowChestReady) refreshChestFrame?.();
+    const cards = coverflowChestReady ? stage.querySelectorAll(".cf-card") : [];
     const n = cards.length;
     const isMobile = window.innerWidth <= 640;
     const stepX = isMobile ? 165 : Math.min(310, window.innerWidth * 0.24);
@@ -356,9 +375,9 @@
       updateCoverflowLayout(lastDx * 0.72);
     });
 
-    window.addEventListener("pointerup", () => {
+    function endDrag(commit) {
       if (startX === null) return;
-      const dx = lastDx;
+      const dx = commit ? lastDx : 0;
       startX = null;
       lastDx = 0;
       stage.querySelectorAll(".cf-card").forEach((c) => c.classList.remove("is-dragging"));
@@ -370,7 +389,11 @@
       setTimeout(() => {
         didDragCoverflow = false;
       }, 60);
-    });
+    }
+
+    window.addEventListener("pointerup", () => endDrag(true));
+    // Touch browsers send pointercancel (not pointerup) once a vertical scroll takes over
+    window.addEventListener("pointercancel", () => endDrag(false));
 
     window.addEventListener("resize", () => updateCoverflowLayout(0));
   })();
@@ -642,6 +665,7 @@
       } else if (!coverflowChestReady) {
         coverflowChestReady = true;
         cfLockedOpen = true;
+        cfTrack.classList.remove("is-awaiting-chest");
         cfStage.style.setProperty("--chest-open", "1");
         cfStage.classList.add("is-open");
         if (cfLockCode) cfLockCode.textContent = CF_CMD;
@@ -689,6 +713,7 @@
     }
 
     function runSlowReplay() {
+      if (cfManualReplay) return;
       const duration = 2800;
       const startTs = performance.now();
       cfManualReplay = true;
@@ -709,7 +734,10 @@
 
     cfBtn?.addEventListener("click", () => runSlowReplay());
 
+    refreshChestFrame = () => applyCoverflowChestFrame(cfSmoothP);
+
     if (prefersReducedMotion) {
+      cfSmoothP = 1;
       applyCoverflowChestFrame(1);
       return;
     }
@@ -828,6 +856,7 @@
   // Project Detail Modal
   // --------------------------------------------------------------------------
   const modal = document.getElementById("projectModal");
+  let modalReturnFocus = null;
 
   function openProjectModal(projectId) {
     const projectsData = CFG.content[currentLang].projects;
@@ -866,15 +895,34 @@
     codeBtn.textContent = projectsData.modal.codeBtn;
     codeBtn.href = proj.codeUrl || "#contact";
 
+    modalReturnFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("modal-open");
+    document.getElementById("modalCloseBtn")?.focus({ preventScroll: true });
   }
 
   function closeProjectModal() {
-    if (!modal) return;
+    if (!modal || modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove("modal-open");
+    modalReturnFocus?.focus?.({ preventScroll: true });
+    modalReturnFocus = null;
   }
+
+  // Keep keyboard focus inside the open dialog
+  modal?.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const items = modal.querySelectorAll("button, a[href]");
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
 
   document.getElementById("modalCloseBtn")?.addEventListener("click", closeProjectModal);
   document.getElementById("modalBackdrop")?.addEventListener("click", closeProjectModal);
@@ -987,6 +1035,22 @@
   );
   window.addEventListener("load", refreshScrollMetrics, { passive: true });
   setTimeout(refreshScrollMetrics, 350);
+  // Fonts, images and language switches change section positions after load
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      clearTimeout(resizeMetricsTimer);
+      resizeMetricsTimer = setTimeout(refreshScrollMetrics, 140);
+    }).observe(document.body);
+  }
+
+  // Pause decorative loops in sections that are off screen (saves CPU, GPU and battery)
+  if ("IntersectionObserver" in window) {
+    const motionObserver = new IntersectionObserver(
+      (entries) => entries.forEach((en) => en.target.classList.toggle("is-offscreen", !en.isIntersecting)),
+      { rootMargin: "200px 0px" }
+    );
+    document.querySelectorAll("main > section, .footer").forEach((el) => motionObserver.observe(el));
+  }
 
   function onScroll() {
     scrollTicking = false;
@@ -1098,10 +1162,11 @@
     const name = document.getElementById("inputName").value.trim();
     const email = document.getElementById("inputEmail").value.trim();
     const message = document.getElementById("inputMessage").value.trim();
-    if (!name || !email || !message) {
-      contactForm.reportValidity();
-      return;
-    }
+    // Write trimmed values back so spaces-only fields count as empty
+    document.getElementById("inputName").value = name;
+    document.getElementById("inputEmail").value = email;
+    document.getElementById("inputMessage").value = message;
+    if (!contactForm.reportValidity()) return;
 
     const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
@@ -1134,15 +1199,15 @@
   ];
 
   let activeLikeProvider = 0;
-  let globalHeartCount = Number(localStorage.getItem(LIKE_STORAGE_COUNT) || 0);
-  let hasLikedSite = localStorage.getItem(LIKE_STORAGE_FLAG) === "1";
+  let globalHeartCount = Number(store.get(LIKE_STORAGE_COUNT) || 0);
+  let hasLikedSite = store.get(LIKE_STORAGE_FLAG) === "1";
   let likeRequestInFlight = false;
 
   function renderHeartCount(val) {
     if (!footerHeartCount) return;
     const safeVal = Math.max(0, Number(val) || 0);
     globalHeartCount = safeVal;
-    localStorage.setItem(LIKE_STORAGE_COUNT, String(safeVal));
+    store.set(LIKE_STORAGE_COUNT, String(safeVal));
     footerHeartCount.hidden = false;
     footerHeartCount.textContent = safeVal.toLocaleString("en-US");
   }
@@ -1208,7 +1273,7 @@
       if (hasLikedSite || likeRequestInFlight) return;
       likeRequestInFlight = true;
       hasLikedSite = true;
-      localStorage.setItem(LIKE_STORAGE_FLAG, "1");
+      store.set(LIKE_STORAGE_FLAG, "1");
       footerHeartBtn.classList.add("is-liked");
       footerHeartBtn.setAttribute("aria-pressed", "true");
 
@@ -1244,25 +1309,13 @@
     let mouseY = window.innerHeight / 2;
     let ringX = mouseX;
     let ringY = mouseY;
-
-    const portraitParallax = document.getElementById("heroPortraitParallax");
-    const heroLeft = document.querySelector(".hero__left");
-    const heroRight = document.querySelector(".hero__right");
-    let targetPx = 0;
-    let targetPy = 0;
-    let curPx = 0;
-    let curPy = 0;
+    let cursorRaf = 0;
 
     window.addEventListener("mousemove", (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       document.body.classList.add("cursor-active");
-
-      // Subtle mouse-responsive portrait parallax (desktop only)
-      if (window.innerWidth > 960 && portraitParallax) {
-        targetPx = mouseX / window.innerWidth - 0.5;
-        targetPy = mouseY / window.innerHeight - 0.5;
-      }
+      if (!cursorRaf) cursorRaf = requestAnimationFrame(animateCursor);
     });
 
     document.addEventListener("mouseleave", () => {
@@ -1281,9 +1334,11 @@
       if (dot) dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
       if (ring) ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
 
-      requestAnimationFrame(animateCursor);
+      // Sleep once the ring has caught up; the next mouse move wakes it
+      const settled = Math.abs(mouseX - ringX) < 0.1 && Math.abs(mouseY - ringY) < 0.1;
+      cursorRaf = settled ? 0 : requestAnimationFrame(animateCursor);
     }
-    requestAnimationFrame(animateCursor);
+    cursorRaf = requestAnimationFrame(animateCursor);
 
     // Magnetic Buttons
     document.querySelectorAll("[data-magnetic]").forEach((el) => {
@@ -1317,6 +1372,7 @@
 
     if (hasGSAP && !isTouchDevice) {
       const gsap = window.gsap;
+      gsap.config({ nullTargetWarn: false }); // some timeline beats target optional elements
       if (window.ScrollTrigger) {
         gsap.registerPlugin(window.ScrollTrigger);
       }
@@ -1559,19 +1615,6 @@
       });
     });
 
-    gsap.from(".triptych-card", {
-      y: 38,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.12,
-      ease: "expo.out",
-      scrollTrigger: {
-        trigger: "#triptychStage",
-        start: "top 86%",
-        once: true,
-      },
-    });
-
     gsap.from(".principle-cell", {
       y: 26,
       opacity: 0,
@@ -1580,19 +1623,6 @@
       ease: "expo.out",
       scrollTrigger: {
         trigger: "#traitsGrid",
-        start: "top 85%",
-        once: true,
-      },
-    });
-
-    gsap.from(".expertise-row", {
-      y: 28,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: "expo.out",
-      scrollTrigger: {
-        trigger: "#expertiseList",
         start: "top 85%",
         once: true,
       },
@@ -2116,18 +2146,19 @@
     document.addEventListener("dragstart", (e) => e.preventDefault());
 
     document.addEventListener("copy", (e) => {
-      if (e.target.closest("input, textarea, #copyEmailBtn")) return;
+      if (e.target instanceof Element && e.target.closest("input, textarea, #copyEmailBtn")) return;
       e.preventDefault();
       notifyBlocked();
     });
 
     document.addEventListener("cut", (e) => {
-      if (e.target.closest("input, textarea")) return;
+      if (e.target instanceof Element && e.target.closest("input, textarea")) return;
       e.preventDefault();
     });
 
     // Block common copy / view-source / save shortcuts (screenshots allowed!)
     document.addEventListener("keydown", (e) => {
+      if (!e.key) return; // browser autofill fires keydown without a key
       const k = e.key.toLowerCase();
       const ctrlOrCmd = e.ctrlKey || e.metaKey;
 
@@ -2256,7 +2287,14 @@
         curY = 0;
         el.style.transition = "transform 0.72s cubic-bezier(0.22, 1.45, 0.36, 1)";
         el.style.transform = "";
+        play();
 
+        try {
+          if (e.pointerId != null) el.releasePointerCapture(e.pointerId);
+        } catch {}
+      }
+
+      function play() {
         const rect = el.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
@@ -2281,11 +2319,14 @@
           setTimeout(() => el.classList.remove("is-turbo"), 2200);
           spawnQuantumBurst(cx, cy, ["⚛", "e⁻", "✦", "E=mc²"]);
         }
-
-        try {
-          if (e.pointerId != null) el.releasePointerCapture(e.pointerId);
-        } catch {}
       }
+
+      // Keyboard activation (Enter / Space) arrives as a click with no pointer
+      el.addEventListener("click", (e) => {
+        if (e.detail !== 0) return;
+        moved = false;
+        play();
+      });
 
       el.addEventListener("pointerup", releaseDrag);
       el.addEventListener("pointercancel", releaseDrag);
@@ -2368,7 +2409,7 @@
       verEl.textContent = updates[0].version;
     }
 
-    const seenId = localStorage.getItem(NOTIF_SEEN_KEY);
+    const seenId = store.get(NOTIF_SEEN_KEY);
     let unreadCount = 0;
     if (!seenId) {
       unreadCount = 1;
@@ -2431,7 +2472,7 @@
       bellBtn.setAttribute("aria-expanded", "true");
       const latestId = CFG.updates?.[0]?.id;
       if (latestId) {
-        localStorage.setItem(NOTIF_SEEN_KEY, latestId);
+        store.set(NOTIF_SEEN_KEY, latestId);
       }
       if (badgeEl) badgeEl.hidden = true;
       bellBtn.classList.remove("has-unread");
