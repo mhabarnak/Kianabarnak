@@ -1279,3 +1279,9 @@ html[dir="rtl"] .est-row[aria-checked="true"] .est-row__switch::after {
     min-height: 40px;
   }
 }
+
+/* این بخش دکمه تلگرام خودش را دارد؛ دکمه شناور روی جمع و لینک‌ها نیفتد */
+body.in-estimate .telegram-fab {
+  opacity: 0;
+  visibility: hidden;
+}
