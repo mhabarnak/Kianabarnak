@@ -51,7 +51,8 @@ function renderLanguage(lang) {
     footerLocation.textContent = isFa ? CFG.contactInfo.locationFa : CFG.contactInfo.locationEn;
   }
 
-  renderHeroSlider(data.projects, data.hero);
+  window.KianLibrary.render();
+  window.KianLab.render();
   renderAbout(data.about);
   renderProjectFilters(data.projects.categories);
   renderProjects(data.projects);

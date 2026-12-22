@@ -2229,38 +2229,6 @@ body {
   }
 }
 
-/* ============================================================================
-   HERO INTERACTIVE PORTFOLIO SLIDER (under portrait)
-   ============================================================================ */
-.hero-slider {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: 16px;
-  padding: 14px 18px 16px;
-}
-
-.hero-slider__dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-inline-end: 6px;
-}
-
-.hero-slider__dot-btn {
-  width: 18px;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  transition:
-    width 0.35s var(--ease-expo),
-    background-color 0.35s ease;
-}
-
-.hero-slider__dot-btn.is-active {
-  width: 30px;
-  background: var(--accent);
-}
-
 /* Real Project Screenshot Cover inside Cards & Modal */
 .project-cover-img {
   width: 100%;
@@ -2447,15 +2415,9 @@ html[dir="rtl"] .scroll-progress {
     display: none;
   }
 
-  .hero-slider,
   .navbar.is-scrolled {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-  }
-
-  .hero-slider {
-    background: rgba(14, 14, 17, 0.94);
-    padding: 14px;
   }
 
   .navbar.is-scrolled {
@@ -2470,7 +2432,6 @@ body.perf-lite .hero__glow {
 }
 
 body.perf-lite .section,
-body.perf-lite .hero-slider,
 body.perf-lite .navbar.is-scrolled {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -3028,15 +2989,6 @@ body.perf-lite .contact {
   background: rgba(229, 9, 37, 0.05);
 }
 
-/* Enhanced Glass Glow on Hero Slider Cards (matching reference floating dark glass look) */
-.hero-slider {
-  background: rgba(12, 10, 12, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.65),
-    0 0 40px rgba(229, 9, 37, 0.1);
-}
-
 @media (max-width: 960px) {
   .section {
     background: rgba(8, 8, 10, 0.78);
@@ -3081,18 +3033,6 @@ body.perf-lite .contact {
   background: linear-gradient(to bottom, rgba(229, 9, 37, 0.85), transparent);
 }
 
-/* Dedicated Featured Slider Band cleanly below the full Hero portrait */
-.featured-slider-band {
-  z-index: 3;
-  background: linear-gradient(
-    to bottom,
-    rgba(8, 8, 10, 0.35) 0%,
-    rgba(8, 8, 10, 0.82) 45%,
-    rgba(8, 8, 10, 0.88) 100%
-  );
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
 @media (max-width: 960px) {
   .hero__mobile-wide-portrait {
     position: relative;
@@ -3114,12 +3054,6 @@ body.perf-lite .contact {
 
   .hero__scroll-cue {
     display: none;
-  }
-
-  .featured-slider-band {
-    padding-top: 14px;
-    padding-bottom: 32px;
-    background: rgba(8, 8, 10, 0.9);
   }
 }
 
@@ -3858,60 +3792,6 @@ html[lang="fa"] .hero__headline {
   overflow: visible;
 }
 
-.lock-code-bg {
-  position: absolute;
-  top: 16px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.65;
-  color: rgba(255, 65, 92, 0.28);
-  text-shadow: 0 0 12px rgba(229, 9, 37, 0.32);
-  pointer-events: none;
-  user-select: none;
-  white-space: pre;
-  transition: opacity 0.45s ease;
-}
-
-.lock-code-bg--left {
-  left: 8%;
-  transform: rotate(-4deg);
-}
-
-.lock-code-bg--right {
-  right: 8%;
-  transform: rotate(3deg);
-}
-
-.lock-stage.is-open .lock-code-bg {
-  color: rgba(255, 80, 104, 0.52);
-}
-
-.lock-rings {
-  position: absolute;
-  bottom: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 230px;
-  height: 36px;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.lock-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1.5px solid rgba(229, 9, 37, calc(0.32 + var(--chest-open, 0) * 0.58));
-  box-shadow: 0 0 calc(10px + var(--chest-open, 0) * 24px) rgba(229, 9, 37, 0.75);
-  transform: scale(calc(0.88 + var(--chest-open, 0) * 0.2));
-  transition: transform 0.35s ease;
-}
-
-.lock-ring--2 {
-  inset: -8px -32px;
-  border-color: rgba(229, 9, 37, calc(0.14 + var(--chest-open, 0) * 0.35));
-}
-
 .lock-box {
   position: relative;
   width: 142px;
@@ -3936,51 +3816,6 @@ html[lang="fa"] .hero__headline {
 
 .lock-box:hover {
   transform: translateY(-5px) rotate(2deg) scale(1.08);
-}
-
-/* Floating Glowing Crimson Crystal Shards around Lock (matching reference!) */
-.lock-shard {
-  position: absolute;
-  width: 11px;
-  height: 16px;
-  background: linear-gradient(135deg, #ff6b80 0%, #e50925 55%, #3a0109 100%);
-  clip-path: polygon(50% 0%, 100% 38%, 74% 100%, 14% 76%);
-  box-shadow: 0 0 14px rgba(229, 9, 37, 0.95);
-  pointer-events: none;
-  animation: shardFloat 3.6s ease-in-out infinite;
-}
-
-.lock-shard--1 {
-  top: 42%;
-  left: -18px;
-  transform: rotate(-24deg);
-}
-
-.lock-shard--2 {
-  bottom: 14%;
-  right: -16px;
-  width: 9px;
-  height: 13px;
-  animation-delay: -1.4s;
-  transform: rotate(32deg);
-}
-
-.lock-shard--3 {
-  top: 16%;
-  right: -12px;
-  width: 7px;
-  height: 10px;
-  animation-delay: -2.4s;
-  transform: rotate(-40deg);
-}
-
-.lock-shard--4 {
-  bottom: 18%;
-  left: -14px;
-  width: 8px;
-  height: 12px;
-  animation-delay: -0.8s;
-  transform: rotate(18deg);
 }
 
 .lock-sheen-sweep {
@@ -4080,9 +3915,6 @@ html[lang="fa"] .hero__headline {
 }
 
 @media (max-width: 960px) {
-  .lock-code-bg {
-    display: none;
-  }
 
   .lock-stage {
     min-height: 150px;
@@ -4094,53 +3926,10 @@ html[lang="fa"] .hero__headline {
     height: 112px;
   }
 
-  .lock-rings {
-    width: 175px;
-    height: 28px;
-    bottom: -10px;
-  }
-
   .lock-terminal {
     margin-top: 14px;
     font-size: 0.76rem;
     padding: 4px 12px;
-  }
-}
-
-.chest-sparks {
-  position: absolute;
-  bottom: 104px;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  transform: translateX(-50%);
-  pointer-events: none;
-  z-index: 8;
-}
-
-.chest-spark {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--sz, 6px);
-  height: var(--sz, 6px);
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0%, #ff3b54 45%, #e50925 100%);
-  box-shadow: 0 0 14px rgba(229, 9, 37, 0.98);
-  animation: chestSparkFly var(--dur, 1.1s) var(--ease-expo) forwards;
-}
-
-@keyframes chestSparkFly {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.3);
-  }
-  18% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--tx, 0px), var(--ty, -150px)) scale(0.15);
   }
 }
 
@@ -4152,13 +3941,6 @@ html[lang="fa"] .hero__headline {
   50% {
     translate: 0 -5px;
   }
-}
-
-.chest-caption {
-  font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.56);
-  letter-spacing: 0.01em;
-  user-select: none;
 }
 
 /* ============================================================================
@@ -4619,21 +4401,6 @@ html[lang="fa"] .hero__headline {
   }
 }
 
-.projects-grid.is-awaiting-chest .project-card,
-.coverflow-stage.is-awaiting-chest .cf-card {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-@media (max-width: 640px) {
-  .chest-stage {
-    min-height: 152px;
-    padding-top: 12px;
-    margin-bottom: 12px;
-  }
-}
-
 .footer-heart-wrap {
   position: relative;
   display: inline-flex;
@@ -4694,27 +4461,6 @@ html[lang="fa"] .hero__headline {
     opacity: 0;
     transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% - 46px)) scale(1.15);
   }
-}
-
-/* ============================================================================
-   3D ANGLED COVERFLOW PROJECT DECK + INTERACTIVE 3D CRIMSON TRACKING EYES
-   ============================================================================ */
-.featured-slider-band {
-  position: relative;
-  min-height: 220vh;
-  padding-block: clamp(28px, 3.5vw, 52px);
-  overflow-x: clip;
-  overflow-y: visible;
-  overflow-anchor: none;
-}
-
-.chest-theatre-sticky {
-  position: sticky;
-  top: 72px;
-  min-height: calc(100vh - 88px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
 #projects.section {
@@ -4805,210 +4551,6 @@ html[lang="fa"] .hero__headline {
   }
 }
 
-@media (max-width: 640px) {
-  .featured-slider-band {
-    min-height: 210vh;
-  }
-
-  .chest-theatre-sticky {
-    position: -webkit-sticky;
-    position: sticky;
-    top: 64px;
-    min-height: calc(100svh - 76px);
-  }
-}
-
-.coverflow-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: clamp(28px, 4vw, 44px);
-}
-
-.coverflow-kicker {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #e50925;
-  margin-bottom: 6px;
-}
-
-.coverflow-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3.2vw, 2.55rem);
-  font-weight: 800;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
-}
-
-.coverflow-hint {
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-  max-width: 38ch;
-}
-
-.coverflow-shell {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-block: 26px 34px;
-}
-
-.coverflow-stage {
-  position: relative;
-  width: 100%;
-  height: clamp(250px, 34vw, 390px);
-  perspective: 1400px;
-  transform-style: preserve-3d;
-  cursor: grab;
-  user-select: none;
-  touch-action: pan-y;
-}
-
-.coverflow-stage:active {
-  cursor: grabbing;
-}
-
-.cf-card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: clamp(260px, 36vw, 490px);
-  aspect-ratio: 16 / 10;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #0d0d11;
-  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.72);
-  transform-origin: center center;
-  transition:
-    transform 0.65s var(--ease-expo),
-    opacity 0.55s ease,
-    border-color 0.35s ease,
-    box-shadow 0.45s ease;
-  cursor: pointer;
-}
-
-.cf-card.is-center {
-  border-color: rgba(229, 9, 37, 0.68);
-  box-shadow:
-    0 32px 84px rgba(0, 0, 0, 0.85),
-    0 0 42px rgba(229, 9, 37, 0.24);
-}
-
-.cf-card__badge {
-  position: absolute;
-  top: 12px;
-  inset-inline-start: 12px;
-  z-index: 3;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(8, 8, 10, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: #f5f4f2;
-}
-
-.cf-card__badge--live {
-  background: rgba(229, 9, 37, 0.92);
-  border-color: rgba(255, 255, 255, 0.25);
-}
-
-.coverflow-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 25;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(14, 14, 18, 0.88);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
-  transition:
-    border-color 0.25s ease,
-    background-color 0.25s ease,
-    transform 0.25s ease;
-}
-
-.coverflow-nav:hover {
-  border-color: #e50925;
-  background: #e50925;
-}
-
-.coverflow-nav--prev {
-  left: 8px;
-}
-.coverflow-nav--next {
-  right: 8px;
-}
-
-.coverflow-nav svg {
-  width: 18px;
-  height: 18px;
-}
-
-.coverflow-caption {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.coverflow-caption__title {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.coverflow-caption__sub {
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-  max-width: 56ch;
-}
-
-.coverflow-caption__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(229, 9, 37, 0.45);
-  background: rgba(229, 9, 37, 0.12);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #ffffff;
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.coverflow-caption__link:hover {
-  background: #e50925;
-  border-color: #e50925;
-}
-
-.coverflow-caption__link[hidden] {
-  display: none;
-}
-
-.coverflow-dots {
-  justify-content: center;
-  margin-top: 18px;
-  margin-inline-end: 0;
-}
-
 /* ============================================================================
    INTERACTIVE 3D CRIMSON TRACKING EYES (Obsidian & Red Luxury Theme)
    ============================================================================ */
@@ -5097,18 +4639,6 @@ html[lang="fa"] .hero__headline {
 }
 
 @media (max-width: 640px) {
-  .coverflow-stage {
-    height: 240px;
-  }
-
-  .cf-card {
-    width: 78vw;
-  }
-
-  .coverflow-nav {
-    width: 36px;
-    height: 36px;
-  }
 
   .eye-orb {
     width: 60px;
@@ -5480,16 +5010,11 @@ html[lang="fa"] .hero__headline {
 /* ============================================================================
    HERO FLOATING 3D CRIMSON EYES + SILKY ANTI-DRAG COVERFLOW CARDS
    ============================================================================ */
-.cf-card img,
 .project-cover-img {
   -webkit-user-drag: none;
   user-select: none;
   -webkit-user-select: none;
   pointer-events: none;
-}
-
-.cf-card.is-dragging {
-  transition: none !important;
 }
 
 /* Floating 3D Crimson Eyes around Kian's Hero portrait (never overlapping face/text) */
@@ -5653,7 +5178,6 @@ body.perf-lite .lock-box {
   filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.85)) !important;
 }
 
-body.perf-lite .cf-card,
 body.perf-lite .project-card,
 body.perf-lite .skill-bento-card {
   will-change: auto;

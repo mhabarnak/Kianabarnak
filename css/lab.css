@@ -1,0 +1,234 @@
+/* ============================================================================
+   MINI LAB — Newton's cradle, Schrödinger's cat, black hole (see lab.js)
+   ============================================================================ */
+.lab__bench {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1.15fr;
+  align-items: end;
+  border-bottom: 2px solid rgba(229, 9, 37, 0.65);
+  box-shadow: 0 26px 40px -26px rgba(229, 9, 37, 0.6);
+}
+
+.lab__toy {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  min-height: 300px;
+}
+
+.lab__notes {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1.15fr;
+  margin-top: 24px;
+}
+
+.lab__note {
+  padding-inline: 18px;
+  text-align: center;
+}
+
+.lab__note h3 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.lab__note p {
+  max-width: 34ch;
+  margin: 4px auto 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.lab__word {
+  display: inline-block;
+}
+
+/* ---------- Cradle ---------- */
+.cradle {
+  display: block;
+  width: min(330px, 100%);
+  overflow: visible;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cradle__unit {
+  cursor: grab;
+  touch-action: none;
+}
+
+.cradle__unit:active {
+  cursor: grabbing;
+}
+
+/* ---------- Cat ---------- */
+.catbox {
+  position: relative;
+  display: block;
+  width: min(230px, 80vw);
+}
+
+.catbox svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.catbox__lid {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  transition: transform 0.6s cubic-bezier(0.22, 1.3, 0.36, 1);
+}
+
+.catbox:hover .catbox__lid {
+  transform: rotate(3deg);
+}
+
+.catbox:not([data-state="unknown"]) .catbox__lid {
+  transform: rotate(68deg);
+}
+
+.catbox__cat {
+  transform: translateY(96px);
+  transition: transform 0.6s var(--ease-expo);
+}
+
+.catbox[data-state="awake"] .catbox__cat { transform: translateY(0); }
+.catbox[data-state="asleep"] .catbox__cat { transform: translateY(44px); }
+
+.catbox__awake,
+.catbox__asleep,
+.catbox__zzz { opacity: 0; }
+.catbox[data-state="awake"] .catbox__awake { opacity: 1; }
+.catbox[data-state="asleep"] .catbox__asleep { opacity: 1; }
+.catbox[data-state="asleep"] .catbox__zzz { opacity: 1; transition: opacity 0.4s ease 0.4s; }
+
+.catbox__state {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 24px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ff5c70;
+}
+
+/* ---------- Black hole ---------- */
+.hole {
+  position: relative;
+  width: 270px;
+  height: 270px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+}
+
+.hole__disk {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-14deg) scaleY(0.3);
+}
+
+.hole__disk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, #e50925, #ffb3a8 12%, #ff4a3d 24%, #5a0612 46%, #e50925 62%, #ffd9cf 74%, #a10a1f 88%, #e50925);
+  -webkit-mask: radial-gradient(closest-side, transparent 44%, #000 52%, rgba(0, 0, 0, 0.6) 74%, transparent);
+  mask: radial-gradient(closest-side, transparent 44%, #000 52%, rgba(0, 0, 0, 0.6) 74%, transparent);
+  animation: holeSpin 9s linear infinite paused;
+}
+
+.lab.is-onscreen .hole__disk::before { animation-play-state: running; }
+.hole.is-feeding .hole__disk::before { animation-duration: 1.4s; }
+
+/* The front half of the disk passes over the hole, the back half behind it */
+.hole__disk--front {
+  clip-path: inset(50% 0 0 0);
+}
+
+.hole__core {
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 0 2px #ffc9bf, 0 0 16px 5px rgba(255, 74, 61, 0.8), 0 0 70px 16px rgba(229, 9, 37, 0.42);
+  transition: transform 0.9s var(--ease-expo);
+}
+
+.hole:hover .hole__core { transform: scale(1.05); }
+.hole.is-feeding .hole__core { transform: scale(1.2); }
+
+@keyframes holeSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 760px) {
+  .lab__bench,
+  .lab__notes { display: contents; }
+
+  .lab__stage {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .lab__toy {
+    min-height: 0;
+    padding-top: 26px;
+    border-bottom: 2px solid rgba(229, 9, 37, 0.65);
+  }
+
+  .lab__toy:nth-child(1) { order: 1; }
+  .lab__toy:nth-child(2) { order: 3; }
+  .lab__toy:nth-child(3) { order: 5; }
+  .lab__note { padding-block: 14px 26px; }
+  .lab__note:nth-child(1) { order: 2; }
+  .lab__note:nth-child(2) { order: 4; }
+  .lab__note:nth-child(3) { order: 6; }
+  .catbox { margin-top: -52px; }
+  .hole { width: 230px; height: 230px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hole__disk::before { animation: none; }
+  .catbox * { transition: none !important; }
+}
+
+/* ============================================================================
+   TELEGRAM BUTTON — shown only when contactInfo.telegram is set in config.js
+   ============================================================================ */
+.telegram-fab {
+  position: fixed;
+  z-index: 60;
+  bottom: 26px;
+  left: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  background: #1f8fce;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.35s var(--ease-expo), background-color 0.25s ease;
+}
+
+.telegram-fab[hidden] { display: none; }
+.telegram-fab:hover { transform: translateY(-3px); background: #2aa1e2; }
+.telegram-fab svg { width: 22px; height: 22px; }
+
+@media (max-width: 960px) {
+  .telegram-fab {
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    left: 16px;
+    width: 52px;
+    padding: 0;
+    justify-content: center;
+  }
+  .telegram-fab span { display: none; }
+}

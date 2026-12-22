@@ -1,6 +1,18 @@
 // About text and project grid with filters.
 "use strict";
 
+function renderProjectVisualHtml(proj) {
+  if (proj.image) {
+    return `<img src="${proj.image}" alt="${proj.title}" class="project-cover-img" draggable="false" loading="lazy" decoding="async" />`;
+  }
+  return `
+    <div class="art-canvas">
+      <div class="art-canvas__grid"></div>
+      <div class="art-canvas__glow"></div>
+      ${getProjectArtwork(proj.visualStyle)}
+    </div>`;
+}
+
 function renderAbout(about) {
   const paraContainer = document.getElementById("aboutParagraphs");
   if (paraContainer) {
@@ -100,9 +112,4 @@ function renderProjects(projectsData) {
 
     bindTilt(card, 7);
   });
-
-  // If chest has already opened, keep cards visible immediately on filter/lang switch
-  if (projectsChestOpened) {
-    grid.classList.remove("is-awaiting-chest");
-  }
 }
