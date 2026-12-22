@@ -508,10 +508,36 @@ window.KIAN_CONFIG = {
   // ==========================================================================
   updates: [
     {
-      id: "upd-44",
-      version: "v4.4",
+      id: "upd-52",
+      version: "v5.2",
       tag: { fa: "جدید", en: "NEW" },
       date: { fa: "آخرین آپدیت", en: "Latest Release" },
+      title: {
+        fa: "بهینه‌سازی عمیق سرعت، رفع کامل پرش اسکرول و ارتقای گرافیک قفل",
+        en: "Deep Speed Optimization, Zero-Jump Scroll & Upgraded 3D Lock",
+      },
+      summary: {
+        fa: "سایت برای اجرای روان روی همه دستگاه‌ها (حتی اندروید و سیستم‌های با رم ۴ و ۸ گیگ) بهینه‌سازی شد، پرش‌های اسکرول کامل حذف شدند و گرافیک قفل سه‌بعدی و مدار اتمی ارتقا یافت.",
+        en: "Deeply optimized for silky performance even on 4GB/8GB Android and budget devices, eliminated all scroll jumps, and upgraded the 3D </> padlock and SVG quantum atom.",
+      },
+      highlights: {
+        fa: [
+          "ارتقای قفل سه‌بعدی </> با انعکاس نور متحرک، حلقه رمز چرخان و کریستال‌های قرمز",
+          "بهینه‌سازی مصرف رم و GPU (حلقه‌های هوشمند، کش محاسبات اسکرول و CSS Containment)",
+          "حذف کامل پرش بخش «درباره من» و ارتقای مدار اتمی به نسخه SVG با الکترون گرد",
+        ],
+        en: [
+          "Upgraded 3D </> padlock with metallic sheen sweep, rotating dial & crimson shards",
+          "Major RAM & GPU optimization (on-demand RAF, cached scroll metrics & CSS containment)",
+          "Zero-jump scrolling across all sections & crisp round-electron SVG atom",
+        ],
+      },
+    },
+    {
+      id: "upd-44",
+      version: "v4.4",
+      tag: { fa: "گرافیک", en: "DESIGN" },
+      date: { fa: "آپدیت قبلی", en: "Previous" },
       title: {
         fa: "قفل کدنویسی سه‌بعدی </> با دستور زنده unlock(projects)",
         en: "3D </> Developer Padlock with Live unlock(projects)",
