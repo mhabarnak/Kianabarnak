@@ -633,11 +633,24 @@
       } else if (!coverflowChestReady) {
         coverflowChestReady = true;
         cfLockedOpen = true;
+        cfStage.style.setProperty("--chest-open", "1");
+        cfStage.classList.add("is-open");
+        if (cfLockCode) cfLockCode.textContent = CF_CMD;
         cards.forEach((c) => {
           c.style.transition = "";
           c.style.visibility = "visible";
         });
         updateCoverflowLayout(0);
+        // Zero-jump instant release of sticky hold so scrolling never holds again!
+        if (band && !band.classList.contains("is-unlocked-free")) {
+          const sticky = band.querySelector(".chest-theatre-sticky");
+          const beforeTop = sticky ? sticky.getBoundingClientRect().top : 0;
+          band.classList.add("is-unlocked-free");
+          if (sticky) {
+            const afterTop = sticky.getBoundingClientRect().top;
+            window.scrollBy(0, afterTop - beforeTop);
+          }
+        }
       }
 
       const revealedCount = cards.filter((_, i) => p >= 0.28 + ((i + 0.6) * 0.64) / n).length;
@@ -667,7 +680,7 @@
     const projGrid = document.getElementById("projectsGrid");
     const projCaption = document.getElementById("projectsChestCaption");
     const projLockCode = document.getElementById("projectsLockCode");
-    const PROJ_CMD = "deploy(portfolio)";
+    const PROJ_CMD = 'openVault("Kianabarnak")';
 
     let projTargetP = 0;
     let projSmoothP = 0;
@@ -723,6 +736,9 @@
       } else if (!projectsChestOpened) {
         projectsChestOpened = true;
         projLockedOpen = true;
+        projStage.style.setProperty("--chest-open", "1");
+        projStage.classList.add("is-open");
+        if (projLockCode) projLockCode.textContent = PROJ_CMD;
         cards.forEach((card) => {
           card.style.transition = "";
           card.style.animation = "";
@@ -731,6 +747,16 @@
           card.style.transform = "";
           card.style.pointerEvents = "";
         });
+        // Zero-jump instant release of sticky hold so scrolling never holds again!
+        if (projRunway && !projRunway.classList.contains("is-unlocked-free")) {
+          const sticky = projRunway.querySelector(".projects-chest-sticky");
+          const beforeTop = sticky ? sticky.getBoundingClientRect().top : 0;
+          projRunway.classList.add("is-unlocked-free");
+          if (sticky) {
+            const afterTop = sticky.getBoundingClientRect().top;
+            window.scrollBy(0, afterTop - beforeTop);
+          }
+        }
       }
 
       const revealedCount = cards.filter((_, i) => p >= 0.28 + ((i + 0.6) * 0.64) / n).length;
@@ -755,28 +781,22 @@
       const vh = window.innerHeight || 800;
       const stickyLine = 74;
 
-      if (band && !cfManualReplay) {
+      if (band && !cfManualReplay && !cfLockedOpen) {
         const rect = band.getBoundingClientRect();
-        if (!cfLockedOpen) {
-          const scrollable = Math.max(1, band.offsetHeight - vh);
-          const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
-          if (computed > cfTargetP) cfTargetP = computed;
-        } else if (!band.classList.contains("is-unlocked-free") && (rect.bottom < -40 || rect.top > vh + 40)) {
-          // Once unlocked and scrolled past, release sticky hold cleanly with ZERO jump!
-          band.classList.add("is-unlocked-free");
-        }
+        const scrollable = Math.max(1, band.offsetHeight - vh);
+        const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
+        // Once user scrolls >= 88% through runway, smoothly auto-complete to 1.0 (never stops halfway!)
+        const snapped = computed >= 0.88 ? 1 : computed;
+        if (snapped > cfTargetP) cfTargetP = snapped;
       }
 
-      if (projRunway && !projManualReplay) {
+      if (projRunway && !projManualReplay && !projLockedOpen) {
         const rect = projRunway.getBoundingClientRect();
-        if (!projLockedOpen) {
-          const scrollable = Math.max(1, projRunway.offsetHeight - vh);
-          const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
-          if (computed > projTargetP) projTargetP = computed;
-        } else if (!projRunway.classList.contains("is-unlocked-free") && (rect.bottom < -40 || rect.top > vh + 40)) {
-          // Once unlocked and scrolled past, release sticky hold cleanly with ZERO jump!
-          projRunway.classList.add("is-unlocked-free");
-        }
+        const scrollable = Math.max(1, projRunway.offsetHeight - vh);
+        const computed = rect.top > stickyLine ? 0 : clamp01((stickyLine - rect.top) / scrollable);
+        // Once user scrolls >= 88% through runway, smoothly auto-complete to 1.0 (never stops halfway!)
+        const snapped = computed >= 0.88 ? 1 : computed;
+        if (snapped > projTargetP) projTargetP = snapped;
       }
     }
 

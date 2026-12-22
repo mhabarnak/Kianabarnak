@@ -31,7 +31,7 @@
   />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 72'%3E%3Crect width='120' height='72' rx='14' fill='%2308080a'/%3E%3Cpath d='M12 10h13v22l12-12h15v10h-9v6h-6v6h-6v5h10l9 9v-8c0-10 7-17 18-17h18c9 0 15 6 15 16v17H86v-3c-4 3-9 4-15 4H50L33 48v16H12V10zm63 32c-4 0-7 2-7 5s3 5 7 5h11V42H75z' fill='%23ff0b32'/%3E%3Crect x='95' y='54' width='16' height='8' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=45" />
+  <link rel="stylesheet" href="styles.css?v=46" />
 </head>
 <body class="is-loading">
   <!-- GPU-Accelerated Top Scroll Progress Beam -->
@@ -398,12 +398,8 @@
 
           <!-- 3D Brushed-Steel </> Developer Padlock & Live Scroll-Typed unlock(projects) -->
           <div class="chest-stage lock-stage" id="coverflowChestStage">
-            <div class="lock-code-bg lock-code-bg--left" aria-hidden="true" dir="ltr">const projects = [<br/>  { id: 1, name: "EuroTurk Capital" },<br/>  { id: 2, name: "Forsat Istanbul" },<br/>  { id: 3, name: "Jarah Abzar" }<br/>];</div>
-            <div class="lock-code-bg lock-code-bg--right" aria-hidden="true" dir="ltr">function unlock() {<br/>  return projects;<br/>}</div>
-            <div class="lock-rings" aria-hidden="true">
-              <span class="lock-ring lock-ring--1"></span>
-              <span class="lock-ring lock-ring--2"></span>
-            </div>
+            <div class="lock-code-bg lock-code-bg--left" aria-hidden="true" dir="ltr">const stack = ["UI/UX", "3D", "Code"];<br/>const live = ["EuroTurk", "Forsat", "Jarah"];</div>
+            <div class="lock-code-bg lock-code-bg--right" aria-hidden="true" dir="ltr">function unlock(list) {<br/>  return list.reveal();<br/>}</div>
             <div class="chest-sparks" id="coverflowChestSparks" aria-hidden="true"></div>
             <button
               type="button"
@@ -412,6 +408,10 @@
               aria-label="باز کردن قفل پروژه‌ها"
               title="اسکرول کنید یا کلیک کنید تا قفل باز شود"
             >
+              <span class="lock-rings" aria-hidden="true">
+                <span class="lock-ring lock-ring--1"></span>
+                <span class="lock-ring lock-ring--2"></span>
+              </span>
               <span class="lock-shard lock-shard--1" aria-hidden="true"></span>
               <span class="lock-shard lock-shard--2" aria-hidden="true"></span>
               <span class="lock-shard lock-shard--3" aria-hidden="true"></span>
@@ -621,14 +621,10 @@
         <!-- Sticky Scroll-Driven Treasure Chest Runway (Identical to Top Showcase) -->
         <div class="projects-chest-runway" id="projectsChestRunway">
           <div class="projects-chest-sticky">
-            <!-- 3D Cyber-Terminal Code Padlock & Live Scroll-Typed deploy(portfolio) -->
+            <!-- 3D Cyber-Terminal Code Padlock & Live Scroll-Typed openVault("Kianabarnak") -->
             <div class="chest-stage lock-stage lock-stage--cyber" id="projectsChestStage">
-              <div class="lock-code-bg lock-code-bg--left" aria-hidden="true" dir="ltr">import { work } from "kian";<br/>await verifyAccess();</div>
-              <div class="lock-code-bg lock-code-bg--right" aria-hidden="true" dir="ltr">deploy(portfolio);<br/>// status: unlocked</div>
-              <div class="lock-rings" aria-hidden="true">
-                <span class="lock-ring lock-ring--1"></span>
-                <span class="lock-ring lock-ring--2"></span>
-              </div>
+              <div class="lock-code-bg lock-code-bg--left" aria-hidden="true" dir="ltr">const access = { owner: "Kian", key: "ka_" };<br/>verifySignature(access);</div>
+              <div class="lock-code-bg lock-code-bg--right" aria-hidden="true" dir="ltr">openVault("Kianabarnak")<br/>  .then(renderPortfolio);</div>
               <div class="chest-sparks" id="chestSparks" aria-hidden="true"></div>
               <button
                 type="button"
@@ -637,6 +633,10 @@
                 aria-label="باز کردن قفل نمونه‌کارها"
                 title="اسکرول کنید یا کلیک کنید تا قفل باز شود"
               >
+                <span class="lock-rings" aria-hidden="true">
+                  <span class="lock-ring lock-ring--1"></span>
+                  <span class="lock-ring lock-ring--2"></span>
+                </span>
                 <span class="lock-shard lock-shard--1" aria-hidden="true"></span>
                 <span class="lock-shard lock-shard--2" aria-hidden="true"></span>
                 <svg class="lock-svg" viewBox="0 0 210 230" fill="none" aria-hidden="true">
@@ -1047,7 +1047,7 @@
   <!-- GSAP & ScrollTrigger (with graceful native fallback in app.js if offline) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="config.js?v=45" defer></script>
-  <script src="app.js?v=45" defer></script>
+  <script src="config.js?v=46" defer></script>
+  <script src="app.js?v=46" defer></script>
 </body>
 </html>
