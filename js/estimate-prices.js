@@ -19,121 +19,210 @@ window.KIAN_ESTIMATE = {
   range: { below: 0.1, above: 0.25 },
 
   // هزینه‌ی هر صفحه بیشتر از تعداد صفحه‌های داخل قیمت پایه
-  extraPage: 0.7,
+  extraPage: 0.4,
   maxPages: 40,
 
-  defaults: { type: "corporate", design: "ready", speed: "normal" },
+  defaults: { type: "corporate", design: "standard", speed: "normal" },
 
   // ------------------------------------------------------------------ نوع سایت
   categories: [
-    { id: "personal", fa: "شخصی", en: "Personal" },
-    { id: "business", fa: "کسب‌وکار", en: "Business" },
-    { id: "sales", fa: "فروش", en: "Selling" },
-    { id: "booking", fa: "نوبت و رزرو", en: "Booking" },
-    { id: "content", fa: "محتوا و آموزش", en: "Content & courses" },
-    { id: "platform", fa: "سامانه اختصاصی", en: "Custom platform" },
+    { id: "personal", fa: "شخصی و حرفه‌ای", en: "Personal" },
+    { id: "business", fa: "شرکت و خدمات", en: "Companies" },
+    { id: "sales", fa: "فروشگاه", en: "Stores" },
+    { id: "food", fa: "غذا و نوشیدنی", en: "Food & drink" },
+    { id: "health", fa: "سلامت و زیبایی", en: "Health & beauty" },
+    { id: "travel", fa: "املاک، سفر، خودرو", en: "Property & travel" },
+    { id: "learn", fa: "آموزش", en: "Education" },
+    { id: "content", fa: "محتوا و رسانه", en: "Media" },
+    { id: "platform", fa: "سامانه اختصاصی", en: "Platforms" },
   ],
 
   // price: قیمت پایه | pages: صفحه‌های داخل قیمت | days: روز کاری
-  // layout: شکل پیش‌نمایش (page, article, shop, booking, panel)
   // includes: امکاناتی که داخل قیمت پایه است | suggests: امکانات پیشنهادی
+  // id هر نوع باید در samples/data.js هم باشد؛ نمونه‌سایت و عکسش از آنجا می‌آید
   types: [
-    { id: "landing", cat: "personal", icon: "landing", price: 6, pages: 1, days: 6, layout: "page",
-      includes: [], suggests: ["seo", "chat"],
+    { id: "landing", cat: "personal", price: 4, pages: 1, days: 6, includes: [], suggests: ["seo", "chat"],
       fa: ["لندینگ تک‌صفحه‌ای", "یک صفحه برای تبلیغ، کمپین یا معرفی یک محصول."],
       en: ["Landing page", "One focused page for an ad, a campaign or a single product."] },
-    { id: "resume", cat: "personal", icon: "person", price: 12, pages: 4, days: 9, layout: "page",
-      includes: [], suggests: ["bilingual", "seo"],
+    { id: "resume", cat: "personal", price: 7, pages: 4, days: 9, includes: [], suggests: ["bilingual", "seo"],
       fa: ["شخصی و رزومه", "معرفی خودت، سابقه‌ها و راه‌های تماس."],
       en: ["Personal & resume", "Introduce yourself, your background and how to reach you."] },
-    { id: "portfolio", cat: "personal", icon: "gallery", price: 14, pages: 6, days: 12, layout: "shop",
-      includes: ["gallery"], suggests: ["bilingual", "seo"],
-      fa: ["نمونه‌کار", "برای عکاس، معمار، طراح و هر کسی که کارش باید دیده شود."],
-      en: ["Portfolio", "For photographers, architects, designers and anyone whose work must be seen."] },
+    { id: "portfolio", cat: "personal", price: 9, pages: 6, days: 12, includes: ["gallery"], suggests: ["bilingual", "motion"],
+      fa: ["نمونه‌کار", "برای طراح، معمار و هر کسی که کارش باید دیده شود."],
+      en: ["Portfolio", "For designers, architects and anyone whose work must be seen."] },
+    { id: "photographer", cat: "personal", price: 11, pages: 6, days: 13, includes: ["gallery"], suggests: ["booking", "instagram"], // تخمینی
+      fa: ["عکاس و آتلیه", "گالری سبک، معرفی خدمات و رزرو وقت عکاسی."],
+      en: ["Photographer", "A light gallery, services and session booking."] },
+    { id: "artist", cat: "personal", price: 11, pages: 5, days: 13, includes: ["gallery"], suggests: ["videohero", "newsletter"], // تخمینی
+      fa: ["هنرمند و موسیقی", "آلبوم، کنسرت، ویدیو و فروش محصول هوادار."],
+      en: ["Artist & music", "Albums, concerts, videos and merch."] },
+    { id: "links", cat: "personal", price: 3, pages: 1, days: 4, includes: [], suggests: ["analytics", "instagram"], // تخمینی
+      fa: ["صفحه لینک‌ها", "یک صفحه برای بیوی اینستاگرام با همه راه‌های ارتباط."],
+      en: ["Link page", "One page for your Instagram bio with every link."] },
 
-    { id: "corporate", cat: "business", icon: "building", price: 22, pages: 10, days: 18, layout: "page",
-      includes: [], suggests: ["seo", "bilingual", "sms"],
+    { id: "corporate", cat: "business", price: 14, pages: 10, days: 18, includes: [], suggests: ["seo", "bilingual", "sms"],
       fa: ["شرکتی", "معرفی شرکت، خدمات، پروژه‌ها و فرم تماس."],
       en: ["Corporate", "Company profile, services, projects and a contact form."] },
-    { id: "services", cat: "business", icon: "tool", price: 20, pages: 8, days: 16, layout: "page",
-      includes: [], suggests: ["booking", "seo", "chat"],
-      fa: ["خدماتی", "برای تعمیرات، بیمه، حقوقی، ساختمانی و کارهای مشابه."],
-      en: ["Local services", "For repair, insurance, legal, construction and similar work."] },
-    // تخمینی
-    { id: "realestate", cat: "business", icon: "home", price: 40, pages: 10, days: 28, layout: "shop",
-      includes: ["filter", "gallery"], suggests: ["map", "calculator", "bilingual"],
-      fa: ["املاک", "فهرست ملک‌ها با فیلتر، عکس و درخواست بازدید."],
-      en: ["Real estate", "Property listings with filters, photos and viewing requests."] },
+    { id: "factory", cat: "business", price: 17, pages: 10, days: 20, includes: ["gallery"], suggests: ["bilingual", "seo", "pdf"], // تخمینی
+      fa: ["کارخانه و تولیدی", "خط تولید، کاتالوگ محصول و استعلام قیمت."],
+      en: ["Factory", "Production line, product catalogue and quote requests."] },
+    { id: "construction", cat: "business", price: 15, pages: 8, days: 18, includes: ["gallery"], suggests: ["tour360", "seo"], // تخمینی
+      fa: ["معماری و ساختمانی", "پروژه‌ها با عکس، متراژ و مرحله ساخت."],
+      en: ["Architecture & construction", "Projects with photos, area and progress."] },
+    { id: "law", cat: "business", price: 13, pages: 7, days: 15, includes: [], suggests: ["booking", "seo"], // تخمینی
+      fa: ["وکالت و مشاوره", "زمینه‌های کاری، مقاله و رزرو جلسه مشاوره."],
+      en: ["Law & consulting", "Practice areas, articles and consultation booking."] },
+    { id: "repair", cat: "business", price: 12, pages: 7, days: 14, includes: [], suggests: ["booking", "sms", "seo"], // تخمینی
+      fa: ["خدمات فنی و تعمیرات", "درخواست تعمیرکار، محدوده کاری و نرخ خدمات."],
+      en: ["Repair & home services", "Request a technician, service areas and rates."] },
+    { id: "agency", cat: "business", price: 16, pages: 8, days: 18, includes: ["gallery"], suggests: ["motion", "seo"], // تخمینی
+      fa: ["آژانس تبلیغاتی", "نمونه کمپین، خدمات و فرم دریافت پروژه."],
+      en: ["Creative agency", "Campaigns, services and a project brief form."] },
+    { id: "startup", cat: "business", price: 15, pages: 6, days: 16, includes: [], suggests: ["motion", "analytics"], // تخمینی
+      fa: ["استارتاپ و محصول", "معرفی محصول، قیمت پلن‌ها و ثبت‌نام اولیه."],
+      en: ["Startup & product", "Product story, plans and early sign-ups."] },
 
-    { id: "shop", cat: "sales", icon: "cart", price: 35, pages: 10, days: 28, layout: "shop",
-      includes: ["payment", "account"], suggests: ["sms", "filter", "discount"],
+    { id: "shop", cat: "sales", price: 22, pages: 10, days: 28, includes: ["payment", "account"], suggests: ["sms", "filter", "shipping"],
       fa: ["فروشگاه اینترنتی", "سبد خرید، درگاه پرداخت و مدیریت سفارش، تا حدود ۱۵۰ محصول."],
       en: ["Online store", "Cart, payment gateway and order management, up to about 150 products."] },
-    { id: "bigshop", cat: "sales", icon: "bag", price: 75, pages: 15, days: 45, layout: "shop",
-      includes: ["payment", "account", "filter", "discount"], suggests: ["accounting", "sms", "roles"],
-      fa: ["فروشگاه بزرگ", "برای محصولات زیاد، فیلتر کامل، تخفیف و باشگاه مشتری."],
-      en: ["Large store", "For big catalogs with full filtering, discounts and a loyalty club."] },
-    { id: "digital", cat: "sales", icon: "download", price: 28, pages: 8, days: 22, layout: "shop", // تخمینی
-      includes: ["payment", "account"], suggests: ["shopbot", "discount"],
+    { id: "fashion", cat: "sales", price: 25, pages: 10, days: 30, includes: ["payment", "account", "filter"], suggests: ["instagram", "wishlist", "discount"], // تخمینی
+      fa: ["پوشاک و مد", "رنگ و سایز، راهنمای اندازه و ست پیشنهادی."],
+      en: ["Fashion", "Colours and sizes, size guide and outfit ideas."] },
+    { id: "electronics", cat: "sales", price: 27, pages: 12, days: 32, includes: ["payment", "account", "filter"], suggests: ["compare", "installment", "reviews"], // تخمینی
+      fa: ["دیجیتال و لوازم", "مشخصات فنی، مقایسه و خرید قسطی."],
+      en: ["Electronics", "Specs, comparison and instalments."] },
+    { id: "beauty", cat: "sales", price: 24, pages: 10, days: 29, includes: ["payment", "account"], suggests: ["reviews", "discount", "instagram"], // تخمینی
+      fa: ["آرایشی و عطر", "دسته‌بندی بر اساس نیاز، نظر خریدارها و هدیه."],
+      en: ["Beauty & perfume", "Browse by need, buyer reviews and gifts."] },
+    { id: "grocery", cat: "sales", price: 26, pages: 10, days: 30, includes: ["payment", "account"], suggests: ["shipping", "sms", "app"], // تخمینی
+      fa: ["میوه و سوپرمارکت", "سفارش سریع، بازه تحویل و سبد تکراری."],
+      en: ["Grocery", "Quick orders, delivery slots and repeat baskets."] },
+    { id: "furniture", cat: "sales", price: 25, pages: 10, days: 30, includes: ["payment", "account", "gallery"], suggests: ["model3d", "installment"], // تخمینی
+      fa: ["مبل و دکوراسیون", "عکس بزرگ، انتخاب پارچه و سفارش اندازه دلخواه."],
+      en: ["Furniture & decor", "Large photos, fabric choice and custom sizes."] },
+    { id: "jewelry", cat: "sales", price: 27, pages: 8, days: 30, includes: ["payment", "account", "gallery"], suggests: ["model3d", "security"], // تخمینی
+      fa: ["طلا و جواهر", "قیمت بر اساس نرخ روز طلا و سفارش ساخت."],
+      en: ["Jewellery", "Prices tied to the daily gold rate and custom orders."] },
+    { id: "digital", cat: "sales", price: 18, pages: 8, days: 22, includes: ["payment", "account"], suggests: ["shopbot", "discount", "subscription"], // تخمینی
       fa: ["فروش فایل و محصول دیجیتال", "دانلود خودکار بعد از پرداخت، برای فایل، لایسنس و اشتراک."],
       en: ["Digital products", "Automatic download after payment for files, licences and subscriptions."] },
-    { id: "market", cat: "sales", icon: "market", price: 120, pages: 15, days: 70, layout: "shop",
-      includes: ["payment", "account", "filter", "roles", "adminpanel"], suggests: ["sms", "security", "app"],
+    { id: "bigshop", cat: "sales", price: 48, pages: 15, days: 45, includes: ["payment", "account", "filter", "discount"], suggests: ["accounting", "sms", "roles"],
+      fa: ["فروشگاه بزرگ", "برای محصولات زیاد، فیلتر کامل، تخفیف و باشگاه مشتری."],
+      en: ["Large store", "For big catalogs with full filtering, discounts and a loyalty club."] },
+    { id: "market", cat: "sales", price: 78, pages: 15, days: 70, includes: ["payment", "account", "filter", "roles", "adminpanel"], suggests: ["sms", "security", "app"],
       fa: ["فروشگاه چندفروشنده", "هر فروشنده پنل خودش را دارد، شبیه دیجی‌کالا و باسلام."],
       en: ["Multi-vendor marketplace", "Every seller gets their own dashboard."] },
 
-    { id: "menu", cat: "booking", icon: "cup", price: 18, pages: 4, days: 10, layout: "shop",
-      includes: [], suggests: ["payment", "booking", "gallery"],
-      fa: ["کافه و رستوران", "منوی آنلاین با QR، معرفی فضا و آدرس."],
-      en: ["Cafe & restaurant", "Online QR menu, photos of the place and directions."] },
-    { id: "clinic", cat: "booking", icon: "health", price: 35, pages: 10, days: 24, layout: "booking",
-      includes: ["booking"], suggests: ["sms", "payment", "seo"],
+    { id: "cafe", cat: "food", price: 11, pages: 4, days: 10, includes: [], suggests: ["payment", "gallery", "instagram"],
+      fa: ["کافه", "منوی آنلاین با QR، معرفی فضا و آدرس."],
+      en: ["Cafe", "Online QR menu, photos of the place and directions."] },
+    { id: "restaurant", cat: "food", price: 15, pages: 5, days: 14, includes: ["booking"], suggests: ["payment", "sms", "map"], // تخمینی
+      fa: ["رستوران", "منو، رزرو میز و سفارش بیرون‌بر."],
+      en: ["Restaurant", "Menu, table booking and takeaway."] },
+    { id: "fastfood", cat: "food", price: 18, pages: 5, days: 18, includes: ["payment"], suggests: ["sms", "shipping", "discount"], // تخمینی
+      fa: ["فست‌فود و سفارش آنلاین", "سفارش مستقیم بدون کارمزد اپ‌های واسط."],
+      en: ["Fast food & ordering", "Direct orders without third-party fees."] },
+    { id: "bakery", cat: "food", price: 14, pages: 5, days: 14, includes: ["gallery"], suggests: ["payment", "sms", "instagram"], // تخمینی
+      fa: ["قنادی و کیک", "سفارش کیک با طرح، وزن و تاریخ تحویل."],
+      en: ["Bakery & cakes", "Order by design, weight and delivery date."] },
+
+    { id: "clinic", cat: "health", price: 22, pages: 10, days: 24, includes: ["booking"], suggests: ["sms", "payment", "seo"],
       fa: ["پزشکی و کلینیک", "معرفی پزشک و خدمات، همراه نوبت‌دهی آنلاین."],
       en: ["Clinic & medical", "Doctors, services and online appointments."] },
-    { id: "salon", cat: "booking", icon: "scissors", price: 30, pages: 8, days: 20, layout: "booking", // تخمینی
-      includes: ["booking"], suggests: ["sms", "gallery", "telegrambot"],
-      fa: ["سالن، باشگاه و مشاوره", "رزرو وقت، معرفی کارکنان و نمونه‌کارها."],
-      en: ["Salon, gym & coaching", "Appointments, staff profiles and previous work."] },
-    { id: "travel", cat: "booking", icon: "plane", price: 70, pages: 12, days: 45, layout: "booking", // تخمینی
-      includes: ["booking", "payment", "filter"], suggests: ["bilingual", "sms", "map"],
-      fa: ["تور، هتل و اقامتگاه", "تقویم ظرفیت، رزرو و پرداخت آنلاین."],
-      en: ["Travel & stays", "Availability calendar, booking and online payment."] },
+    { id: "dentist", cat: "health", price: 19, pages: 8, days: 21, includes: ["booking"], suggests: ["gallery", "sms", "reviews"], // تخمینی
+      fa: ["دندان‌پزشکی", "قبل و بعد درمان، نوبت و پرداخت مرحله‌ای."],
+      en: ["Dentist", "Before and after, appointments and staged payment."] },
+    { id: "salon", cat: "health", price: 17, pages: 7, days: 19, includes: ["booking"], suggests: ["sms", "gallery", "instagram"], // تخمینی
+      fa: ["سالن زیبایی", "رزرو وقت، معرفی کارکنان و نمونه‌کارها."],
+      en: ["Beauty salon", "Appointments, staff profiles and previous work."] },
+    { id: "gym", cat: "health", price: 19, pages: 7, days: 20, includes: ["booking"], suggests: ["account", "payment", "sms"], // تخمینی
+      fa: ["باشگاه ورزشی", "برنامه کلاس‌ها، ثبت‌نام و تمدید عضویت."],
+      en: ["Gym", "Class schedule, sign-up and membership renewal."] },
+    { id: "pet", cat: "health", price: 18, pages: 8, days: 20, includes: ["booking"], suggests: ["payment", "sms"], // تخمینی
+      fa: ["دامپزشکی و پت‌شاپ", "نوبت، غذای حیوان و پرونده هر پت."],
+      en: ["Vet & pet shop", "Appointments, pet food and a file for each pet."] },
 
-    { id: "blog", cat: "content", icon: "pen", price: 13, pages: 5, days: 10, layout: "article",
-      includes: ["blog"], suggests: ["seo", "newsletter"],
+    { id: "realestate", cat: "travel", price: 25, pages: 10, days: 28, includes: ["filter", "gallery"], suggests: ["map", "calculator", "tour360"], // تخمینی
+      fa: ["املاک", "فهرست ملک‌ها با فیلتر، عکس و درخواست بازدید."],
+      en: ["Real estate", "Property listings with filters, photos and viewing requests."] },
+    { id: "travel", cat: "travel", price: 42, pages: 12, days: 42, includes: ["booking", "payment", "filter"], suggests: ["bilingual", "sms", "map"], // تخمینی
+      fa: ["آژانس مسافرتی", "تور، ظرفیت، رزرو و پرداخت آنلاین."],
+      en: ["Travel agency", "Tours, availability, booking and online payment."] },
+    { id: "hotel", cat: "travel", price: 34, pages: 9, days: 34, includes: ["booking", "payment", "gallery"], suggests: ["bilingual", "tour360", "map"], // تخمینی
+      fa: ["هتل و اقامتگاه", "اتاق‌ها، تقویم خالی و رزرو مستقیم."],
+      en: ["Hotel & stays", "Rooms, availability calendar and direct booking."] },
+    { id: "auto", cat: "travel", price: 24, pages: 9, days: 26, includes: ["filter", "gallery"], suggests: ["calculator", "compare", "sms"], // تخمینی
+      fa: ["خودرو و نمایشگاه", "فهرست خودرو، کارشناسی و محاسبه اقساط."],
+      en: ["Car dealer", "Vehicle listings, inspection and instalment calculator."] },
+
+    { id: "course", cat: "learn", price: 29, pages: 10, days: 35, includes: ["account", "payment"], suggests: ["exam", "discount", "sms"], // تخمینی
+      fa: ["آموزشگاه و دوره آنلاین", "فروش دوره، پخش ویدیو و پنل هنرجو."],
+      en: ["Online courses", "Sell courses, stream videos and give students a dashboard."] },
+    { id: "school", cat: "learn", price: 19, pages: 12, days: 24, includes: ["gallery"], suggests: ["account", "sms", "blog"], // تخمینی
+      fa: ["مدرسه و مهدکودک", "معرفی، تقویم، اطلاعیه و پیش‌ثبت‌نام."],
+      en: ["School & kindergarten", "Profile, calendar, notices and pre-registration."] },
+
+    { id: "blog", cat: "content", price: 8, pages: 5, days: 10, includes: ["blog"], suggests: ["seo", "newsletter"],
       fa: ["وبلاگ", "نوشتن و دسته‌بندی مطلب، با پنل ساده."],
       en: ["Blog", "Write and organise posts with a simple editor."] },
-    { id: "news", cat: "content", icon: "news", price: 32, pages: 10, days: 25, layout: "article", // تخمینی
-      includes: ["blog", "search"], suggests: ["push", "roles", "speed"],
+    { id: "news", cat: "content", price: 20, pages: 10, days: 25, includes: ["blog", "search"], suggests: ["push", "roles", "speed"], // تخمینی
       fa: ["خبری و مجله", "چند نویسنده، دسته‌بندی زیاد و صفحه اول پویا."],
       en: ["News & magazine", "Several authors, many categories and a dynamic front page."] },
-    { id: "course", cat: "content", icon: "course", price: 45, pages: 10, days: 35, layout: "panel", // تخمینی
-      includes: ["account", "payment"], suggests: ["exam", "discount", "sms"],
-      fa: ["آموزشی و دوره آنلاین", "فروش دوره، پخش ویدیو و پنل هنرجو."],
-      en: ["Online courses", "Sell courses, stream videos and give students a dashboard."] },
+    { id: "podcast", cat: "content", price: 12, pages: 5, days: 14, includes: ["blog"], suggests: ["newsletter", "push"], // تخمینی
+      fa: ["پادکست و رسانه صوتی", "پخش قسمت‌ها، متن گفتگو و لینک پادگیرها."],
+      en: ["Podcast", "Episode player, transcripts and podcast app links."] },
+    { id: "event", cat: "content", price: 16, pages: 5, days: 16, includes: ["payment"], suggests: ["sms", "ticketqr", "map"], // تخمینی
+      fa: ["همایش و رویداد", "برنامه، سخنران‌ها و فروش بلیت."],
+      en: ["Event & conference", "Schedule, speakers and ticket sales."] },
+    { id: "charity", cat: "content", price: 15, pages: 7, days: 17, includes: ["payment"], suggests: ["sms", "blog", "bilingual"], // تخمینی
+      fa: ["خیریه و سازمان مردمی", "کمک آنلاین، پروژه‌ها و گزارش شفاف."],
+      en: ["Charity & NGO", "Online donations, projects and open reports."] },
 
-    { id: "ads", cat: "platform", icon: "pin", price: 90, pages: 12, days: 55, layout: "shop", // تخمینی
-      includes: ["account", "filter", "adminpanel"], suggests: ["map", "sms", "app"],
+    { id: "ads", cat: "platform", price: 58, pages: 12, days: 55, includes: ["account", "filter", "adminpanel"], suggests: ["map", "sms", "app"], // تخمینی
       fa: ["آگهی و نیازمندی", "کاربرها آگهی می‌گذارند و مدیر تأیید می‌کند، شبیه دیوار."],
       en: ["Classifieds", "People post ads and an admin approves them."] },
-    { id: "platform", cat: "platform", icon: "panel", price: 150, pages: 12, days: 75, layout: "panel",
-      includes: ["account", "adminpanel", "roles"], suggests: ["api", "security", "sms"],
-      fa: ["سامانه و نرم‌افزار تحت وب", "برای فرایند خاص خودت: CRM، اتوماسیون، پنل سازمانی یا استارتاپ."],
-      en: ["Web app & SaaS", "Built around your own process: CRM, automation, internal tools or a startup."] },
+    { id: "forum", cat: "platform", price: 32, pages: 8, days: 32, includes: ["account", "search"], suggests: ["push", "roles"], // تخمینی
+      fa: ["انجمن و شبکه اجتماعی", "گفتگو، امتیاز، پیام خصوصی و گروه‌بندی."],
+      en: ["Community & forum", "Discussions, points, private messages and groups."] },
+    { id: "crm", cat: "platform", price: 68, pages: 10, days: 58, includes: ["account", "adminpanel", "roles"], suggests: ["api", "sms", "analytics"], // تخمینی
+      fa: ["مدیریت مشتری (CRM)", "پیگیری فروش، تماس‌ها و وظیفه‌های تیم."],
+      en: ["CRM", "Track sales, calls and team tasks."] },
+    { id: "platform", cat: "platform", price: 78, pages: 12, days: 64, includes: ["account", "adminpanel", "roles", "booking"], suggests: ["sms", "payment", "app"], // تخمینی
+      fa: ["سامانه نوبت و رزرو", "چند شعبه و کارمند، تقویم و پرداخت در یک پنل."],
+      en: ["Booking platform", "Many branches and staff, calendar and payment in one panel."] },
+    { id: "saas", cat: "platform", price: 95, pages: 12, days: 75, includes: ["account", "adminpanel", "roles"], suggests: ["api", "security", "subscription"],
+      fa: ["سامانه و نرم‌افزار تحت وب", "برای فرایند خاص خودت: اتوماسیون، پنل سازمانی یا محصول اشتراکی."],
+      en: ["Web app & SaaS", "Built around your own process: automation, internal tools or a subscription product."] },
   ],
 
   // --------------------------------------------------------------------- طراحی
   // pct: چند درصد قیمت پایه | max: سقف مبلغ (میلیون تومان)
+  // id هر سبک باید در SAMPLE_STYLES داخل samples/data.js هم باشد
   designs: [
-    { id: "ready", pct: 0, max: 0, days: 0,
-      fa: ["مرتب و استاندارد", "قالب آماده با رنگ و لوگوی خودت"],
-      en: ["Clean & standard", "A ready theme with your colours and logo"] },
-    { id: "custom", pct: 0.6, max: 35, days: 7,
-      fa: ["اختصاصی", "صفحه‌ها از صفر برای برند خودت"],
-      en: ["Custom", "Pages designed from scratch for your brand"] },
-    { id: "cinema", pct: 1, max: 60, days: 14, // تخمینی
-      fa: ["سینمایی", "اختصاصی، با موشن و المان سه‌بعدی"],
-      en: ["Cinematic", "Custom, with motion and 3D elements"] },
+    { id: "standard", pct: 0, max: 0, days: 0,
+      fa: ["مرتب و استاندارد", "چیدمان آشنا و خوانا، با رنگ و لوگوی خودت"], en: ["Clean & standard", "A familiar, readable layout with your colours"] },
+    { id: "minimal", pct: 0.08, max: 4, days: 1, // تخمینی
+      fa: ["مینیمال", "خلوت، با فاصله زیاد و تمرکز روی محتوا"], en: ["Minimal", "Quiet, spacious and focused on content"] },
+    { id: "bold", pct: 0.12, max: 6, days: 2, // تخمینی
+      fa: ["پررنگ", "تیتر خیلی بزرگ روی رنگ برند"], en: ["Bold colour", "Huge headlines on your brand colour"] },
+    { id: "pastel", pct: 0.12, max: 6, days: 2, // تخمینی
+      fa: ["شاد و رنگی", "شکل‌های نرم و رنگ‌های گرم، مناسب کودک و خوراکی"], en: ["Playful", "Soft shapes and warm colours"] },
+    { id: "magazine", pct: 0.15, max: 7, days: 3, // تخمینی
+      fa: ["مجله‌ای", "ستون‌بندی روزنامه‌ای با تیترهای کلاسیک"], en: ["Editorial", "Newspaper columns and classic headlines"] },
+    { id: "glass", pct: 0.15, max: 7, days: 3, // تخمینی
+      fa: ["شیشه‌ای", "لایه‌های شفاف روی نورهای رنگی"], en: ["Glass", "See-through layers over coloured light"] },
+    { id: "brutal", pct: 0.15, max: 7, days: 3, // تخمینی
+      fa: ["کارتونی و جسور", "خط‌های ضخیم، سایه سخت و رنگ تند"], en: ["Neo-brutal", "Thick lines, hard shadows and loud colour"] },
+    { id: "tech", pct: 0.18, max: 8, days: 3, // تخمینی
+      fa: ["فناورانه", "تیره و شبکه‌ای، برای محصول دیجیتال"], en: ["Tech", "Dark and grid based, for digital products"] },
+    { id: "persian", pct: 0.2, max: 9, days: 4, // تخمینی
+      fa: ["ایرانی", "طاق، کاشی و رنگ فیروزه‌ای"], en: ["Persian", "Arches, tilework and turquoise"] },
+    { id: "luxury", pct: 0.22, max: 10, days: 4, // تخمینی
+      fa: ["لوکس و تیره", "زمینه تیره با طلایی، برای برند خاص"], en: ["Dark luxury", "Dark with gold, for premium brands"] },
+    { id: "custom", pct: 0.45, max: 20, days: 7,
+      fa: ["اختصاصی", "از صفر برای برند خودت، بدون قالب آماده"], en: ["Fully custom", "Designed from scratch for your brand"] },
+    { id: "cinema", pct: 0.75, max: 38, days: 14, // تخمینی
+      fa: ["سینمایی و سه‌بعدی", "صحنه‌ها با اسکرول جلو می‌روند"], en: ["Cinematic 3D", "Scenes that move as you scroll"] },
   ],
 
   // --------------------------------------------------------------- زمان تحویل
@@ -150,89 +239,127 @@ window.KIAN_ESTIMATE = {
     { id: "talk", fa: "پیامک و پیام‌رسان", en: "SMS & messengers" },
     { id: "smart", fa: "ابزار هوشمند", en: "Smart tools" },
     { id: "content", fa: "محتوا و زبان", en: "Content & language" },
+    { id: "visual", fa: "جلوه و تصویر", en: "Visuals" },
+    { id: "growth", fa: "دیده‌شدن و تبلیغ", en: "Growth" },
     { id: "tech", fa: "فنی و پشتیبانی", en: "Technical & support" },
   ],
 
-  // part: چیزی که در پیش‌نمایش روشن می‌شود
+  // part: چیزی که در نمونه‌سایت روشن می‌شود (samples/sample.js)
   addons: [
-    { id: "payment", group: "sell", price: 4, days: 2, part: "pay",
+    { id: "payment", group: "sell", price: 2.5, days: 2,
       fa: ["درگاه پرداخت", "زرین‌پال، بانک یا درگاه‌های دیگر"], en: ["Payment gateway", "Zarinpal, bank or other gateways"] },
-    { id: "discount", group: "sell", price: 6, days: 3, part: "tag",
+    { id: "discount", group: "sell", price: 4, days: 3,
       fa: ["کد تخفیف و باشگاه مشتری", "امتیاز، کد تخفیف و جشنواره"], en: ["Discounts & loyalty", "Points, coupon codes and campaigns"] },
-    { id: "filter", group: "sell", price: 7, days: 3, part: "filter",
+    { id: "filter", group: "sell", price: 4.5, days: 3,
       fa: ["فیلتر پیشرفته", "بر اساس قیمت، ویژگی، برند و غیره"], en: ["Advanced filters", "By price, attribute, brand and more"] },
-    { id: "compare", group: "sell", price: 5, days: 2,
+    { id: "compare", group: "sell", price: 3, days: 2,
       fa: ["مقایسه محصول", "چند محصول کنار هم"], en: ["Product comparison", "Several products side by side"] },
-    { id: "installment", group: "sell", price: 6, days: 3, // تخمینی
+    { id: "installment", group: "sell", price: 4, days: 3, // تخمینی
       fa: ["خرید اقساطی", "اتصال به سرویس‌های پرداخت اقساطی"], en: ["Instalments", "Connect to pay-later services"] },
-    { id: "accounting", group: "sell", price: 12, days: 6, // تخمینی
+    { id: "accounting", group: "sell", price: 8, days: 6, // تخمینی
       fa: ["اتصال به حسابداری و انبار", "موجودی و فاکتور خودکار به‌روز می‌شود"], en: ["Accounting & stock sync", "Stock and invoices update automatically"] },
+    { id: "shipping", group: "sell", price: 2.5, days: 2, // تخمینی
+      fa: ["محاسبه و پیگیری ارسال", "پست، تیپاکس و پیک با کد رهگیری"], en: ["Shipping & tracking", "Post and courier rates with tracking codes"] },
+    { id: "subscription", group: "sell", price: 5, days: 3, // تخمینی
+      fa: ["اشتراک و پرداخت دوره‌ای", "تمدید ماهانه یا سالانه"], en: ["Subscriptions", "Monthly or yearly renewal"] },
+    { id: "wishlist", group: "sell", price: 1.5, days: 1, // تخمینی
+      fa: ["علاقه‌مندی‌ها", "ذخیره محصول و خبر موجود شدن"], en: ["Wishlist", "Save products and get stock alerts"] },
+    { id: "reviews", group: "sell", price: 2, days: 1, // تخمینی
+      fa: ["نظر و امتیاز خریدار", "با عکس و تأیید خرید"], en: ["Reviews & ratings", "With photos and verified purchases"] },
 
-    { id: "account", group: "users", price: 9, days: 4, part: "user", // تخمینی
+    { id: "account", group: "users", price: 6, days: 4, part: "user", // تخمینی
       fa: ["پنل کاربری", "ثبت‌نام، ورود، پروفایل و سابقه سفارش"], en: ["User panel", "Sign up, log in, profile and history"] },
-    { id: "adminpanel", group: "users", price: 14, days: 6, // تخمینی
+    { id: "adminpanel", group: "users", price: 9, days: 6, // تخمینی
       fa: ["پنل مدیریت اختصاصی", "داشبورد، گزارش و آمار برای خودت"], en: ["Custom admin panel", "Dashboard, reports and statistics for you"] },
-    { id: "roles", group: "users", price: 6, days: 3, // تخمینی
+    { id: "roles", group: "users", price: 4, days: 3, // تخمینی
       fa: ["چند سطح دسترسی", "مدیر، نویسنده، فروشنده، پشتیبان"], en: ["Access levels", "Manager, author, seller, support"] },
-    { id: "wallet", group: "users", price: 7, days: 3, // تخمینی
+    { id: "wallet", group: "users", price: 4.5, days: 3, // تخمینی
       fa: ["کیف پول داخلی", "شارژ حساب و پرداخت از موجودی"], en: ["Wallet", "Top up and pay from balance"] },
-    { id: "ticket", group: "users", price: 5, days: 2, // تخمینی
+    { id: "ticket", group: "users", price: 3, days: 2, // تخمینی
       fa: ["تیکت پشتیبانی", "پیگیری درخواست کاربرها"], en: ["Support tickets", "Track requests from users"] },
-    { id: "exam", group: "users", price: 9, days: 4, // تخمینی
+    { id: "exam", group: "users", price: 6, days: 4, // تخمینی
       fa: ["آزمون آنلاین و گواهی", "نمره‌دهی خودکار و صدور گواهی"], en: ["Online exams", "Automatic grading and certificates"] },
 
-    { id: "sms", group: "talk", price: 5, days: 2, part: "sms", // تخمینی
+    { id: "sms", group: "talk", price: 3, days: 2, // تخمینی
       fa: ["پنل پیامکی", "پیامک خودکار سفارش، نوبت و خبر"], en: ["SMS panel", "Automatic texts for orders, bookings and news"] },
-    { id: "otp", group: "talk", price: 3, days: 1, // تخمینی
+    { id: "otp", group: "talk", price: 2, days: 1, // تخمینی
       fa: ["ورود با کد پیامکی", "بدون رمز، فقط با شماره موبایل"], en: ["SMS login", "Phone number instead of a password"] },
-    { id: "telegrambot", group: "talk", price: 6, days: 3, part: "bot",
+    { id: "telegrambot", group: "talk", price: 4, days: 3,
       fa: ["ربات تلگرام", "پاسخ خودکار و خبر سفارش داخل تلگرام"], en: ["Telegram bot", "Automatic replies and order alerts"] },
-    { id: "shopbot", group: "talk", price: 14, days: 7, part: "bot",
+    { id: "shopbot", group: "talk", price: 9, days: 7,
       fa: ["ربات فروشگاهی تلگرام", "محصول، سبد خرید و پرداخت داخل ربات"], en: ["Telegram store bot", "Products, cart and payment inside the bot"] },
-    { id: "irbot", group: "talk", price: 6, days: 3,
+    { id: "irbot", group: "talk", price: 4, days: 3,
       fa: ["ربات بله یا ایتا", "همان امکانات در پیام‌رسان داخلی"], en: ["Bale or Eitaa bot", "The same features on local messengers"] },
-    { id: "chat", group: "talk", price: 2, days: 1, part: "chat", // تخمینی
+    { id: "chat", group: "talk", price: 1.2, days: 1, part: "chat", // تخمینی
       fa: ["گفتگوی آنلاین", "چت زنده گوشه سایت"], en: ["Live chat", "A chat bubble in the corner"] },
-    { id: "push", group: "talk", price: 3, days: 2, // تخمینی
+    { id: "push", group: "talk", price: 2, days: 2, // تخمینی
       fa: ["اعلان مرورگر", "خبر دادن به کاربر حتی بیرون از سایت"], en: ["Push notifications", "Reach visitors after they leave"] },
 
-    { id: "ai", group: "smart", price: 10, days: 5, part: "ai", // تخمینی
+    { id: "ai", group: "smart", price: 6.5, days: 5, part: "ai", // تخمینی
       fa: ["دستیار هوش مصنوعی", "جواب سؤال مشتری از روی محتوای خودت"], en: ["AI assistant", "Answers customers from your own content"] },
-    { id: "booking", group: "smart", price: 7, days: 4, part: "cal", // تخمینی
+    { id: "booking", group: "smart", price: 4.5, days: 4, // تخمینی
       fa: ["نوبت‌دهی و رزرو", "تقویم، ظرفیت و یادآوری"], en: ["Booking", "Calendar, capacity and reminders"] },
-    { id: "calculator", group: "smart", price: 6, days: 3, part: "calc", // تخمینی
+    { id: "ticketqr", group: "smart", price: 4, days: 2, // تخمینی
+      fa: ["بلیت و کد QR", "صدور خودکار و کنترل ورود با گوشی"], en: ["QR tickets", "Issued automatically and scanned at the door"] },
+    { id: "pdf", group: "smart", price: 2.5, days: 2, // تخمینی
+      fa: ["فاکتور و کاتالوگ PDF", "ساخت خودکار با لوگوی خودت"], en: ["PDF invoices & catalogue", "Generated with your own logo"] },
+    { id: "calculator", group: "smart", price: 4, days: 3, // تخمینی
       fa: ["ماشین‌حساب اختصاصی", "مثل همین بخش، برای کار خودت"], en: ["Custom calculator", "Like this one, made for your business"] },
-    { id: "search", group: "smart", price: 5, days: 2, part: "search", // تخمینی
+    { id: "search", group: "smart", price: 3, days: 2, part: "search", // تخمینی
       fa: ["جستجوی هوشمند", "پیشنهاد لحظه‌ای موقع تایپ"], en: ["Smart search", "Live suggestions while typing"] },
-    { id: "map", group: "smart", price: 4, days: 2, part: "map", // تخمینی
+    { id: "map", group: "smart", price: 2.5, days: 2, part: "map", // تخمینی
       fa: ["نقشه تعاملی", "نمایش شعبه، ملک یا آگهی روی نقشه"], en: ["Interactive map", "Branches, properties or ads on a map"] },
 
-    { id: "bilingual", group: "content", price: 9, days: 5, part: "lang", // تخمینی
+    { id: "bilingual", group: "content", price: 6, days: 5, part: "lang", // تخمینی
       fa: ["دوزبانه", "فارسی و یک زبان دیگر با چیدمان درست"], en: ["Two languages", "Persian plus one more, properly laid out"] },
-    { id: "blog", group: "content", price: 4, days: 2, // تخمینی
+    { id: "blog", group: "content", price: 2.5, days: 2, // تخمینی
       fa: ["بخش وبلاگ", "برای مقاله، خبر و جذب از گوگل"], en: ["Blog section", "Articles and news that bring Google traffic"] },
-    { id: "gallery", group: "content", price: 3, days: 1, // تخمینی
+    { id: "gallery", group: "content", price: 2, days: 1, // تخمینی
       fa: ["گالری عکس و ویدیو", "نمایش مرتب و سبک"], en: ["Photo & video gallery", "Tidy and lightweight"] },
-    { id: "copy", group: "content", price: 6, days: 4, // تخمینی
+    { id: "copy", group: "content", price: 4, days: 4, // تخمینی
       fa: ["نوشتن متن صفحه‌ها", "وقتی متن آماده نداری"], en: ["Copywriting", "When you have no text ready"] },
-    { id: "logo", group: "content", price: 5, days: 3, part: "logo", // تخمینی
+    { id: "logo", group: "content", price: 3, days: 3, // تخمینی
       fa: ["لوگو و رنگ برند", "هویت بصری ساده برای شروع"], en: ["Logo & brand colours", "A simple identity to start with"] },
-    { id: "newsletter", group: "content", price: 3, days: 1, // تخمینی
+    { id: "newsletter", group: "growth", price: 2, days: 1, // تخمینی
       fa: ["خبرنامه ایمیلی", "جمع کردن ایمیل و ارسال گروهی"], en: ["Newsletter", "Collect emails and send campaigns"] },
 
-    { id: "seo", group: "tech", price: 7, days: 3, part: "seo",
+    { id: "motion", group: "visual", price: 4, days: 3, // تخمینی
+      fa: ["انیمیشن و حرکت", "ورود نرم بخش‌ها و واکنش به ماوس"], en: ["Motion", "Smooth entrances and hover effects"] },
+    { id: "model3d", group: "visual", price: 7, days: 4, // تخمینی
+      fa: ["محصول سه‌بعدی چرخان", "مشتری محصول را با انگشت می‌چرخاند"], en: ["3D product viewer", "Customers spin the product themselves"] },
+    { id: "tour360", group: "visual", price: 7, days: 4, // تخمینی
+      fa: ["تور مجازی ۳۶۰ درجه", "گشتن داخل ملک، هتل یا فروشگاه"], en: ["360° virtual tour", "Walk through a property, hotel or shop"] },
+    { id: "videohero", group: "visual", price: 2, days: 1, // تخمینی
+      fa: ["ویدیوی تمام‌صفحه", "شروع سایت با فیلم کوتاه و سبک"], en: ["Full-screen video", "Open the site with a short, light clip"] },
+    { id: "darkmode", group: "visual", price: 2, days: 1, // تخمینی
+      fa: ["حالت روشن و تیره", "بازدیدکننده خودش عوض می‌کند"], en: ["Light & dark mode", "Visitors switch it themselves"] },
+    { id: "icons", group: "visual", price: 3.5, days: 3, // تخمینی
+      fa: ["تصویر و آیکون اختصاصی", "تصویرهای سه‌بعدی مثل همین نمونه‌ها"], en: ["Custom illustrations", "3D pictures like the ones in these samples"] },
+
+    { id: "seo", group: "growth", price: 4.5, days: 3,
       fa: ["سئوی داخلی", "ساختار و سرعت مناسب گوگل"], en: ["On-page SEO", "Structure and speed Google likes"] },
-    { id: "speed", group: "tech", price: 5, days: 2,
+    { id: "analytics", group: "growth", price: 1.5, days: 1, // تخمینی
+      fa: ["آمار بازدید", "از کجا آمدند و چه دیدند"], en: ["Analytics", "Where visitors come from and what they see"] },
+    { id: "instagram", group: "growth", price: 1.5, days: 1, // تخمینی
+      fa: ["اتصال اینستاگرام", "آخرین پست‌ها خودکار در سایت"], en: ["Instagram feed", "Latest posts appear on the site"] },
+    { id: "adpage", group: "growth", price: 2.5, days: 2, // تخمینی
+      fa: ["صفحه فرود تبلیغ", "یک صفحه جدا برای هر کمپین"], en: ["Campaign page", "A separate page for each campaign"] },
+    { id: "referral", group: "growth", price: 4, days: 2, // تخمینی
+      fa: ["معرفی به دوستان", "کد دعوت و پاداش برای هر دو نفر"], en: ["Referral programme", "Invite codes with rewards for both sides"] },
+    { id: "googlemap", group: "growth", price: 1.5, days: 1, // تخمینی
+      fa: ["ثبت در نقشه‌ها", "گوگل‌مپ، نشان و بلد"], en: ["Map listings", "Google Maps, Neshan and Balad"] },
+
+    { id: "speed", group: "tech", price: 3, days: 2,
       fa: ["بهینه‌سازی سرعت", "اجرای روان روی گوشی و سیستم ضعیف"], en: ["Speed tuning", "Smooth on phones and weak machines"] },
-    { id: "security", group: "tech", price: 7, days: 3, part: "lock",
+    { id: "security", group: "tech", price: 4.5, days: 3,
       fa: ["امنیت پیشرفته", "پشتیبان‌گیری خودکار و جلوگیری از حمله"], en: ["Advanced security", "Automatic backups and attack protection"] },
-    { id: "api", group: "tech", price: 10, days: 5, // تخمینی
+    { id: "api", group: "tech", price: 6.5, days: 5, // تخمینی
       fa: ["اتصال به سرویس دیگر", "API برای CRM، ارسال یا سامانه خودت"], en: ["Third-party integration", "API to a CRM, shipping or your own system"] },
-    { id: "pwa", group: "tech", price: 8, days: 3, part: "phone", // تخمینی
+    { id: "pwa", group: "tech", price: 5, days: 3, // تخمینی
       fa: ["نصب روی گوشی (PWA)", "سایت مثل اپ روی صفحه گوشی می‌نشیند"], en: ["Installable (PWA)", "The site sits on the phone like an app"] },
-    { id: "app", group: "tech", price: 50, days: 30, part: "phone",
+    { id: "app", group: "tech", price: 33, days: 30,
       fa: ["اپلیکیشن موبایل", "اپ جدا، متصل به همین سایت"], en: ["Mobile app", "A separate app connected to the site"] },
-    { id: "support", group: "tech", price: 10, days: 0,
+    { id: "support", group: "tech", price: 6.5, days: 0,
       fa: ["پشتیبانی یک‌ساله", "رفع خطا، به‌روزرسانی و پشتیبان‌گیری"], en: ["One-year support", "Fixes, updates and backups"] },
   ],
 
@@ -252,9 +379,19 @@ window.KIAN_ESTIMATE = {
       index: "05",
       label: "برآورد قیمت",
       headline: "سایتت چقدر خرج دارد؟",
-      sub: "نوع سایت را انتخاب کن، امکانات را کم و زیاد کن و همان لحظه ببین هزینه چقدر می‌شود.",
+      sub: "نوع و سبک سایت را انتخاب کن، نمونه آماده‌اش را باز کن و همان لحظه ببین هزینه چقدر می‌شود.",
       stepType: "چه سایتی می‌خواهی؟",
-      stepSize: "اندازه و ظاهر",
+      stepStyle: "چه ظاهری داشته باشد؟",
+      styleHint: "هر عکس یک سایت نمونه است. بازش کن و داخلش بگرد.",
+      open: "دیدن نمونه",
+      openFull: "باز کردن در صفحه جدا",
+      desktop: "دسکتاپ",
+      phone: "گوشی",
+      close: "بستن",
+      choose: "همین سبک را می‌خواهم",
+      next: "سبک بعدی",
+      prev: "سبک قبلی",
+      sampleNote: "نام‌ها و قیمت‌های داخل نمونه ساختگی‌اند.",
       stepAddons: "چه امکاناتی داشته باشد؟",
       stepTime: "زمان و صرفه‌جویی",
       all: "همه",
@@ -293,9 +430,19 @@ window.KIAN_ESTIMATE = {
       index: "05",
       label: "PRICE ESTIMATE",
       headline: "What will your site cost?",
-      sub: "Pick a type of site, add or remove features and watch the cost change as you go.",
+      sub: "Pick a type and a style, open the ready-made sample and watch the cost change as you go.",
       stepType: "What kind of site do you need?",
-      stepSize: "Size and look",
+      stepStyle: "How should it look?",
+      styleHint: "Every picture is a sample site. Open it and look around. The samples are in Persian.",
+      open: "Open the sample",
+      openFull: "Open in a new tab",
+      desktop: "Desktop",
+      phone: "Phone",
+      close: "Close",
+      choose: "I want this style",
+      next: "Next style",
+      prev: "Previous style",
+      sampleNote: "Names and prices inside the sample are made up.",
       stepAddons: "What should it be able to do?",
       stepTime: "Timing and savings",
       all: "All",

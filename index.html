@@ -21,7 +21,7 @@
   <!-- Vazirmatn & JetBrains Mono are served from this site; Satoshi & General Sans (Fontshare)
        load without blocking the page, so it opens even where outside servers are unreachable -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/vazirmatn-arabic.woff2" crossorigin />
-  <link rel="stylesheet" href="css/fonts.css?v=61" />
+  <link rel="stylesheet" href="css/fonts.css?v=62" />
   <link
     href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=general-sans@400,500,600,700&display=swap"
     rel="stylesheet"
@@ -30,10 +30,10 @@
   />
 
   <link rel="icon" type="image/png" href="assets/images/logo-ka-mark.png" />
-  <link rel="stylesheet" href="css/styles.css?v=61" />
-  <link rel="stylesheet" href="css/showcase.css?v=61" />
-  <link rel="stylesheet" href="css/lab.css?v=61" />
-  <link rel="stylesheet" href="css/estimate.css?v=61" />
+  <link rel="stylesheet" href="css/styles.css?v=62" />
+  <link rel="stylesheet" href="css/showcase.css?v=62" />
+  <link rel="stylesheet" href="css/lab.css?v=62" />
+  <link rel="stylesheet" href="css/estimate.css?v=62" />
   <noscript><style>.preloader { display: none !important; } html { overflow-y: auto !important; }</style></noscript>
 </head>
 <body class="is-loading">
@@ -813,11 +813,6 @@
               <h3 class="est-step__title" id="estH1" data-i18n="estimate.stepType"></h3>
               <div class="est-tabs" id="estTypeTabs"></div>
               <div class="est-types" id="estTypes"></div>
-              <p class="est-type-desc" id="estTypeDesc" aria-live="polite"></p>
-            </section>
-
-            <section class="est-step" aria-labelledby="estH2">
-              <h3 class="est-step__title" id="estH2" data-i18n="estimate.stepSize"></h3>
               <div class="est-pages">
                 <div class="est-pages__label">
                   <label for="estPages" data-i18n="estimate.pages"></label>
@@ -830,6 +825,11 @@
                   <output class="est-pages__value" id="estPagesValue" for="estPages"></output>
                 </div>
               </div>
+            </section>
+
+            <section class="est-step" aria-labelledby="estH2">
+              <h3 class="est-step__title" id="estH2" data-i18n="estimate.stepStyle"></h3>
+              <p class="est-step__hint" data-i18n="estimate.styleHint"></p>
               <div class="est-designs" id="estDesigns"></div>
             </section>
 
@@ -850,42 +850,13 @@
           </div>
 
           <aside class="est-summary" id="estSummary">
-            <!-- پیش‌نمایش زنده: با هر انتخاب، همان تکه روشن می‌شود -->
-            <div class="est-mock" id="estMock" role="img" dir="ltr">
-              <span class="est-mock__page est-mock__page--3"></span>
-              <span class="est-mock__page est-mock__page--2"></span>
-              <span class="est-mock__page est-mock__page--1"></span>
-              <div class="est-mock__window">
-                <div class="est-mock__bar">
-                  <i></i><i></i><i></i>
-                  <span class="est-mock__url"><b data-part="lock"></b></span>
-                  <span class="est-part est-part--lang" data-part="lang">FA</span>
-                  <span class="est-part est-part--user" data-part="user"></span>
-                </div>
-                <div class="est-mock__nav">
-                  <span class="est-part est-part--logo" data-part="logo"></span><i></i><i></i><i></i>
-                  <span class="est-part est-part--search" data-part="search"></span>
-                </div>
-                <div class="est-mock__body">
-                  <div class="est-mock__hero"><i></i><i></i><b></b><span class="est-mock__cube"></span></div>
-                  <span class="est-part est-part--filter" data-part="filter"><i></i><i></i><i></i></span>
-                  <div class="est-mock__blocks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                </div>
-                <span class="est-part est-part--tag" data-part="tag">%</span>
-                <span class="est-part est-part--pay" data-part="pay"></span>
-                <span class="est-part est-part--cal" data-part="cal"></span>
-                <span class="est-part est-part--calc" data-part="calc">=</span>
-                <span class="est-part est-part--map" data-part="map"></span>
-                <span class="est-part est-part--ai" data-part="ai">AI</span>
-                <span class="est-part est-part--chat" data-part="chat"></span>
-              </div>
-              <span class="est-part est-part--seo" data-part="seo"><i></i><i></i><i></i><i></i></span>
-              <span class="est-part est-part--sms" data-part="sms">SMS</span>
-              <span class="est-part est-part--bot" data-part="bot">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l5.5 2L18 7l-7 7.5V20l3-3.5 4 3z" fill="currentColor"/></svg>
-              </span>
-              <span class="est-part est-part--phone" data-part="phone"><i></i><i></i></span>
-            </div>
+            <!-- عکس نمونه‌سایت انتخاب‌شده؛ با کلیک، خود نمونه باز می‌شود -->
+            <button type="button" class="est-frame" id="estFrame">
+              <span class="est-frame__bar" aria-hidden="true"><i></i><i></i><i></i><b id="estFrameName"></b></span>
+              <img id="estFrameImg" width="640" height="400" alt="" loading="lazy" decoding="async" />
+              <span class="est-frame__open" data-i18n="estimate.open"></span>
+            </button>
+            <p class="est-type-desc" id="estTypeDesc" aria-live="polite"></p>
 
             <div class="est-total">
               <span class="est-total__label" data-i18n="estimate.total"></span>
@@ -913,6 +884,26 @@
         <button type="button" class="est-bar__btn" id="estSee" data-i18n="estimate.see"></button>
       </div>
     </section>
+
+    <!-- نمایش نمونه‌سایت؛ قاب آن فقط بعد از باز شدن بارگذاری می‌شود -->
+    <dialog class="est-view" id="estView" aria-labelledby="estViewName">
+      <div class="est-view__bar">
+        <button type="button" class="est-view__btn" data-view="close" data-i18n="estimate.close"></button>
+        <p class="est-view__name"><strong id="estViewName"></strong> <span id="estViewPrice"></span></p>
+        <div class="est-view__devices">
+          <button type="button" class="est-view__btn" data-view="desktop" data-i18n="estimate.desktop"></button>
+          <button type="button" class="est-view__btn" data-view="phone" data-i18n="estimate.phone"></button>
+        </div>
+        <a class="est-view__btn" id="estViewLink" target="_blank" rel="noopener" data-i18n="estimate.openFull"></a>
+      </div>
+      <div class="est-view__stage" id="estViewStage"></div>
+      <div class="est-view__bar est-view__bar--end">
+        <button type="button" class="est-view__btn" data-view="prev" data-i18n="estimate.prev"></button>
+        <button type="button" class="est-view__choose" data-view="choose" data-i18n="estimate.choose"></button>
+        <button type="button" class="est-view__btn" data-view="next" data-i18n="estimate.next"></button>
+        <small data-i18n="estimate.sampleNote"></small>
+      </div>
+    </dialog>
 
     <!-- ============================================================
          SECTION 7: CONTACT
@@ -1199,29 +1190,29 @@
   </script>
 
   <!-- Plain scripts sharing one scope, so the site also opens straight from disk. Order matters. -->
-  <script src="js/config.js?v=61" defer></script>
-  <script src="js/estimate-prices.js?v=61" defer></script>
-  <script src="js/environment.js?v=61" defer></script>
-  <script src="js/icons.js?v=61" defer></script>
-  <script src="js/language.js?v=61" defer></script>
-  <script src="js/showcase.js?v=61" defer></script>
-  <script src="js/lab.js?v=61" defer></script>
-  <script src="js/sections.js?v=61" defer></script>
-  <script src="js/skills-timeline.js?v=61" defer></script>
-  <script src="js/project-modal.js?v=61" defer></script>
-  <script src="js/navigation.js?v=61" defer></script>
-  <script src="js/contact.js?v=61" defer></script>
-  <script src="js/estimate.js?v=61" defer></script>
-  <script src="js/likes.js?v=61" defer></script>
-  <script src="js/cursor.js?v=61" defer></script>
-  <script src="js/entrance.js?v=61" defer></script>
-  <script src="js/tilt.js?v=61" defer></script>
-  <script src="js/background.js?v=61" defer></script>
-  <script src="js/code-terminal.js?v=61" defer></script>
-  <script src="js/eyes.js?v=61" defer></script>
-  <script src="js/protection.js?v=61" defer></script>
-  <script src="js/playground.js?v=61" defer></script>
-  <script src="js/notifications.js?v=61" defer></script>
-  <script src="js/main.js?v=61" defer></script>
+  <script src="js/config.js?v=62" defer></script>
+  <script src="js/estimate-prices.js?v=62" defer></script>
+  <script src="js/environment.js?v=62" defer></script>
+  <script src="js/icons.js?v=62" defer></script>
+  <script src="js/language.js?v=62" defer></script>
+  <script src="js/showcase.js?v=62" defer></script>
+  <script src="js/lab.js?v=62" defer></script>
+  <script src="js/sections.js?v=62" defer></script>
+  <script src="js/skills-timeline.js?v=62" defer></script>
+  <script src="js/project-modal.js?v=62" defer></script>
+  <script src="js/navigation.js?v=62" defer></script>
+  <script src="js/contact.js?v=62" defer></script>
+  <script src="js/estimate.js?v=62" defer></script>
+  <script src="js/likes.js?v=62" defer></script>
+  <script src="js/cursor.js?v=62" defer></script>
+  <script src="js/entrance.js?v=62" defer></script>
+  <script src="js/tilt.js?v=62" defer></script>
+  <script src="js/background.js?v=62" defer></script>
+  <script src="js/code-terminal.js?v=62" defer></script>
+  <script src="js/eyes.js?v=62" defer></script>
+  <script src="js/protection.js?v=62" defer></script>
+  <script src="js/playground.js?v=62" defer></script>
+  <script src="js/notifications.js?v=62" defer></script>
+  <script src="js/main.js?v=62" defer></script>
 </body>
 </html>
