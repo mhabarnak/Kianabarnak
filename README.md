@@ -47,5 +47,5 @@ assets/
 - The order form posts to `contactInfo.formEndpoint` in `js/config.js`. Setup steps are at the top of `backend/order-form.gs`. The repository is public, so the bot token stays in the Google account only.
 - The files in `js/` are plain scripts that share one scope and load in the order listed in `index.html`.
 - After changing a CSS or JS file, raise its `?v=` number in `index.html` so visitors get the new version.
-- A new site type needs a row in `js/estimate-prices.js`, a row with the same id in `samples/data.js`, and one 640x400 screenshot per style in `assets/samples/shots/`.
+- A new site type needs a row in `js/estimate-prices.js`, a row with the same id in `samples/data.js`, and one 640x400 screenshot per style in `assets/samples/shots/` with a 320x200 copy in its `sm/` folder.
 - To preview, open `index.html` in a browser.
