@@ -33,7 +33,7 @@ window.KIAN_CONFIG = {
 
   content: {
     en: {
-      metaTitle: "Kianabarnak — Website Developer & Programmer",
+      metaTitle: "Kian Abarnak | Web Developer",
       nav: {
         home: "Home",
         about: "About",
@@ -315,7 +315,7 @@ window.KIAN_CONFIG = {
     },
 
     fa: {
-      metaTitle: "Kianabarnak — برنامه‌نویس و سازنده کامل وب‌سایت",
+      metaTitle: "کیان ابرناک | ساخت سایت",
       nav: {
         home: "خانه",
         about: "درباره من",
