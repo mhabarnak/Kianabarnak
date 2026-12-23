@@ -20,7 +20,8 @@ js/
   language.js           Renders text for the selected language
   showcase.js           3D project slider and the padlock that reveals it (css/showcase.css)
   lab.js                Newton's cradle, Schrödinger's cat, black hole (css/lab.css)
-  laws.js               Orbits, chaos and double-slit simulations; lab.js loads it when the lab is near
+  laws.js               Planet orbits and the shared canvas loop; lab.js loads it when the lab is near
+  craft.js              Live site builder and the portrait drawn with its own code; loaded after laws.js
   gravity.js            Makes the page fall and turns back time; lab.js loads it, with matter.js, on request
   sections.js, skills-timeline.js, project-modal.js, contact.js, likes.js, notifications.js
   navigation.js         Menu, scroll state, active links, language button

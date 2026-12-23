@@ -19,7 +19,7 @@ window.KianGravity = (function () {
     ".code-stage-card", ".principle-cell", ".filter-btn", ".project-card", ".skill-bento-card",
     ".showcase__title", ".showcase__hint", ".showcase__arrow", ".showcase__name", ".showcase__line",
     ".showcase__live", ".showcase__details", ".lab__toy > *", ".lab__note > *", ".law__view", ".law__text > *",
-    ".pull__title", ".pull__note", ".pull__btn", ".manifesto-block", ".timeline-item",
+    ".manifesto-block", ".timeline-item",
     ".estimate h3", ".estimate button", ".contact__headline", ".contact__sub", ".eyes-widget", ".channel-block",
     ".contact-form", ".footer__brand", ".footer__socials a", ".back-to-top", ".footer-heart-sig",
     ".telegram-fab", ".mobile-dock__item",
@@ -34,6 +34,7 @@ window.KianGravity = (function () {
   ];
   const root = document.documentElement;
   const WALL = 400;
+  const IDLE_MS = 25000; // then the page goes back by itself
   const EDGE = window.innerWidth > 960 ? 11 : 3; // the thin frame around the page
   let running = null;
 
@@ -77,13 +78,20 @@ window.KianGravity = (function () {
     const back = document.createElement("button");
     back.type = "button";
     back.className = "gravity-hud__rewind";
-    back.textContent = text.rewind;
+    back.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v5h5"/><path d="M4.6 10a8 8 0 1 1-.4 4"/></svg>';
+    back.append(text.rewind);
     back.addEventListener("click", rewind);
     hud.append(worlds, back);
     document.body.append(hud);
     back.focus({ preventScroll: true });
     return {
       hud,
+      nudge() {
+        hud.classList.remove("is-nudged");
+        void hud.offsetWidth; // restart the animation
+        hud.classList.add("is-nudged");
+      },
       mark: (world) => buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(WORLDS[i] === world))),
     };
   }
@@ -132,7 +140,7 @@ window.KianGravity = (function () {
       if (p.free) Body.setStatic(p.body, true);
     });
 
-    const state = { raf: 0, last: 0, clock: 0, debt: 0, frames: [], every: 1, tick: 0, rewinding: false, held: null };
+    const state = { raf: 0, last: 0, clock: 0, debt: 0, frames: [], every: 1, tick: 0, rewinding: false, held: null, idleFrom: 0 };
     running = state;
 
     const place = (p, x, y, a) => {
@@ -146,6 +154,7 @@ window.KianGravity = (function () {
       state.last = now;
       state.clock += dt;
       state.debt += dt;
+      if (!state.held && state.clock - state.idleFrom > IDLE_MS) return rewind();
       for (const p of pieces) {
         if (p.free && state.clock > p.free) {
           p.free = 0;
@@ -244,9 +253,22 @@ window.KianGravity = (function () {
       if (state.held) Composite.remove(engine.world, state.held);
       state.held = null;
     }
+    // A visitor who only clicks or scrolls is looking for the way out: point at the
+    // button, and after the third try (or a while without any input) go back for them.
+    let tries = 0;
+    let press = null;
+    let lastWheel = 0;
+    function lost() {
+      if (state.rewinding || state.clock < 900) return;
+      tries++;
+      if (tries >= 3) rewind();
+      else ui.nudge();
+    }
     const listeners = [
       ["pointerdown", (e) => {
+        state.idleFrom = state.clock;
         if (inHud(e)) return;
+        press = { x: e.clientX, y: e.clientY };
         swallow(e);
         const point = { x: e.clientX, y: e.clientY };
         const body = Query.point(pieces.filter((p) => !p.free).map((p) => p.body), point)[0];
@@ -259,10 +281,20 @@ window.KianGravity = (function () {
       ["pointermove", (e) => {
         if (state.held) state.held.pointA = { x: e.clientX, y: e.clientY };
       }],
-      ["pointerup", drop],
+      ["pointerup", (e) => {
+        const moved = press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10;
+        if (press && (!moved || !state.held)) lost();
+        else if (moved) tries = 0; // throwing pieces around is playing, not searching
+        press = null;
+        drop();
+      }],
       ["pointercancel", drop],
       ["click", (e) => !inHud(e) && swallow(e)],
-      ["wheel", swallow],
+      ["wheel", (e) => {
+        swallow(e);
+        if (e.timeStamp - lastWheel > 350) lost(); // one try per scroll gesture
+        lastWheel = e.timeStamp;
+      }],
       ["touchmove", swallow],
       ["resize", () => rewind()],
       ["keydown", (e) => {

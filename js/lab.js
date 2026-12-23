@@ -242,7 +242,13 @@ window.KianLab = (function () {
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         near.disconnect();
-        load("laws.js").then(() => window.KianLaws.init({ lite: deps.lite }), () => {});
+        load("laws.js")
+          .then(() => {
+            window.KianLaws.init({ lite: deps.lite });
+            return load("craft.js");
+          })
+          .then(() => window.KianCraft.init({ lite: deps.lite, getContent: deps.getContent }))
+          .catch(() => {});
       },
       { rootMargin: "900px" }
     );
@@ -272,6 +278,7 @@ window.KianLab = (function () {
 
   function render() {
     if (refreshCat) refreshCat();
+    if (window.KianCraft) window.KianCraft.render();
   }
 
   function init(options) {
