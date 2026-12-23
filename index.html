@@ -37,7 +37,7 @@
   <!-- Vazirmatn & JetBrains Mono are served from this site; Satoshi & General Sans (Fontshare)
        load without blocking the page, so it opens even where outside servers are unreachable -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/vazirmatn-arabic.woff2" crossorigin />
-  <link rel="stylesheet" href="css/fonts.css?v=71" />
+  <link rel="stylesheet" href="css/fonts.css?v=72" />
   <link
     href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=general-sans@400,500,600,700&display=swap"
     rel="stylesheet"
@@ -49,10 +49,10 @@
   <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/images/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=71" />
-  <link rel="stylesheet" href="css/showcase.css?v=71" />
-  <link rel="stylesheet" href="css/lab.css?v=71" />
-  <link rel="stylesheet" href="css/estimate.css?v=71" />
+  <link rel="stylesheet" href="css/styles.css?v=72" />
+  <link rel="stylesheet" href="css/showcase.css?v=72" />
+  <link rel="stylesheet" href="css/lab.css?v=72" />
+  <link rel="stylesheet" href="css/estimate.css?v=72" />
   <noscript><style>.preloader { display: none !important; } html { overflow-y: auto !important; }</style></noscript>
 </head>
 <body class="is-loading">
@@ -794,36 +794,39 @@
               <p data-matter data-i18n="lab.orbit.note"></p>
             </div>
           </article>
-          <article class="law ">
-            <div class="law__view">
-              <canvas id="lawChaos" tabindex="0" role="button" aria-labelledby="lawChaosTitle"></canvas>
+          <!-- A small site that writes itself, with the visitor's own name (craft.js) -->
+          <article class="law law--wide build" id="build">
+            <div class="build__head">
+              <div>
+                <h3 data-matter data-i18n="lab.build.title"></h3>
+                <p data-matter data-i18n="lab.build.note"></p>
+              </div>
+              <form class="build__form" id="buildForm">
+                <label for="buildName" data-i18n="lab.build.label"></label>
+                <input id="buildName" type="text" maxlength="22" autocomplete="off" />
+                <button type="submit" class="btn-primary"><span data-i18n="lab.build.button"></span></button>
+              </form>
             </div>
-            <div class="law__text">
-              <h3 id="lawChaosTitle" data-matter data-i18n="lab.chaos.title"></h3>
-              <span class="law__formula" dir="ltr">Δθ(t) ≈ Δθ₀ · e<sup>λt</sup></span>
-              <p data-matter data-i18n="lab.chaos.note"></p>
+            <div class="build__stage">
+              <pre class="build__code" id="buildCode" dir="ltr" aria-hidden="true"></pre>
+              <div class="build__desk"><div class="build__page" id="buildPage"></div></div>
+            </div>
+            <div class="build__foot">
+              <p id="buildStatus" role="status"></p>
+              <div class="build__themes" id="buildThemes" role="group"></div>
+              <a href="#contact" class="build__cta" data-i18n="lab.build.cta"></a>
             </div>
           </article>
-          <article class="law ">
-            <div class="law__view">
-              <canvas id="lawSlit"  aria-labelledby="lawSlitTitle"></canvas>
-              <button type="button" class="slit-eye" id="lawSlitEye" aria-pressed="false" aria-labelledby="lawSlitEyeLabel">
-                <span class="slit-eye__ball"></span><span class="slit-eye__lid"></span>
-                <span class="slit-eye__label" id="lawSlitEyeLabel" data-i18n="lab.slit.eye"></span>
-              </button>
-            </div>
-            <div class="law__text">
-              <h3 id="lawSlitTitle" data-matter data-i18n="lab.slit.title"></h3>
-              <span class="law__formula" dir="ltr">ψ = ψ₁ + ψ₂</span>
-              <p data-matter data-i18n="lab.slit.note"></p>
-            </div>
-          </article>
-        </div>
 
-        <div class="pull">
-          <h3 class="pull__title" data-i18n="lab.gravity.title"></h3>
-          <p class="pull__note" data-i18n="lab.gravity.note"></p>
-          <button type="button" class="btn-primary pull__btn" data-gravity><span data-i18n="lab.gravity.button"></span></button>
+          <article class="law law--wide">
+            <div class="law__view law__view--portrait">
+              <canvas id="codePortrait" tabindex="0" role="button" aria-labelledby="codePortraitTitle"></canvas>
+            </div>
+            <div class="law__text">
+              <h3 id="codePortraitTitle" data-matter data-i18n="lab.portrait.title"></h3>
+              <p data-matter data-i18n="lab.portrait.note"></p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1265,29 +1268,29 @@
   </script>
 
   <!-- Plain scripts sharing one scope, so the site also opens straight from disk. Order matters. -->
-  <script src="js/config.js?v=71" defer></script>
-  <script src="js/estimate-prices.js?v=71" defer></script>
-  <script src="js/environment.js?v=71" defer></script>
-  <script src="js/icons.js?v=71" defer></script>
-  <script src="js/language.js?v=71" defer></script>
-  <script src="js/showcase.js?v=71" defer></script>
-  <script src="js/lab.js?v=71" defer></script>
-  <script src="js/sections.js?v=71" defer></script>
-  <script src="js/skills-timeline.js?v=71" defer></script>
-  <script src="js/project-modal.js?v=71" defer></script>
-  <script src="js/navigation.js?v=71" defer></script>
-  <script src="js/contact.js?v=71" defer></script>
-  <script src="js/estimate.js?v=71" defer></script>
-  <script src="js/likes.js?v=71" defer></script>
-  <script src="js/cursor.js?v=71" defer></script>
-  <script src="js/entrance.js?v=71" defer></script>
-  <script src="js/tilt.js?v=71" defer></script>
-  <script src="js/background.js?v=71" defer></script>
-  <script src="js/code-terminal.js?v=71" defer></script>
-  <script src="js/eyes.js?v=71" defer></script>
-  <script src="js/protection.js?v=71" defer></script>
-  <script src="js/playground.js?v=71" defer></script>
-  <script src="js/notifications.js?v=71" defer></script>
-  <script src="js/main.js?v=71" defer></script>
+  <script src="js/config.js?v=72" defer></script>
+  <script src="js/estimate-prices.js?v=72" defer></script>
+  <script src="js/environment.js?v=72" defer></script>
+  <script src="js/icons.js?v=72" defer></script>
+  <script src="js/language.js?v=72" defer></script>
+  <script src="js/showcase.js?v=72" defer></script>
+  <script src="js/lab.js?v=72" defer></script>
+  <script src="js/sections.js?v=72" defer></script>
+  <script src="js/skills-timeline.js?v=72" defer></script>
+  <script src="js/project-modal.js?v=72" defer></script>
+  <script src="js/navigation.js?v=72" defer></script>
+  <script src="js/contact.js?v=72" defer></script>
+  <script src="js/estimate.js?v=72" defer></script>
+  <script src="js/likes.js?v=72" defer></script>
+  <script src="js/cursor.js?v=72" defer></script>
+  <script src="js/entrance.js?v=72" defer></script>
+  <script src="js/tilt.js?v=72" defer></script>
+  <script src="js/background.js?v=72" defer></script>
+  <script src="js/code-terminal.js?v=72" defer></script>
+  <script src="js/eyes.js?v=72" defer></script>
+  <script src="js/protection.js?v=72" defer></script>
+  <script src="js/playground.js?v=72" defer></script>
+  <script src="js/notifications.js?v=72" defer></script>
+  <script src="js/main.js?v=72" defer></script>
 </body>
 </html>
