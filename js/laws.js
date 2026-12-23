@@ -10,6 +10,7 @@ window.KianLaws = (function () {
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tight = document.documentElement.classList.contains("perf-min"); // 1-2 GB devices
   let lite = false;
   let toys = [];
   let raf = 0;
@@ -23,7 +24,7 @@ window.KianLaws = (function () {
     const entry = { canvas, ctx, toy, visible: false, w: 0, h: 0 };
     const fit = () => {
       if (!entry.visible) return;
-      const dpr = lite ? 1 : Math.min(2, window.devicePixelRatio || 1);
+      const dpr = tight ? 0.75 : lite ? 1 : Math.min(2, window.devicePixelRatio || 1);
       entry.w = canvas.clientWidth;
       entry.h = canvas.clientHeight;
       canvas.width = Math.round(entry.w * dpr);
@@ -41,7 +42,7 @@ window.KianLaws = (function () {
       } else {
         canvas.width = canvas.height = 1; // give the bitmap back
       }
-    }, { rootMargin: "60px" }).observe(canvas);
+    }, { rootMargin: tight ? "0px" : "60px" }).observe(canvas);
     toys.push(entry);
   }
 
@@ -54,7 +55,7 @@ window.KianLaws = (function () {
 
   function loop(now) {
     raf = 0;
-    const active = toys.filter((t) => t.visible && (!reducedMotion || t.toy.playing));
+    let active = toys.filter((t) => t.visible && (!reducedMotion || t.toy.playing));
     if (!active.length) return;
     raf = requestAnimationFrame(loop);
     const minGap = lite ? 30 : 0;
@@ -62,10 +63,20 @@ window.KianLaws = (function () {
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
     last = now;
     if (document.documentElement.classList.contains("is-falling")) return;
+    if (tight && isActivelyScrolling) return; // scrolling needs the memory for page tiles
+    if (tight && active.length > 1) active = [nearestToMiddle(active)]; // each moving canvas costs extra buffers
     active.forEach((t) => {
       t.toy.step(dt);
       t.toy.draw(t.ctx, t.w, t.h);
     });
+  }
+
+  function nearestToMiddle(list) {
+    const off = (t) => {
+      const r = t.canvas.getBoundingClientRect();
+      return Math.abs(r.top + r.height / 2 - window.innerHeight / 2);
+    };
+    return list.reduce((a, b) => (off(b) < off(a) ? b : a));
   }
 
   function glowSprite(size, stops) {

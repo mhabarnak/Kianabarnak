@@ -345,6 +345,7 @@
 }
 
 .apple:hover { animation-duration: 0.5s; }
+.perf-min .apple:not(:hover) { animation: none; } /* an endless animation keeps its own GPU layer */
 
 /* The hero text columns lie over the floating objects: only their content takes clicks. */
 .hero__grid--wide,
