@@ -5451,6 +5451,21 @@ img {
   will-change: auto !important;
 }
 
+/* A paused endless animation still keeps its own layer, so drop it while its section is off screen */
+.perf-min .is-offscreen :is(.eye-orb, .q-item, .q-atom__orbit-runner, .q-atom__electron, .hero__glow, .lock-box,
+  .lock-sheen-sweep, .lock-terminal__cursor, .code-cursor, .availability-pill__dot, .footer-heart-icon, .timeline-item__node),
+.perf-min .is-offscreen .hole__disk::before {
+  animation: none !important;
+}
+
+/* "body" makes these win over the body.perf-lite blurs above */
+.perf-min body .navbar.is-scrolled,
+.perf-min body .notif-panel,
+.perf-min body .lock-box {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 .perf-min .navbar.is-scrolled {
   background: rgba(8, 8, 10, 0.96) !important;
 }

@@ -1,5 +1,5 @@
 /* ============================================================================
-   MINI LAB — Newton's cradle, Schrödinger's cat, black hole (see lab.js)
+   PHYSICS LAB — toys (lab.js), simulations (laws.js), gravity (gravity.js)
    ============================================================================ */
 .lab__bench {
   display: grid;
@@ -194,6 +194,258 @@
 @media (prefers-reduced-motion: reduce) {
   .hole__disk::before { animation: none; }
   .catbox * { transition: none !important; }
+}
+
+/* ---------- Live simulations (laws.js) ---------- */
+.laws {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 72px) clamp(24px, 4vw, 56px);
+  margin-top: clamp(56px, 8vw, 104px);
+}
+
+.law--wide { grid-column: 1 / -1; }
+
+.law__view {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.law--wide .law__view { aspect-ratio: 2.6; }
+
+.law__view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.law--wide canvas { cursor: crosshair; }
+
+#lawSlit { border-radius: 12px; }
+
+.law__text {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin-top: 16px;
+}
+
+.law__text h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.law__formula {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.16rem;
+  font-style: italic;
+  color: #ff5c70;
+}
+
+.law__text p {
+  grid-column: 1 / -1;
+  max-width: 58ch;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* The observer's eye above the two slits */
+.slit-eye {
+  position: absolute;
+  top: 12px;
+  left: 34%;
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #f4f2f4, #d4ccd0 46%, #8e7b82 78%, #26161b);
+  box-shadow: 0 0 0 3px #0c060a, 0 8px 18px rgba(0, 0, 0, 0.6);
+}
+
+.slit-eye__ball,
+.slit-eye__lid {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.slit-eye__ball {
+  inset: 13px;
+  background: radial-gradient(circle, #050506 38%, #ff2a42 42%, #e50925 66%, #750412);
+}
+
+.slit-eye__lid {
+  background: linear-gradient(#3a1a21, #1c0b10 92%, #ff5c70 92% 96%, #1c0b10 96%);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.28s ease;
+}
+
+.slit-eye[aria-pressed="true"] .slit-eye__lid { clip-path: inset(0 0 88% 0); }
+
+.slit-eye__label {
+  position: absolute;
+  top: 50%;
+  left: 64px;
+  transform: translateY(-50%);
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(12, 6, 10, 0.86);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Gravity (gravity.js) ---------- */
+.pull {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-top: clamp(72px, 10vw, 132px);
+  text-align: center;
+}
+
+.pull__title {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.2vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.pull__note { color: var(--text-secondary); }
+.pull__btn { margin-top: 10px; }
+
+.apple {
+  position: absolute;
+  top: 15%;
+  left: 21%;
+  display: grid;
+  justify-items: center;
+  width: 58px;
+  pointer-events: auto;
+  transform-origin: 50% 0;
+  animation: appleSwing 3.4s ease-in-out infinite;
+}
+
+.apple svg {
+  width: 46px;
+  filter: drop-shadow(0 6px 14px rgba(229, 9, 37, 0.45));
+}
+
+.apple span {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.apple:hover { animation-duration: 0.5s; }
+.perf-min .apple:not(:hover) { animation: none; } /* an endless animation keeps its own GPU layer */
+
+/* The hero text columns lie over the floating objects: only their content takes clicks. */
+.hero__grid--wide,
+.hero__grid--wide > * { pointer-events: none; }
+.hero__grid--wide > * > * { pointer-events: auto; }
+
+@keyframes appleSwing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.gravity-hud {
+  position: fixed;
+  z-index: 9990;
+  top: 18px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #100d11;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  transform: translateX(-50%);
+  animation: hudIn 0.5s var(--ease-expo) 0.7s backwards;
+}
+
+.gravity-hud__worlds {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gravity-hud button {
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.gravity-hud button:hover,
+.gravity-hud button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.14); }
+
+.gravity-hud .gravity-hud__rewind { background: var(--accent); color: #fff; }
+.gravity-hud .gravity-hud__rewind:hover { background: #ff2a45; }
+.gravity-hud.is-rewinding { opacity: 0.4; pointer-events: none; }
+
+@keyframes hudIn {
+  from { opacity: 0; transform: translate(-50%, -80px); }
+}
+
+/* Let pieces leave their containers while they fall */
+html.is-falling,
+html.is-falling body {
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html.is-falling :is(main > section, .footer, .navbar, .hero-eyes-layer, .quantum-layer, .line-mask, .mobile-dock, .showcase__viewport) {
+  overflow: visible !important;
+  contain: none !important;
+  content-visibility: visible !important;
+}
+
+html.is-falling main > section { position: relative; }
+
+.is-piece {
+  animation: none !important;
+  transition: none !important;
+  transform-origin: 50% 50% !important;
+  cursor: grab;
+}
+
+@media (max-width: 1200px) {
+  .apple { top: 19%; left: 11%; }
+}
+
+@media (max-width: 960px) {
+  .apple { top: 216px; left: 16px; width: 52px; }
+  .apple svg { width: 40px; }
+}
+
+@media (max-width: 760px) {
+  .laws { grid-template-columns: minmax(0, 1fr); }
+  .law--wide .law__view { aspect-ratio: 1.05; }
+  .law__view { aspect-ratio: 1.2; }
+  .gravity-hud button { min-height: 40px; padding: 0 12px; font-size: 0.82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple { animation: none; }
 }
 
 /* ============================================================================
