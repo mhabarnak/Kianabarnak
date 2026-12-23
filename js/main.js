@@ -23,7 +23,7 @@ window.KianShowcase.init({
   openProject: openProjectModal,
   burst: spawnQuantumBurst,
 });
-window.KianLab.init({ getContent: () => CFG.content[currentLang], burst: spawnQuantumBurst });
+window.KianLab.init({ getContent: () => CFG.content[currentLang], burst: spawnQuantumBurst, lite: isLowEndDevice || isTouchDevice });
 initNotificationsPanel();
 initQuantumPlayground();
 document.querySelectorAll(".code-stage-card, .manifesto-block").forEach((el) => bindTilt(el, 7));

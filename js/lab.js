@@ -3,13 +3,15 @@
  * KIAN — MINI LAB
  * Three hands-on physics toys: Newton's cradle, Schrödinger's cat, black hole.
  * Every loop stops as soon as its toy is at rest or off screen.
+ * Also loads the heavier pieces when they are needed: laws.js and gravity.js.
  * ============================================================================
  */
 window.KianLab = (function () {
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let deps = null; // { getContent, burst }
+  const SELF = document.currentScript.src; // .../js/lab.js?v=N
+  let deps = null; // { getContent, burst, lite }
   let root = null;
 
   // --------------------------------------------------------------------------
@@ -157,7 +159,10 @@ window.KianLab = (function () {
       const cx = h.left + h.width / 2;
       const cy = h.top + h.height / 2;
 
-      const texts = [...root.querySelectorAll("[data-matter]")];
+      const texts = [...root.querySelectorAll("[data-matter]")].filter((t) => {
+        const r = t.getBoundingClientRect();
+        return r.bottom > 0 && r.top < window.innerHeight;
+      });
       const originals = texts.map((t) => t.textContent);
       const words = [];
       texts.forEach((t) => {
@@ -212,6 +217,57 @@ window.KianLab = (function () {
     });
   }
 
+  // --------------------------------------------------------------------------
+  // Loaded on demand, so the page opens as fast as it would without them
+  // --------------------------------------------------------------------------
+  const loading = {};
+  function load(file) {
+    loading[file] ||= new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = SELF.replace("lab.js", file);
+      s.onload = resolve;
+      s.onerror = () => {
+        delete loading[file];
+        s.remove();
+        reject(new Error(`Could not load ${file}`));
+      };
+      document.head.append(s);
+    });
+    return loading[file];
+  }
+
+  function initLaws() {
+    const stage = root.querySelector(".laws");
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        near.disconnect();
+        load("laws.js").then(() => window.KianLaws.init({ lite: deps.lite }), () => {});
+      },
+      { rootMargin: "900px" }
+    );
+    near.observe(stage);
+  }
+
+  function initGravity() {
+    document.querySelectorAll("[data-gravity]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        if (trigger.getAttribute("aria-busy") === "true") return;
+        trigger.setAttribute("aria-busy", "true");
+        load("vendor/matter.min.js")
+          .then(() => load("gravity.js"))
+          .then(() => window.KianGravity.start({
+            text: deps.getContent().lab.gravity,
+            lite: deps.lite,
+            source: trigger,
+            burst: deps.burst,
+          }))
+          .catch(() => {})
+          .then(() => trigger.removeAttribute("aria-busy"));
+      });
+    });
+  }
+
   let refreshCat = null;
 
   function render() {
@@ -225,6 +281,8 @@ window.KianLab = (function () {
     cradle.init();
     refreshCat = initCat();
     initBlackHole();
+    initLaws();
+    initGravity();
     render();
 
     let greeted = false;

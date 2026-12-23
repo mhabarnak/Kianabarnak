@@ -20,6 +20,8 @@ js/
   language.js           Renders text for the selected language
   showcase.js           3D project slider and the padlock that reveals it (css/showcase.css)
   lab.js                Newton's cradle, Schrödinger's cat, black hole (css/lab.css)
+  laws.js               Orbits, chaos and double-slit simulations; lab.js loads it when the lab is near
+  gravity.js            Makes the page fall and turns back time; lab.js loads it, with matter.js, on request
   sections.js, skills-timeline.js, project-modal.js, contact.js, likes.js, notifications.js
   navigation.js         Menu, scroll state, active links, language button
   entrance.js           Preloader and entrance animation
@@ -27,7 +29,7 @@ js/
                         Visual effects
   protection.js         Copy and right-click protection
   main.js               Starts everything (loaded last)
-  vendor/               GSAP 3.12.7
+  vendor/               GSAP 3.12.7, matter.js 0.20.0 (MIT)
 samples/                Sample sites opened from the price estimate (?type=cafe&style=luxury)
   data.js               Name, text, colour and pictures of each sample
   sample.js, sample.css Builds a sample; every design style is one block in the CSS

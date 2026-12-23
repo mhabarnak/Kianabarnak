@@ -37,7 +37,7 @@
   <!-- Vazirmatn & JetBrains Mono are served from this site; Satoshi & General Sans (Fontshare)
        load without blocking the page, so it opens even where outside servers are unreachable -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/vazirmatn-arabic.woff2" crossorigin />
-  <link rel="stylesheet" href="css/fonts.css?v=66" />
+  <link rel="stylesheet" href="css/fonts.css?v=70" />
   <link
     href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=general-sans@400,500,600,700&display=swap"
     rel="stylesheet"
@@ -46,10 +46,10 @@
   />
 
   <link rel="icon" type="image/png" href="assets/images/logo-ka-mark.png" />
-  <link rel="stylesheet" href="css/styles.css?v=66" />
-  <link rel="stylesheet" href="css/showcase.css?v=66" />
-  <link rel="stylesheet" href="css/lab.css?v=66" />
-  <link rel="stylesheet" href="css/estimate.css?v=66" />
+  <link rel="stylesheet" href="css/styles.css?v=70" />
+  <link rel="stylesheet" href="css/showcase.css?v=70" />
+  <link rel="stylesheet" href="css/lab.css?v=70" />
+  <link rel="stylesheet" href="css/estimate.css?v=70" />
   <noscript><style>.preloader { display: none !important; } html { overflow-y: auto !important; }</style></noscript>
 </head>
 <body class="is-loading">
@@ -299,6 +299,16 @@
 
       <!-- Interactive Floating E=mc², </> Code Tag & Atomic Orbit Playground (Hero) -->
       <div class="quantum-layer quantum-layer--hero">
+        <!-- Newton's apple: pick it and everything on screen falls (gravity.js) -->
+        <button type="button" class="apple" data-gravity>
+          <svg viewBox="0 0 64 72" fill="none" aria-hidden="true">
+            <defs><radialGradient id="appleSkin" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#ffc4cb"/><stop offset=".2" stop-color="#ff3b54"/><stop offset=".62" stop-color="#c10820"/><stop offset="1" stop-color="#3d020b"/></radialGradient></defs>
+            <path d="M32 22c-7-7-26-5-26 17 0 17 11 30 19 30 3 0 4-1.500 7-1.500s4 1.500 7 1.500c8 0 19-13 19-30 0-22-19-24-26-17z" fill="url(#appleSkin)"/>
+            <path d="M32 23c0-8 1-13 5-18" stroke="#8a6a58" stroke-width="3.400" stroke-linecap="round"/>
+            <path d="M36 14c4-8 13-9 18-7-2 6-9 11-18 7z" fill="#5c8f3a"/>
+          </svg>
+          <span data-i18n="lab.gravity.bait">دست نزن!</span>
+        </button>
         <button type="button" class="q-item q-emc2 q-pos--hero-emc2" data-quantum="emc2" aria-label="Interactive E equals mc squared">
           <span class="q-emc2__formula" dir="ltr">
             <span class="q-emc2__base">E = mc</span><sup class="q-emc2__pow">2</sup>
@@ -704,7 +714,7 @@
     </section>
 
     <!-- ============================================================
-         MINI LAB: three hands-on physics toys (lab.js)
+         PHYSICS LAB: hands-on toys (lab.js), live simulations (laws.js), gravity (gravity.js)
     ============================================================ -->
     <section class="section lab" id="lab" aria-labelledby="labHeading">
       <div class="container">
@@ -767,6 +777,50 @@
             <div class="lab__note"><h3 data-matter data-i18n="lab.cat.title"></h3><p id="labCatNote" data-matter data-i18n="lab.cat.note"></p></div>
             <div class="lab__note"><h3 data-matter data-i18n="lab.hole.title"></h3><p id="labHoleNote" data-matter data-i18n="lab.hole.note"></p></div>
           </div>
+        </div>
+
+        <!-- Live simulations, drawn by laws.js when the section comes near -->
+        <div class="laws">
+          <article class="law law--wide">
+            <div class="law__view">
+              <canvas id="lawOrbit" tabindex="0" role="button" aria-labelledby="lawOrbitTitle"></canvas>
+            </div>
+            <div class="law__text">
+              <h3 id="lawOrbitTitle" data-matter data-i18n="lab.orbit.title"></h3>
+              <span class="law__formula" dir="ltr">F = G · m₁m₂ / r²</span>
+              <p data-matter data-i18n="lab.orbit.note"></p>
+            </div>
+          </article>
+          <article class="law ">
+            <div class="law__view">
+              <canvas id="lawChaos" tabindex="0" role="button" aria-labelledby="lawChaosTitle"></canvas>
+            </div>
+            <div class="law__text">
+              <h3 id="lawChaosTitle" data-matter data-i18n="lab.chaos.title"></h3>
+              <span class="law__formula" dir="ltr">Δθ(t) ≈ Δθ₀ · e<sup>λt</sup></span>
+              <p data-matter data-i18n="lab.chaos.note"></p>
+            </div>
+          </article>
+          <article class="law ">
+            <div class="law__view">
+              <canvas id="lawSlit"  aria-labelledby="lawSlitTitle"></canvas>
+              <button type="button" class="slit-eye" id="lawSlitEye" aria-pressed="false" aria-labelledby="lawSlitEyeLabel">
+                <span class="slit-eye__ball"></span><span class="slit-eye__lid"></span>
+                <span class="slit-eye__label" id="lawSlitEyeLabel" data-i18n="lab.slit.eye"></span>
+              </button>
+            </div>
+            <div class="law__text">
+              <h3 id="lawSlitTitle" data-matter data-i18n="lab.slit.title"></h3>
+              <span class="law__formula" dir="ltr">ψ = ψ₁ + ψ₂</span>
+              <p data-matter data-i18n="lab.slit.note"></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="pull">
+          <h3 class="pull__title" data-i18n="lab.gravity.title"></h3>
+          <p class="pull__note" data-i18n="lab.gravity.note"></p>
+          <button type="button" class="btn-primary pull__btn" data-gravity><span data-i18n="lab.gravity.button"></span></button>
         </div>
       </div>
     </section>
@@ -1208,29 +1262,29 @@
   </script>
 
   <!-- Plain scripts sharing one scope, so the site also opens straight from disk. Order matters. -->
-  <script src="js/config.js?v=66" defer></script>
-  <script src="js/estimate-prices.js?v=66" defer></script>
-  <script src="js/environment.js?v=66" defer></script>
-  <script src="js/icons.js?v=66" defer></script>
-  <script src="js/language.js?v=66" defer></script>
-  <script src="js/showcase.js?v=66" defer></script>
-  <script src="js/lab.js?v=66" defer></script>
-  <script src="js/sections.js?v=66" defer></script>
-  <script src="js/skills-timeline.js?v=66" defer></script>
-  <script src="js/project-modal.js?v=66" defer></script>
-  <script src="js/navigation.js?v=66" defer></script>
-  <script src="js/contact.js?v=66" defer></script>
-  <script src="js/estimate.js?v=66" defer></script>
-  <script src="js/likes.js?v=66" defer></script>
-  <script src="js/cursor.js?v=66" defer></script>
-  <script src="js/entrance.js?v=66" defer></script>
-  <script src="js/tilt.js?v=66" defer></script>
-  <script src="js/background.js?v=66" defer></script>
-  <script src="js/code-terminal.js?v=66" defer></script>
-  <script src="js/eyes.js?v=66" defer></script>
-  <script src="js/protection.js?v=66" defer></script>
-  <script src="js/playground.js?v=66" defer></script>
-  <script src="js/notifications.js?v=66" defer></script>
-  <script src="js/main.js?v=66" defer></script>
+  <script src="js/config.js?v=70" defer></script>
+  <script src="js/estimate-prices.js?v=70" defer></script>
+  <script src="js/environment.js?v=70" defer></script>
+  <script src="js/icons.js?v=70" defer></script>
+  <script src="js/language.js?v=70" defer></script>
+  <script src="js/showcase.js?v=70" defer></script>
+  <script src="js/lab.js?v=70" defer></script>
+  <script src="js/sections.js?v=70" defer></script>
+  <script src="js/skills-timeline.js?v=70" defer></script>
+  <script src="js/project-modal.js?v=70" defer></script>
+  <script src="js/navigation.js?v=70" defer></script>
+  <script src="js/contact.js?v=70" defer></script>
+  <script src="js/estimate.js?v=70" defer></script>
+  <script src="js/likes.js?v=70" defer></script>
+  <script src="js/cursor.js?v=70" defer></script>
+  <script src="js/entrance.js?v=70" defer></script>
+  <script src="js/tilt.js?v=70" defer></script>
+  <script src="js/background.js?v=70" defer></script>
+  <script src="js/code-terminal.js?v=70" defer></script>
+  <script src="js/eyes.js?v=70" defer></script>
+  <script src="js/protection.js?v=70" defer></script>
+  <script src="js/playground.js?v=70" defer></script>
+  <script src="js/notifications.js?v=70" defer></script>
+  <script src="js/main.js?v=70" defer></script>
 </body>
 </html>

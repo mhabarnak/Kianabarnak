@@ -180,8 +180,8 @@ window.KIAN_CONFIG = {
         visit: "Visit live site ↗",
       },
       lab: {
-        headline: "My Mini Lab",
-        sub: "Three physics experiments built with code. Drag them, open them, feed them.",
+        headline: "The Physics Lab",
+        sub: "The laws of physics, built with code. Drag, open, launch and break them.",
         cradle: { title: "Newton's cradle", note: "Pull one ball back and let it go." },
         cat: {
           title: "Schrödinger's cat",
@@ -191,6 +191,22 @@ window.KIAN_CONFIG = {
           asleep: "Asleep",
         },
         hole: { title: "Black hole", note: "Click it and watch it swallow this section's words." },
+        orbit: { title: "Law of gravity", note: "Tap to put a planet in orbit. Pull sideways and let go to launch one." },
+        chaos: { title: "Chaos theory", note: "Pendulums released a thousandth of a radian apart, each going its own way. Click to release them again." },
+        slit: {
+          title: "Double-slit experiment",
+          note: "While nobody looks, light is a wave. Open the eye and it turns into particles.",
+          eye: "Watch the slits",
+        },
+        gravity: {
+          title: "Only gravity being off keeps this page together.",
+          note: "Turn it on. Then grab the pieces and throw them.",
+          button: "Turn on gravity",
+          bait: "Don't touch!",
+          hud: "Gravity controls",
+          rewind: "Turn back time",
+          worlds: { moon: "Moon", earth: "Earth", jupiter: "Jupiter", space: "Zero-g", flipped: "Upside down" },
+        },
       },
       skills: {
         index: "03",
@@ -446,8 +462,8 @@ window.KIAN_CONFIG = {
         visit: "مشاهده سایت زنده ↗",
       },
       lab: {
-        headline: "آزمایشگاه کوچک من",
-        sub: "سه آزمایش فیزیک که با کد ساخته شده‌اند. بکشید، باز کنید و امتحان کنید.",
+        headline: "آزمایشگاه فیزیک",
+        sub: "قانون‌های فیزیک، ساخته‌شده با کد. بکشید، باز کنید، پرتاب کنید و قانون‌ها را بشکنید.",
         cradle: { title: "گهوارهٔ نیوتن", note: "یکی از گوی‌ها را عقب بکشید و رها کنید." },
         cat: {
           title: "گربهٔ شرودینگر",
@@ -457,6 +473,22 @@ window.KIAN_CONFIG = {
           asleep: "خواب است",
         },
         hole: { title: "سیاه‌چاله", note: "رویش کلیک کنید تا کلمه‌های این بخش را ببلعد." },
+        orbit: { title: "قانون گرانش", note: "ضربه بزنید تا یک سیاره در مدار بچرخد. به پهلو بکشید و رها کنید تا پرتاب شود." },
+        chaos: { title: "نظریهٔ آشوب", note: "چند آونگ با اختلاف یک‌هزارم رادیان رها می‌شوند و هر کدام راه خودش را می‌رود. کلیک کنید تا دوباره رها شوند." },
+        slit: {
+          title: "آزمایش دو شکاف",
+          note: "تا کسی نگاه نکند، نور موج است. چشم را باز کنید تا به ذره تبدیل شود.",
+          eye: "نگاه کردن به شکاف‌ها",
+        },
+        gravity: {
+          title: "این صفحه فقط چون جاذبه خاموش است سر جایش مانده.",
+          note: "روشنش کنید. بعد تکه‌ها را بگیرید و پرتاب کنید.",
+          button: "جاذبه را روشن کن",
+          bait: "دست نزن!",
+          hud: "کنترل جاذبه",
+          rewind: "زمان را برگردان",
+          worlds: { moon: "ماه", earth: "زمین", jupiter: "مشتری", space: "بی‌وزنی", flipped: "وارونه" },
+        },
       },
       skills: {
         index: "03",
@@ -571,10 +603,25 @@ window.KIAN_CONFIG = {
   // ==========================================================================
   updates: [
     {
-      id: "upd-62",
-      version: "v6.2",
+      id: "upd-70",
+      version: "v7.0",
       tag: { fa: "جدید", en: "NEW" },
       date: { fa: "آخرین آپدیت", en: "Latest Release" },
+      title: { fa: "قانون‌های فیزیک در سایت", en: "The Laws of Physics" },
+      summary: {
+        fa: "جاذبه را روشن کنید تا خود سایت فرو بریزد، و بعد زمان را به عقب برگردانید.",
+        en: "Turn on gravity and the site itself falls apart. Then turn back time.",
+      },
+      highlights: {
+        fa: ["جاذبهٔ زمین، ماه و مشتری روی همهٔ صفحه", "پرتاب سیاره به دور ستاره", "نظریهٔ آشوب و آزمایش دو شکاف"],
+        en: ["Earth, Moon and Jupiter gravity for the whole page", "Launch planets around a star", "Chaos theory and the double-slit experiment"],
+      },
+    },
+    {
+      id: "upd-62",
+      version: "v6.2",
+      tag: { fa: "امکانات", en: "FEATURES" },
+      date: { fa: "آپدیت قبلی", en: "Previous" },
       title: {
         fa: "پیش‌نمایش سبک‌ها در برآورد قیمت",
         en: "Style Previews in the Estimate",
