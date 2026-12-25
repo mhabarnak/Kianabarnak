@@ -37,7 +37,7 @@
   <!-- Vazirmatn & JetBrains Mono are served from this site; Satoshi & General Sans (Fontshare)
        load without blocking the page, so it opens even where outside servers are unreachable -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/vazirmatn-arabic.woff2" crossorigin />
-  <link rel="stylesheet" href="css/fonts.css?v=72" />
+  <link rel="stylesheet" href="css/fonts.css?v=73" />
   <link
     href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=general-sans@400,500,600,700&display=swap"
     rel="stylesheet"
@@ -49,10 +49,10 @@
   <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/images/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=72" />
-  <link rel="stylesheet" href="css/showcase.css?v=72" />
-  <link rel="stylesheet" href="css/lab.css?v=72" />
-  <link rel="stylesheet" href="css/estimate.css?v=72" />
+  <link rel="stylesheet" href="css/styles.css?v=73" />
+  <link rel="stylesheet" href="css/showcase.css?v=73" />
+  <link rel="stylesheet" href="css/lab.css?v=73" />
+  <link rel="stylesheet" href="css/estimate.css?v=73" />
   <noscript><style>.preloader { display: none !important; } html { overflow-y: auto !important; }</style></noscript>
 </head>
 <body class="is-loading">
@@ -662,6 +662,12 @@
         <div class="projects-grid projects-grid--theatre" id="projectsGrid">
           <!-- Populated from config.js -->
         </div>
+
+        <!-- Apps: shown only when projects.apps in config.js has entries -->
+        <div class="apps" id="appsBlock" hidden>
+          <h3 class="apps__heading" data-i18n="projects.appsHeading"></h3>
+          <div id="appsList"></div>
+        </div>
       </div>
     </section>
 
@@ -1268,29 +1274,29 @@
   </script>
 
   <!-- Plain scripts sharing one scope, so the site also opens straight from disk. Order matters. -->
-  <script src="js/config.js?v=72" defer></script>
-  <script src="js/estimate-prices.js?v=72" defer></script>
-  <script src="js/environment.js?v=72" defer></script>
-  <script src="js/icons.js?v=72" defer></script>
-  <script src="js/language.js?v=72" defer></script>
-  <script src="js/showcase.js?v=72" defer></script>
-  <script src="js/lab.js?v=72" defer></script>
-  <script src="js/sections.js?v=72" defer></script>
-  <script src="js/skills-timeline.js?v=72" defer></script>
-  <script src="js/project-modal.js?v=72" defer></script>
-  <script src="js/navigation.js?v=72" defer></script>
-  <script src="js/contact.js?v=72" defer></script>
-  <script src="js/estimate.js?v=72" defer></script>
-  <script src="js/likes.js?v=72" defer></script>
-  <script src="js/cursor.js?v=72" defer></script>
-  <script src="js/entrance.js?v=72" defer></script>
-  <script src="js/tilt.js?v=72" defer></script>
-  <script src="js/background.js?v=72" defer></script>
-  <script src="js/code-terminal.js?v=72" defer></script>
-  <script src="js/eyes.js?v=72" defer></script>
-  <script src="js/protection.js?v=72" defer></script>
-  <script src="js/playground.js?v=72" defer></script>
-  <script src="js/notifications.js?v=72" defer></script>
-  <script src="js/main.js?v=72" defer></script>
+  <script src="js/config.js?v=73" defer></script>
+  <script src="js/estimate-prices.js?v=73" defer></script>
+  <script src="js/environment.js?v=73" defer></script>
+  <script src="js/icons.js?v=73" defer></script>
+  <script src="js/language.js?v=73" defer></script>
+  <script src="js/showcase.js?v=73" defer></script>
+  <script src="js/lab.js?v=73" defer></script>
+  <script src="js/sections.js?v=73" defer></script>
+  <script src="js/skills-timeline.js?v=73" defer></script>
+  <script src="js/project-modal.js?v=73" defer></script>
+  <script src="js/navigation.js?v=73" defer></script>
+  <script src="js/contact.js?v=73" defer></script>
+  <script src="js/estimate.js?v=73" defer></script>
+  <script src="js/likes.js?v=73" defer></script>
+  <script src="js/cursor.js?v=73" defer></script>
+  <script src="js/entrance.js?v=73" defer></script>
+  <script src="js/tilt.js?v=73" defer></script>
+  <script src="js/background.js?v=73" defer></script>
+  <script src="js/code-terminal.js?v=73" defer></script>
+  <script src="js/eyes.js?v=73" defer></script>
+  <script src="js/protection.js?v=73" defer></script>
+  <script src="js/playground.js?v=73" defer></script>
+  <script src="js/notifications.js?v=73" defer></script>
+  <script src="js/main.js?v=73" defer></script>
 </body>
 </html>

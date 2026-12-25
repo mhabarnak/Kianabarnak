@@ -64,6 +64,34 @@ function renderProjectFilters(categories) {
   });
 }
 
+function renderApps(projectsData) {
+  const block = document.getElementById("appsBlock");
+  const list = document.getElementById("appsList");
+  if (!block || !list) return;
+  block.hidden = projectsData.apps.length === 0;
+  list.innerHTML = projectsData.apps
+    .map(
+      (app) => `
+    <article class="app-row" id="${app.id}">
+      <div class="app-row__phones">
+        ${app.screens
+          .slice(0, 3)
+          .map((s) => `<img class="app-phone" src="${s.src}" alt="${s.alt}" width="540" height="1170" draggable="false" loading="lazy" decoding="async" />`)
+          .join("")}
+      </div>
+      <div class="app-row__text">
+        <p class="project-card__cat">${[app.status, app.year].filter(Boolean).join(" · ")}</p>
+        <h4 class="app-row__title">${app.title}</h4>
+        <p class="app-row__sub">${app.subtitle}</p>
+        <p class="app-row__desc">${app.description}</p>
+        <div class="tag-row">${app.tags.map((tag) => `<span class="tag-pill">${tag}</span>`).join("")}</div>
+        ${app.url ? `<a class="btn-primary" href="${app.url}" target="_blank" rel="noopener noreferrer">${projectsData.appVisit}</a>` : ""}
+      </div>
+    </article>`
+    )
+    .join("");
+}
+
 function renderProjects(projectsData) {
   const grid = document.getElementById("projectsGrid");
   if (!grid) return;

@@ -170,6 +170,11 @@ window.KIAN_CONFIG = {
             codeUrl: "#contact",
           },
         ],
+        appsHeading: "Apps I've Designed",
+        appVisit: "See the app ↗",
+        // One entry per app: id, title, subtitle, description, status, year, tags, url (optional),
+        // screens: [{ src, alt }] with up to three phone screenshots, about 540 px wide.
+        apps: [],
       },
       showcase: {
         heading: "Websites I've Built",
@@ -459,6 +464,11 @@ window.KIAN_CONFIG = {
             codeUrl: "#contact",
           },
         ],
+        appsHeading: "اپ‌های طراحی‌شده",
+        appVisit: "مشاهدهٔ اپ ↗",
+        // One entry per app: id, title, subtitle, description, status, year, tags, url (optional),
+        // screens: [{ src, alt }] with up to three phone screenshots, about 540 px wide.
+        apps: [],
       },
       showcase: {
         heading: "وب‌سایت‌هایی که ساخته‌ام",
