@@ -56,6 +56,7 @@ function renderLanguage(lang) {
   renderAbout(data.about);
   renderProjectFilters(data.projects.categories);
   renderProjects(data.projects);
+  renderApps(data.projects);
   renderExpertise(data.skills.disciplines);
   renderTimeline(data.journey.timeline);
   renderSocials();

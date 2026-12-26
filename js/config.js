@@ -124,6 +124,7 @@ window.KIAN_CONFIG = {
             year: "2026",
             image: "assets/images/project-euroturk.jpg",
             imageSmall: "assets/images/project-euroturk-640.jpg",
+            imagePhone: "assets/images/project-euroturk-480.jpg",
             visualStyle: "editorial-web",
             tags: ["Full Website", "Bilingual FA/EN", "Comparison & Calculator", "AI Assistant"],
             description:
@@ -143,6 +144,7 @@ window.KIAN_CONFIG = {
             year: "2026",
             image: "assets/images/project-forsat.jpg",
             imageSmall: "assets/images/project-forsat-640.jpg",
+            imagePhone: "assets/images/project-forsat-480.jpg",
             visualStyle: "editorial-web",
             tags: ["Full Website", "Real Estate", "Citizenship Calculator", "Responsive UI"],
             description:
@@ -162,12 +164,53 @@ window.KIAN_CONFIG = {
             year: "2026",
             image: "assets/images/project-jarahabzar.jpg",
             imageSmall: "assets/images/project-jarahabzar-640.jpg",
+            imagePhone: "assets/images/project-jarahabzar-480.jpg",
             visualStyle: "editorial-ui",
             tags: ["E-Commerce Store", "Medical Equipment", "Product Catalog", "Responsive UX"],
             description:
               "Full online store for Jarah Abzar Gharb specializing in medical, orthopedic, home healthcare, and rehabilitation equipment with categorized product shelves, featured brands, and smooth shopping navigation.",
             liveUrl: "https://jarahabzargharb.ir/",
             codeUrl: "#contact",
+          },
+          {
+            id: "proj-vaghto",
+            num: "04",
+            category: "web",
+            categoryLabel: "Web Development",
+            title: "Vaghto",
+            subtitle: "Website and web version of the Vaghto booking app, in Persian and English",
+            status: "Live Production Website",
+            isReal: true,
+            year: "2026",
+            image: "assets/images/project-vaghto.jpg",
+            imageSmall: "assets/images/project-vaghto-640.jpg",
+            imagePhone: "assets/images/project-vaghto-480.jpg",
+            visualStyle: "editorial-web",
+            tags: ["Full Website", "Online Booking", "Persian & English", "Installs from the Site"],
+            description:
+              "The website of Vaghto, a booking app for businesses and their customers. The app installs straight from this site on iPhone, Android and computers, with no app store.",
+            liveUrl: "https://app.vaghto.workers.dev",
+            codeUrl: "#contact",
+          },
+        ],
+        appsHeading: "Apps I've Designed",
+        appVisit: "See the app ↗",
+        // One entry per app: id, title, subtitle, description, status, year, tags, url (optional),
+        // image: one transparent picture of the phones, saved as <image>-540, -760 and -1160 .webp, and imageAlt.
+        // Frames and tilt are part of the picture: drawing them live costs weak phones several MB.
+        apps: [
+          {
+            id: "app-vaghto",
+            title: "Vaghto",
+            subtitle: "Your time is in your own hands",
+            description:
+              "A booking app for both sides: businesses take appointments and keep customers and income in order, while customers find a place and pick a free time themselves. It is free and installs from its own website, with no app store.",
+            status: "Live and free",
+            year: "2026",
+            tags: ["iPhone, Android and computer", "Search by service, city or nearby", "Book for several people at once", "Daily schedule and income", "Messages"],
+            url: "https://app.vaghto.workers.dev",
+            image: "assets/images/app-vaghto",
+            imageAlt: "The Vaghto app: a business's day, finding businesses, and picking a free time",
           },
         ],
       },
@@ -413,6 +456,7 @@ window.KIAN_CONFIG = {
             year: "2026",
             image: "assets/images/project-euroturk.jpg",
             imageSmall: "assets/images/project-euroturk-640.jpg",
+            imagePhone: "assets/images/project-euroturk-480.jpg",
             visualStyle: "editorial-web",
             tags: ["پیاده‌سازی کامل سایت", "دوزبانه FA/EN", "مقایسه و ماشین‌حساب", "دستیار هوشمند AI"],
             description:
@@ -432,6 +476,7 @@ window.KIAN_CONFIG = {
             year: "2026",
             image: "assets/images/project-forsat.jpg",
             imageSmall: "assets/images/project-forsat-640.jpg",
+            imagePhone: "assets/images/project-forsat-480.jpg",
             visualStyle: "editorial-web",
             tags: ["پیاده‌سازی کامل سایت", "املاک استانبول", "ماشین‌حساب شهروندی", "طراحی واکنش‌گرا"],
             description:
@@ -451,12 +496,53 @@ window.KIAN_CONFIG = {
             year: "2026",
             image: "assets/images/project-jarahabzar.jpg",
             imageSmall: "assets/images/project-jarahabzar-640.jpg",
+            imagePhone: "assets/images/project-jarahabzar-480.jpg",
             visualStyle: "editorial-ui",
             tags: ["فروشگاه اینترنتی", "تجهیزات پزشکی", "دسته‌بندی محصولات", "تجربه کاربری روان"],
             description:
               "فروشگاه اینترنتی تخصصی «جراح ابزار غرب» برای عرضه تجهیزات پزشکی، ارتوپدی، توانبخشی و مراقبت‌های خانگی با نمایش محصولات جدید، پرفروش، برندهای معتبر و جستجوی سریع.",
             liveUrl: "https://jarahabzargharb.ir/",
             codeUrl: "#contact",
+          },
+          {
+            id: "proj-vaghto",
+            num: "04",
+            category: "web",
+            categoryLabel: "طراحی و توسعه وب‌سایت",
+            title: "وقتو | Vaghto",
+            subtitle: "سایت و نسخهٔ وب اپ نوبت‌دهی وقتو؛ فارسی و انگلیسی",
+            status: "پروژه واقعی · آنلاین",
+            isReal: true,
+            year: "2026",
+            image: "assets/images/project-vaghto.jpg",
+            imageSmall: "assets/images/project-vaghto-640.jpg",
+            imagePhone: "assets/images/project-vaghto-480.jpg",
+            visualStyle: "editorial-web",
+            tags: ["پیاده‌سازی کامل سایت", "نوبت‌دهی آنلاین", "فارسی و انگلیسی", "نصب از خود سایت"],
+            description:
+              "سایت وقتو، اپ نوبت‌دهی برای کسب‌وکارها و مشتری‌هایشان. اپ بدون اپ‌استور و مستقیم از همین سایت روی آیفون، اندروید و کامپیوتر نصب می‌شود.",
+            liveUrl: "https://app.vaghto.workers.dev",
+            codeUrl: "#contact",
+          },
+        ],
+        appsHeading: "اپ‌های طراحی‌شده",
+        appVisit: "مشاهدهٔ اپ ↗",
+        // One entry per app: id, title, subtitle, description, status, year, tags, url (optional),
+        // image: one transparent picture of the phones, saved as <image>-540, -760 and -1160 .webp, and imageAlt.
+        // Frames and tilt are part of the picture: drawing them live costs weak phones several MB.
+        apps: [
+          {
+            id: "app-vaghto",
+            title: "وقتو",
+            subtitle: "وقتت دست خودته",
+            description:
+              "اپ نوبت‌دهی برای دو طرف: کسب‌وکارها نوبت می‌دهند و مشتری و درآمدشان را مرتب می‌کنند، و مشتری‌ها جای موردنظرشان را پیدا می‌کنند و ساعت خالی را خودشان برمی‌دارند. رایگان است و بدون اپ‌استور، از خود سایت نصب می‌شود.",
+            status: "آنلاین و رایگان",
+            year: "2026",
+            tags: ["آیفون، اندروید و کامپیوتر", "جستجو با خدمت، شهر و اطراف من", "رزرو برای چند نفر با هم", "برنامهٔ روز و درآمد کسب‌وکار", "پیام بین مشتری و کسب‌وکار"],
+            url: "https://app.vaghto.workers.dev",
+            image: "assets/images/app-vaghto",
+            imageAlt: "اپ وقتو: برنامهٔ امروز کسب‌وکار، جستجوی کسب‌وکارها و انتخاب ساعت خالی",
           },
         ],
       },
@@ -617,10 +703,25 @@ window.KIAN_CONFIG = {
   // ==========================================================================
   updates: [
     {
-      id: "upd-71",
-      version: "v7.1",
+      id: "upd-72",
+      version: "v7.2",
       tag: { fa: "جدید", en: "NEW" },
       date: { fa: "آخرین آپدیت", en: "Latest Release" },
+      title: { fa: "وقتو به نمونه‌کارها اضافه شد", en: "Vaghto Joins the Portfolio" },
+      summary: {
+        fa: "اپ نوبت‌دهی وقتو و سایتش حالا در بخش نمونه‌کارها هستند.",
+        en: "The Vaghto booking app and its website are now in the projects section.",
+      },
+      highlights: {
+        fa: ["بخش تازهٔ «اپ‌های طراحی‌شده»", "سایت وقتو در ردیف سایت‌ها"],
+        en: ["A new section for apps", "Vaghto's website in the site row"],
+      },
+    },
+    {
+      id: "upd-71",
+      version: "v7.1",
+      tag: { fa: "امکانات", en: "FEATURES" },
+      date: { fa: "آپدیت قبلی", en: "Previous" },
       title: { fa: "سایتی که خودش را می‌سازد", en: "A Site That Builds Itself" },
       summary: {
         fa: "اسم کسب‌وکارتان را بنویسید و ببینید سایتش خط به خط با کد واقعی ساخته می‌شود.",

@@ -1,9 +1,10 @@
 // About text and project grid with filters.
 "use strict";
 
-// sizes: how wide the picture is shown, so the browser can take the smaller file (config imageSmall)
+// sizes: how wide the picture is shown, so the browser can take the smaller file (config imagePhone, imageSmall).
+// Phones keep every decoded picture in memory, so small files matter more than download size
 function projectSrcset(proj, sizes) {
-  return sizes && proj.imageSmall ? ` srcset="${proj.imageSmall} 640w, ${proj.image} 1024w" sizes="${sizes}"` : "";
+  return sizes && proj.imageSmall ? ` srcset="${proj.imagePhone ? `${proj.imagePhone} 480w, ` : ""}${proj.imageSmall} 640w, ${proj.image} 1024w" sizes="${sizes}"` : "";
 }
 
 function renderProjectVisualHtml(proj, sizes) {
@@ -62,6 +63,31 @@ function renderProjectFilters(categories) {
       renderProjects(CFG.content[currentLang].projects);
     });
   });
+}
+
+function renderApps(projectsData) {
+  const block = document.getElementById("appsBlock");
+  const list = document.getElementById("appsList");
+  if (!block || !list) return;
+  block.hidden = projectsData.apps.length === 0;
+  list.innerHTML = projectsData.apps
+    .map(
+      (app) => `
+    <article class="app-row" id="${app.id}">
+      <img class="app-row__phones" src="${app.image}-1160.webp"
+        srcset="${app.image}-540.webp 540w, ${app.image}-760.webp 760w, ${app.image}-1160.webp 1160w"
+        sizes="(max-width: 760px) 92vw, 590px" alt="${app.imageAlt}" width="1160" height="839" draggable="false" loading="lazy" decoding="async" />
+      <div class="app-row__text">
+        <p class="project-card__cat">${[app.status, app.year].filter(Boolean).join(" · ")}</p>
+        <h4 class="app-row__title">${app.title}</h4>
+        <p class="app-row__sub">${app.subtitle}</p>
+        <p class="app-row__desc">${app.description}</p>
+        <div class="tag-row">${app.tags.map((tag) => `<span class="tag-pill">${tag}</span>`).join("")}</div>
+        ${app.url ? `<a class="btn-primary" href="${app.url}" target="_blank" rel="noopener noreferrer">${projectsData.appVisit}</a>` : ""}
+      </div>
+    </article>`
+    )
+    .join("");
 }
 
 function renderProjects(projectsData) {
