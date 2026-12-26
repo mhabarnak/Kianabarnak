@@ -5466,6 +5466,12 @@ img {
   -webkit-backdrop-filter: none !important;
 }
 
+/* Wide black shadows cannot be seen on the near-black page, but each one keeps a blurred bitmap */
+.perf-min .skill-bento-card,
+.perf-min :is(.btn-primary, .btn-nav):not(.hero *) { box-shadow: none !important; }
+.perf-min .code-stage-card { box-shadow: 0 0 48px rgba(229, 9, 37, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important; }
+.perf-min .manifesto-block { box-shadow: 0 0 46px rgba(229, 9, 37, 0.12) !important; }
+
 .perf-min .navbar.is-scrolled {
   background: rgba(8, 8, 10, 0.96) !important;
 }

@@ -254,7 +254,7 @@ body.perf-lite .showcase__viewport::after {
 }
 
 /* ============================================================================
-   APPS — text beside up to three phone screenshots (projects.apps in config.js)
+   APPS — text beside a picture of the phones (projects.apps in config.js)
    ============================================================================ */
 .apps { margin-top: clamp(64px, 9vw, 120px); }
 .apps[hidden] { display: none; }
@@ -275,27 +275,11 @@ body.perf-lite .showcase__viewport::after {
 }
 
 .app-row__phones {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.app-phone {
-  width: 36%;
-  max-width: 230px;
+  width: 100%;
+  max-width: 590px;
   height: auto;
-  border: 6px solid #16161a;
-  border-radius: 30px;
-  outline: 1px solid rgba(255, 255, 255, 0.2);
-  background: #16161a;
+  margin-inline: auto;
 }
-
-/* The first screen stands in front, the other two lean out from behind it. */
-.app-phone:nth-child(1) { position: relative; z-index: 1; order: 1; }
-.app-phone:nth-child(2) { order: 0; margin-inline-end: -7%; transform: rotate(-6deg) scale(0.88); }
-.app-phone:nth-child(3) { order: 2; margin-inline-start: -7%; transform: rotate(6deg) scale(0.88); }
-[dir="rtl"] .app-phone:nth-child(2) { transform: rotate(6deg) scale(0.88); }
-[dir="rtl"] .app-phone:nth-child(3) { transform: rotate(-6deg) scale(0.88); }
 
 .app-row__text { display: grid; justify-items: start; gap: 14px; }
 
@@ -311,4 +295,9 @@ body.perf-lite .showcase__viewport::after {
 
 @media (max-width: 760px) {
   .app-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Four projects read better as two rows of two than as three and one left over. */
+@media (min-width: 961px) {
+  .projects-grid--theatre:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }

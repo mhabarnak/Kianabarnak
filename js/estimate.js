@@ -17,6 +17,7 @@
   // عکس و نشانی نمونه‌سایت‌ها (پوشه samples)
   const shot = (type, design) => `assets/samples/shots/${type}-${design}.webp`;
   const smallShot = (type, design) => `assets/samples/shots/sm/${type}-${design}.webp`;
+  const tinyShot = (type, design) => `assets/samples/shots/xs/${type}-${design}.webp`; // گوشی‌های ساده
   // عرض واقعی کارت‌ها در estimate.css؛ مرورگر با آن بین عکس ۳۲۰ و ۶۴۰ انتخاب می‌کند
   const CARD_SIZES = "(max-width: 640px) calc(50vw - 30px), (max-width: 960px) calc(33vw - 30px), (max-width: 1120px) 26vw, 240px";
   const sampleUrl = (design) => {
@@ -277,7 +278,7 @@
     const url = shot(type, design);
     if (img.getAttribute("src") === url) return;
     img.sizes = CARD_SIZES; // پیش از src، تا عکس بزرگ بیهوده بارگذاری نشود
-    img.srcset = `${smallShot(type, design)} 320w, ${url} 640w`;
+    img.srcset = `${tinyShot(type, design)} 240w, ${smallShot(type, design)} 320w, ${url} 640w`;
     img.src = url;
   }
 

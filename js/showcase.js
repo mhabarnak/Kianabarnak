@@ -7,7 +7,7 @@ window.KianShowcase = (function () {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const UNLOCK_COMMAND = "unlock(projects)";
   const AUTO_MS = 4200;
-  const MIN_PANELS = 9; // projects repeat until the row fills a wide screen
+  const MIN_PANELS = window.matchMedia("(max-width: 960px)").matches ? 5 : 9; // projects repeat until the row fills the screen
 
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);

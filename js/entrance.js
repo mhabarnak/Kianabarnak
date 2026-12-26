@@ -8,11 +8,17 @@ function runCinematicEntrance() {
   const preloader = document.getElementById("preloader");
   const preloaderBar = document.getElementById("preloaderBar");
   const preloaderPercent = document.getElementById("preloaderPercent");
+
+  function closePreloader() {
+    preloader?.classList.add("is-done");
+    // Once faded out, let go of its logo and glow; they would stay in memory otherwise.
+    setTimeout(() => preloader?.replaceChildren(), 1000);
+  }
   const hasGSAP = typeof window.gsap !== "undefined";
 
   // Immediate skip for reduced motion
   if (prefersReducedMotion) {
-    preloader?.classList.add("is-done");
+    closePreloader();
     document.body.classList.remove("is-loading");
     return;
   }
@@ -115,7 +121,7 @@ function runCinematicEntrance() {
         opacity: 0,
         duration: 0.48,
         ease: "power2.out",
-        onComplete: () => preloader?.classList.add("is-done"),
+        onComplete: closePreloader,
       })
       // Step 4: Atmospheric burgundy-crimson light awakens from darkness
       .to(
@@ -209,7 +215,7 @@ function runCinematicEntrance() {
     }
     requestAnimationFrame(tickPct);
     setTimeout(() => {
-      preloader?.classList.add("is-done");
+      closePreloader();
       document.body.classList.remove("is-loading");
       initNativeScrollReveals();
     }, 1750);

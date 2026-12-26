@@ -1,9 +1,10 @@
 // About text and project grid with filters.
 "use strict";
 
-// sizes: how wide the picture is shown, so the browser can take the smaller file (config imageSmall)
+// sizes: how wide the picture is shown, so the browser can take the smaller file (config imagePhone, imageSmall).
+// Phones keep every decoded picture in memory, so small files matter more than download size
 function projectSrcset(proj, sizes) {
-  return sizes && proj.imageSmall ? ` srcset="${proj.imageSmall} 640w, ${proj.image} 1024w" sizes="${sizes}"` : "";
+  return sizes && proj.imageSmall ? ` srcset="${proj.imagePhone ? `${proj.imagePhone} 480w, ` : ""}${proj.imageSmall} 640w, ${proj.image} 1024w" sizes="${sizes}"` : "";
 }
 
 function renderProjectVisualHtml(proj, sizes) {
@@ -73,12 +74,9 @@ function renderApps(projectsData) {
     .map(
       (app) => `
     <article class="app-row" id="${app.id}">
-      <div class="app-row__phones">
-        ${app.screens
-          .slice(0, 3)
-          .map((s) => `<img class="app-phone" src="${s.src}" alt="${s.alt}" width="540" height="1170" draggable="false" loading="lazy" decoding="async" />`)
-          .join("")}
-      </div>
+      <img class="app-row__phones" src="${app.image}-1160.webp"
+        srcset="${app.image}-540.webp 540w, ${app.image}-760.webp 760w, ${app.image}-1160.webp 1160w"
+        sizes="(max-width: 760px) 92vw, 590px" alt="${app.imageAlt}" width="1160" height="839" draggable="false" loading="lazy" decoding="async" />
       <div class="app-row__text">
         <p class="project-card__cat">${[app.status, app.year].filter(Boolean).join(" · ")}</p>
         <h4 class="app-row__title">${app.title}</h4>
